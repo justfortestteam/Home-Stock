@@ -109,6 +109,11 @@ form .wide{grid-column:1/-1}
 .it .h{align-items:center}.it .nm{display:flex;align-items:center;gap:10px;min-width:0}
 .it .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line);cursor:zoom-in}
 #bigPh{position:fixed;inset:0;z-index:22;background:rgb(0 0 0/.8);display:grid;place-items:center;padding:16px}#bigPh img{max-width:100%;max-height:80vh;border-radius:14px}
+.expF{display:grid;gap:6px;font-size:14px;color:var(--mute)}.expRow{display:flex;gap:8px}.expRow input{flex:1 1 auto}#expClr{flex:none;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;background:var(--card);border-color:var(--line);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:700}
+input[type=date]{color-scheme:light;color:var(--ink)}:root:not([data-theme=light]) input[type=date]{color-scheme:light dark}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 14px}
@@ -125,11 +130,12 @@ form .wide{grid-column:1/-1}
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
 <label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
-<label>到期日<input id="fExp" type="date"></label>
 <label class="cat">類別<select id="fCat"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
 <label>子類別<select id="fSub"></select></label>
 
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
+<div class="wide expF"><label for="fExp">到期日</label><div class="expRow"><input id="fExp" type="date"><button type="button" id="expClr" hidden aria-label="清除到期日">清除</button></div>
+<div class="chips" role="group" aria-label="快速揀到期日"><button type="button" data-exp="7">1 星期</button><button type="button" data-exp="30">1 個月</button><button type="button" data-exp="90">3 個月</button><button type="button" data-exp="180">半年</button><button type="button" data-exp="365">1 年</button></div></div>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
 <label>買入日期<input id="fDate" type="date" required></label>
 <label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
@@ -449,7 +455,11 @@ $('#askLink').addEventListener('click',()=>{const it=items.find(i=>i.id===$('#as
 $('#askX').addEventListener('click',()=>{$('#ask').hidden=true;pendingCode=null;codeNote()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scan').hidden)stopScan();if(!$('#ask').hidden){$('#ask').hidden=true;pendingCode=null;codeNote()}}});
 document.addEventListener('hs-code',e=>onCode(e.detail));
-function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
+function expSync(){const v=$('#fExp').value;$('#expClr').hidden=!v;const days=v?diff($('#fDate').value||today(),v):null;document.querySelectorAll('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',days!==null&&Number(b.dataset.exp)===days))}
+document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{$('#fExp').value=addDays($('#fDate').value||today(),Number(b.dataset.exp));expSync()}));
+$('#fExp').addEventListener('change',expSync);$('#fDate').addEventListener('change',expSync);
+$('#expClr').addEventListener('click',()=>{$('#fExp').value='';expSync()});
+function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow();expSync()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
