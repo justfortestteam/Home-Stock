@@ -377,6 +377,7 @@ body.editing{overflow:hidden}
 .edT{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;min-width:0}.edT input{all:unset;box-sizing:border-box;min-width:0;max-width:100%;width:auto;field-sizing:content;font-size:20px;font-weight:700;line-height:44px;text-align:center;color:var(--ink);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border-bottom:1.5px solid transparent}.edT input:focus{border-bottom-color:var(--acc)}.edT svg{flex:none;width:16px;height:16px;color:var(--mute)}
 #scan #scanX{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px;min-height:44px;font-size:16px;color:#fff}
 .ebH{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 0 0}.ebH span{font-weight:700;font-size:15px;color:var(--ink)}#edit .ebDel{justify-self:auto;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;color:#c2462f;border:0;background:none}
+#toast.on{pointer-events:auto}#toast .tUndo{flex:none;margin-left:6px;border:0;background:none;color:#7fe0d4;font-weight:700;font-size:15px;min-height:32px;padding:0 4px}
 </style>
 
 
@@ -454,7 +455,7 @@ function card(it,inf,mode){
   let acts='';
   if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／${VERB(it)}</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
   else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有㗎</button>`;
-  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'又開咗':'開咗'}</button>`:''}`;
+  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}</button>${it.pao&&(!it.openedOn||(inf.last&&Number(inf.last.qty)>1))?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'又開咗':'開咗'}</button>`:''}`;
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
@@ -512,7 +513,7 @@ $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg')){$('#dlg').style.
 $('#dlgY').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask(true)});
 $('#dlgN').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask(false)});
 
-let toastT;function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.append(el)}el.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span>';el.querySelector('span').textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2500)}
+let toastT,toastUndo=null;function toast(t,undo){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.append(el)}el.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span>';el.querySelector('span').textContent=t;toastUndo=undo||null;if(undo){const u=document.createElement('button');u.type='button';u.className='tUndo';u.textContent='Undo';u.onclick=async()=>{const f=toastUndo;toastUndo=null;el.classList.remove('on');if(f)try{await f()}catch(e){fail(e)}};el.append(u)}el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{el.classList.remove('on');toastUndo=null},undo?5000:2500)}
 function fail(e){console.error(e);$('#msg').textContent='出咗少少事：'+(e&&e.message||e)}
 
 const SHOPS=['百佳','惠康','屈臣氏','萬寧','7-Eleven','OK便利店','HKTVmall','莎莎','日本城','AEON','街市'];
@@ -723,9 +724,9 @@ document.addEventListener('click',async e=>{
       $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
     }
     if(a==='delbuy'){const bd=buys.find(x=>x.id===b.dataset.buy);if(bd&&await confirmBox('Delete呢次買入？',bd.date+' · ×'+bd.qty+(bd.price!=null&&bd.price!==''?' · HK$'+bd.price:'')+'\n其他紀錄唔會郁','Delete'))await db.doc('buys/'+bd.id).delete();return}
-    if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
-    if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
-    if(a==='open')await ref.update({openedOn:today()});
+    if(a==='snooze'){const old=it.snoozeUntil??null;await ref.update({snoozeUntil:addDays(today(),7)});toast('一星期後再提你',()=>ref.update({snoozeUntil:old}))}
+    if(a==='empty'||a==='toss'){const old=it.emptyOn??null;await ref.update({emptyOn:today()});toast(it.name+' '+VERB(it),()=>ref.update({emptyOn:old}))}
+    if(a==='open'){const old=it.openedOn??null;await ref.update({openedOn:today()});toast(it.name+' 由今日開始計',()=>ref.update({openedOn:old}))}
     if(a==='del'){const row=b.closest('.sw');const ok=await confirmBox('Delete「'+it.name+'」？','連埋所有買入紀錄都會冇曬，救唔返㗎','Delete');
       if(!ok){if(row)row.scrollTo({left:0,behavior:'smooth'});return}
       for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
