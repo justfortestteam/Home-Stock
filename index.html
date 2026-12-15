@@ -40,18 +40,26 @@ header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .kpis{display:flex;gap:24px;flex-wrap:wrap}
 .kpis div{display:grid}.kpis b{font:800 34px/1 Outfit,sans-serif;color:var(--acc)}.kpis span{font-size:13px;color:var(--mute)}
 #auth{font-size:14px}
-#who{display:block;font-size:13px;color:var(--mute)}
+.hbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#menu{position:absolute;top:20px;right:16px;padding:0;width:44px;display:grid;place-items:center;background:var(--card)}#menu[hidden]{display:none}
+header .in{position:relative}header h1{padding-right:56px}
 #whose{margin-top:6px;font-size:15px;min-height:40px}
 .ro .acts,.ro #addSec,.other #shareSec{display:none}
+.out #sbar{display:none}
 .other #roNote{display:block}
 #roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
-<header><div class="in">
+<header><div class="in"><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div><h1>屋企存貨</h1><p>記低買咗乜，佢會估幾時用完、幾時過期</p></div>
-<div class="kpis"><div><button id="auth" hidden>用 Google 登入</button><span id="who"></span><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div><div><b id="kBuy">–</b><span>要買</span></div><div><b id="kExp">–</b><span>過期／快過期</span></div><div><b id="kAll">–</b><span>件物品</span></div></div>
+<div class="kpis"><div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div><div><b id="kBuy">–</b><span>要買</span></div><div><b id="kExp">–</b><span>過期／快過期</span></div><div><b id="kAll">–</b><span>件物品</span></div></div>
 </div></header>
 <main>
+<style>
+#sbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:0 0 4px;border-bottom:1px solid var(--line)}
+.searching .top,.searching #addSec{display:none}
+.searching #allSec{margin-top:12px;border-top:0;padding-top:0}
+</style>
+<div class="bar" id="sbar"><input id="q" type="search" placeholder="搜尋：屋企有冇呢樣嘢？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
 <p id="msg">載入緊…</p>
 <p id="roNote"></p>
 
@@ -101,7 +109,7 @@ form .wide{grid-column:1/-1}
 
 <style>
 #allSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.bar input{flex:1 1 220px}.bar select{flex:0 1 180px}
+.bar{display:flex;flex-wrap:wrap;gap:10px}.bar{flex-wrap:nowrap}.bar input{flex:1 1 auto}.bar select{flex:0 0 auto;width:auto;max-width:42%}
 #all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 .hist div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}
@@ -112,22 +120,45 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 </style>
 <section id="allSec">
 <h2>全部物品</h2>
-<div class="bar"><input id="q" type="search" placeholder="搜尋名稱、舖頭、位置"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
+
 <div id="all"></div>
-<div class="foot"><button id="xl">匯出 Excel</button><span>「仲有」＝延遲提醒 7 日；「用晒」＝即刻加入要買清單，並會令下次估算更準。</span></div>
+
 </section>
+
 <style>
-#shareSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
-#shareF{display:flex;flex-wrap:wrap;gap:10px}#shareF input{flex:1 1 240px}
+#scrim{position:fixed;inset:0;background:rgb(15 25 40/.35);display:none;z-index:7}
+#side{position:fixed;top:0;right:0;height:100%;width:min(380px,90vw);background:var(--card);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .25s ease;z-index:8;padding:20px 20px 40px;overflow-y:auto;visibility:hidden}
+.open #scrim{display:block}.open #side{transform:none;visibility:visible}
+#side h3{font:700 18px/1.2 Outfit,"Noto Sans HK",sans-serif;margin:0 0 8px}
+#side .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
+#side .acct{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px}
+#who{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+#side section{margin-top:28px}
+#side .help p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+</style>
+<div id="scrim"></div>
+<aside id="side" aria-label="更多選項">
+<div class="top"><h3 style="margin:0">更多</h3><button id="close" aria-label="關閉">關閉</button></div>
+<div class="acct"><span id="who"></span><button id="out">登出</button></div>
+<style>
+#shareSec{margin-top:28px}
+#shareF{display:grid;gap:10px}
 #viewers{display:grid;gap:8px;margin-top:12px}
 #viewers div span{flex:1}#viewers div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}
 </style>
 <section id="shareSec">
-<h2>分享畀朋友睇</h2>
+<h3>分享畀朋友睇</h3>
 <p class="hint">輸入朋友登入用嘅 Google 電郵。佢登入後可以喺上面揀睇你嘅紀錄。「可以改」即係佢可以新增、修改同刪除你嘅紀錄。</p>
-<form id="shareF"><input id="shareE" type="email" required placeholder="friend@gmail.com" autocomplete="off"><select id="shareL" style="flex:0 1 150px"><option value="">只可以睇</option><option value="1">可以改</option></select><button class="pri" type="submit">加入</button></form>
+<form id="shareF"><input id="shareE" type="email" required placeholder="friend@gmail.com" autocomplete="off"><select id="shareL"><option value="">只可以睇</option><option value="1">可以改</option></select><button class="pri" type="submit">加入</button></form>
 <div id="viewers"></div>
 </section>
+<section><h3>匯出</h3><p class="hint">下載所有物品同買入紀錄做 Excel 檔。</p><button id="xl">匯出 Excel</button></section>
+<section class="help"><h3>使用說明</h3>
+<p>「買咗」：記錄新買入，會自動填返上次嘅舖頭同價錢。</p>
+<p>「仲有」：延遲提醒 7 日。</p>
+<p>「用晒」：即刻加入要買清單，並會令下次估算更準。</p>
+<p>同一樣嘢買過兩次之後，App 就會開始估計幾時用完。</p></section>
+</aside>
 <div id="dlg" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="acts"><button id="dlgN">取消</button><button class="pri" id="dlgY">確定</button></div></div></div>
 </main>
 
@@ -277,7 +308,8 @@ document.addEventListener('click',async e=>{
     }
   }catch(err){fail(err)}
 });
-$('#q').addEventListener('input',render);$('#cat').addEventListener('change',render);
+function srch(){document.body.classList.toggle('searching',!!($('#q').value.trim()||$('#cat').value));render()}
+$('#q').addEventListener('input',srch);$('#cat').addEventListener('change',srch);
 
 $('#xl').addEventListener('click',async()=>{
   if(!window.XLSX)return;
@@ -297,7 +329,13 @@ let unsub=[],me=null,viewing=null,shareUnsub=[],mine=[],withMe=[];
 function wrap(uid){const base='users/'+uid+'/';return{
   doc:p=>{const r=doc(fs,base+p);return{set:d=>setDoc(r,d),update:d=>updateDoc(r,d),delete:()=>deleteDoc(r)}},
   collection:p=>({onSnapshot:(ok,bad)=>onSnapshot(collection(fs,base+p),ok,bad)})}}
-$('#auth').addEventListener('click',()=>{if(auth.currentUser)signOut(auth);else signInWithPopup(auth,new GoogleAuthProvider()).catch(fail)});
+$('#auth').addEventListener('click',()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail));
+function side(open){document.body.classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);if(open)$('#close').focus();else $('#menu').focus()}
+$('#menu').addEventListener('click',()=>side(true));
+$('#close').addEventListener('click',()=>side(false));
+$('#scrim').addEventListener('click',()=>side(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))side(false)});
+$('#out').addEventListener('click',()=>{side(false);signOut(auth)});
 function watch(uid){
   unsub.forEach(f=>f());unsub=[];items=[];buys=[];gotI=gotB=false;viewing=uid;
   const o=withMe.find(x=>x.ownerUid===uid);
@@ -335,10 +373,10 @@ $('#viewers').addEventListener('click',async e=>{
 });
 onAuthStateChanged(auth,u=>{
   unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];items=[];buys=[];gotI=gotB=false;mine=[];withMe=[];me=u;viewing=null;
-  $('#auth').hidden=false;document.body.classList.remove('ro');
-  if(!u){db=null;$('#auth').textContent='用 Google 登入';$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='請先登入。';
+  document.body.classList.remove('ro','open','searching');document.body.classList.toggle('out',!u);$('#q').value='';$('#cat').value='';$('#auth').hidden=!!u;$('#menu').hidden=!u;
+  if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='請先登入。';
     ['#buyList','#expList','#all','#viewers'].forEach(s=>$(s).innerHTML='');['#kBuy','#kExp','#kAll'].forEach(s=>$(s).textContent='–');return}
-  $('#auth').textContent='登出';$('#who').textContent=u.email||'';
+  $('#who').textContent='已登入：'+(u.email||'');
   watch(u.uid);
   shareUnsub.push(onSnapshot(query(collection(fs,'shares'),where('ownerUid','==',u.uid)),s=>{mine=s.docs.map(d=>({id:d.id,...d.data()}));viewerList()},fail));
   shareUnsub.push(onSnapshot(query(collection(fs,'shares'),where('viewerEmail','==',(u.email||'').toLowerCase())),s=>{withMe=s.docs.map(d=>({id:d.id,...d.data()}));whoseList()},fail));
