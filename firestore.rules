@@ -2,35 +2,54 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ===== 白名單設定 =====
+    // App 主人嘅 Google 電郵（細楷），要同 firebase-config.js 入面嘅 ownerEmail 一樣
+    function ownerEmail() { return 'angelact.ai01@gmail.com'; }
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isOwner() { return signedIn() && myEmail() == ownerEmail(); }
+    function isMember() {
+      return signedIn() && (isOwner() ||
+        exists(/databases/$(database)/documents/members/$(myEmail())));
+    }
     function shareOf(uid) {
-      return /databases/$(database)/documents/shares/$(uid + '_' + request.auth.token.email.lower());
+      return /databases/$(database)/documents/shares/$(uid + '_' + myEmail());
     }
 
-    // 自己嘅資料：自己讀寫；被分享嘅朋友可以讀，有「可以改」權限先可以寫
+    // 白名單：只有主人可以加或者移除；每個人只可以睇自己有冇喺名單
+    match /members/{email} {
+      allow read: if isOwner() || (signedIn() && email == myEmail());
+      allow write: if isOwner();
+    }
+
+    // 自己嘅資料：要喺白名單；自己讀寫，被分享嘅朋友可以讀，有「可以改」先可以寫
     match /users/{uid}/{document=**} {
-      allow read: if request.auth != null && (
+      allow read: if isMember() && (
         request.auth.uid == uid || exists(shareOf(uid))
       );
-      allow write: if request.auth != null && (
+      allow write: if isMember() && (
         request.auth.uid == uid ||
         (exists(shareOf(uid)) && get(shareOf(uid)).data.canEdit == true)
       );
     }
 
-    // 分享紀錄：文件 ID = <擁有人 uid>_<朋友電郵>，只有擁有人可以新增、改權限、移除
+    // 分享紀錄：文件 ID = <擁有人 uid>_<朋友電郵>
     match /shares/{id} {
-      allow read: if request.auth != null && (
+      allow read: if isMember() && (
         resource.data.ownerUid == request.auth.uid ||
-        resource.data.viewerEmail == request.auth.token.email.lower()
+        resource.data.viewerEmail == myEmail()
       );
-      allow create: if request.auth != null
+      allow create: if isMember()
         && request.resource.data.ownerUid == request.auth.uid
         && id == request.auth.uid + '_' + request.resource.data.viewerEmail;
-      allow update: if request.auth != null
+      allow update: if isMember()
         && resource.data.ownerUid == request.auth.uid
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.viewerEmail == resource.data.viewerEmail;
-      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+      allow delete: if isMember() && resource.data.ownerUid == request.auth.uid;
     }
   }
 }

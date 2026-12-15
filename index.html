@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>屋企存貨</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -45,6 +46,9 @@ header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .hbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#menu{position:absolute;top:20px;right:16px;padding:0;width:44px;display:grid;place-items:center;background:var(--card)}#menu[hidden]{display:none}
 header .in{position:relative}header h1{padding-right:56px}
 #whose{margin-top:6px;font-size:15px;min-height:40px}
+#noInv{max-width:520px;margin:40px auto;text-align:center;display:grid;gap:12px;justify-items:center}#noInv p{margin:0;color:var(--mute)}
+.locked main>*:not(#msg):not(#noInv):not(#side):not(#scrim):not(#dlg),.locked #sbar{display:none!important}
+#memF{display:grid;gap:10px}#members{display:grid;gap:8px;margin-top:12px}#members div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}#members span{overflow-wrap:anywhere;flex:1}
 .ro .acts,.ro #addSec,.other #shareSec{display:none}
 .out #sbar{display:none}
 .other #roNote{display:block}
@@ -63,6 +67,7 @@ header .in{position:relative}header h1{padding-right:56px}
 </style>
 <div class="bar" id="sbar"><input id="q" type="search" placeholder="屋企仲有冇…？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
 <p id="msg">載入緊…</p>
+<div id="noInv" hidden><h2>你未被邀請喎</h2><p>呢個 App 淨係畀受邀請嘅人用，想用就搵 App 主人加你入名單</p><p id="noInvWho"></p><button type="button" id="noInvOut">登出</button></div>
 <p id="roNote"></p>
 
 <style>
@@ -197,6 +202,9 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <aside id="side" aria-label="更多選項">
 <div class="top"><h3 style="margin:0">更多</h3><button id="close" aria-label="關閉">關閉</button></div>
 <div class="acct"><span id="who"></span><button id="out">登出</button></div>
+<section id="memSec" hidden><h3>邊個可以用</h3><p class="hint">淨係名單上嘅 Google 電郵先可以登入用呢個 App，佢哋各自有自己嘅紀錄</p>
+<form id="memF"><input id="memE" type="email" required placeholder="friend@gmail.com" autocomplete="off"><button class="pri" type="submit">加入名單</button></form>
+<div id="members"></div></section>
 <style>
 #shareSec{margin-top:28px}
 #shareF{display:grid;gap:10px}
@@ -234,8 +242,8 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,setDoc,updateDoc,deleteDoc,collection,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {firebaseConfig} from "./firebase-config.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig,ownerEmail} from "./firebase-config.js";
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -556,7 +564,31 @@ $('#viewers').addEventListener('click',async e=>{
   const x=mine.find(m=>m.id===b.dataset.unshare);
   if(x&&await confirmBox('唔再分享？',x.viewerEmail+' 之後睇唔到你嘅紀錄','唔再分享'))deleteDoc(doc(fs,'shares/'+x.id)).catch(fail);
 });
-onAuthStateChanged(auth,u=>{
+const OWNER=(ownerEmail||'').trim().toLowerCase();
+let memUnsub=null,members=[];
+function memList(){$('#members').innerHTML=members.length?members.map(m=>'<div><span>'+esc(m.id)+'</span><button data-unmem="'+esc(m.id)+'">移除</button></div>').join(''):'<div class="empty">名單仲係吉嘅</div>'}
+$('#memF').addEventListener('submit',async e=>{e.preventDefault();const em=$('#memE').value.trim().toLowerCase();if(!em||em===OWNER)return;
+  try{await setDoc(doc(fs,'members/'+em),{addedAt:today()});$('#memE').value='';$('#msg').textContent='搞掂，'+em+' 可以用喇'}catch(err){fail(err)}});
+$('#members').addEventListener('click',async e=>{const b=e.target.closest('button[data-unmem]');if(!b)return;const em=b.dataset.unmem;
+  if(await confirmBox('唔再畀 '+em+' 用呢個 App？佢嘅紀錄會保留，但佢登入唔到'))deleteDoc(doc(fs,'members/'+em)).catch(fail)});
+$('#noInvOut').addEventListener('click',()=>signOut(auth));
+async function isMember(u){
+  const em=(u.email||'').toLowerCase();
+  if(OWNER&&em===OWNER)return true;
+  try{const d=await getDoc(doc(fs,'members/'+em));return d.exists()}catch(e){return false}
+}
+onAuthStateChanged(auth,async u=>{
+  if(memUnsub){memUnsub();memUnsub=null}members=[];
+  document.body.classList.remove('locked');$('#noInv').hidden=true;$('#memSec').hidden=true;
+  if(u&&!(await isMember(u))){
+    me=null;db=null;unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];
+    document.body.classList.add('locked');$('#noInv').hidden=false;$('#noInvWho').textContent='你而家用緊：'+(u.email||'');
+    $('#msg').textContent='';$('#auth').hidden=true;$('#menu').hidden=true;return;
+  }
+  if(u&&OWNER&&(u.email||'').toLowerCase()===OWNER){
+    $('#memSec').hidden=false;
+    memUnsub=onSnapshot(collection(fs,'members'),s=>{members=s.docs.map(d=>({id:d.id}));memList()},fail);
+  }
   unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];items=[];buys=[];gotI=gotB=false;mine=[];withMe=[];me=u;viewing=null;
   document.body.classList.remove('ro','open','searching');document.body.classList.toggle('out',!u);$('#q').value='';$('#cat').value='';$('#auth').hidden=!!u;$('#menu').hidden=!u;
   if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='登入先啦';
