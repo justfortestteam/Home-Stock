@@ -57,7 +57,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
-<header><div class="in"><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<header><div class="in"><button type="button" id="back" data-pg="all" aria-label="返回"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div class="ttl"><h1>內務府</h1></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
@@ -67,7 +67,6 @@ header .in{position:relative}header h1{padding-right:56px}
 .searching .top,.searching #addSec{display:none}
 .searching #allSec{margin-top:12px;border-top:0;padding-top:0}
 </style>
-<button type="button" id="back" data-pg="all">‹ 返回</button>
 <div class="bar" id="sbar"><input id="q" type="search" placeholder="屋企仲有冇…？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
 <p id="msg">載入緊…</p>
 <div id="noInv" hidden><h2>你未被邀請喎</h2><p>呢個 App 淨係畀受邀請嘅人用，想用就搵 App 主人加你入名單</p><p id="noInvWho"></p><button type="button" id="noInvOut">登出</button></div>
@@ -282,8 +281,8 @@ input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
 .sk{padding:0;overflow:hidden;gap:0}.sk .im{border-radius:0}.sk .im:has(img){padding:0}.sk .r{padding:8px 10px}
 .mk{padding:0 0 10px;overflow:hidden}.mk .im{border-radius:0}.mk .im:has(img){padding:0}.mk .mtop>:not(.im){margin-inline:10px}.mk .acts{padding:0 10px}
 /* header: menu left (no box), centred title, bell right; side panel from the left */
-header .ttl{flex:1 1 100%;text-align:left}
-header h1{padding:0 56px 0 40px!important}
+header .ttl{flex:1 1 100%;text-align:center}
+header h1{padding:0 52px!important}
 header .in #menu,#menu{left:6px;right:auto;background:none!important;border:0!important;box-shadow:none;color:var(--ink)}
 header .in #bell,#bell{right:6px}
 #side{left:0;right:auto;transform:translateX(-105%);border-right:0}
@@ -296,8 +295,9 @@ header .in #bell,#bell{right:6px}
 #addBtn{position:fixed;z-index:6;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;min-height:58px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:light-dark(#fff,#121a19);box-shadow:0 8px 22px rgb(20 90 80/.35)}#addBtn:active{transform:scale(.94)}#addBtn[hidden],.pg-add #addBtn,.open #addBtn{display:none}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
-#back{display:none;border:0;background:none;color:var(--acc);font-weight:700;font-size:16px;padding:10px 0;min-height:44px}
-body:not(.pg-all) #back{display:inline-flex}
+#back{display:none;position:absolute;left:6px;top:20px;width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);place-items:center}
+header .in #back{top:12px;height:36px;min-height:36px;width:36px}
+body:not(.pg-all) #back{display:grid}body:not(.pg-all) #menu{display:none!important}
 .pg-add #sbar,.pg-alert #sbar{display:none}
 .pg-add #addSec{margin-top:4px}
 #stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
@@ -306,7 +306,6 @@ body:not(.pg-all) #back{display:inline-flex}
 #tabs button[aria-current=page]{background:var(--card);color:var(--acc);font-weight:700;box-shadow:0 1px 3px rgb(20 60 55/.12)}
 #bell{position:absolute;top:20px;right:68px;width:44px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--ink)}#bell[aria-current=page]{color:var(--acc)}#bell[hidden]{display:none}
 #tabBadge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e0533d;color:#fff;font:700 11px/18px Outfit,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--head)}
-header h1{padding-right:110px!important}
 #sbar{position:static!important;padding:4px 0 0!important}
 .out #stick,.locked #stick{display:none}
 .out #stick,.locked #stick{display:none}
