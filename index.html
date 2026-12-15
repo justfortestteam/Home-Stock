@@ -138,7 +138,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 <datalist id="names"></datalist>
 <p class="known wide" id="known" hidden></p>
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
-<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></label>
+<div class="priceF"><label for="fPrice">價錢</label><div class="prow"><select id="fCur" aria-label="貨幣"><option>HKD</option><option>JPY</option><option value="__other">其他…</option></select><input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></div><input id="fCurO" hidden maxlength="3" autocomplete="off" autocapitalize="characters" placeholder="貨幣代碼" aria-label="貨幣代碼"></div>
 <label class="cat wide">類別<button type="button" id="catBtn" class="pick" aria-haspopup="dialog"><span id="catTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><select id="fCat" hidden tabindex="-1"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select><select id="fSub" hidden tabindex="-1"></select></label>
 <label class="wide">邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 
@@ -343,6 +343,7 @@ body.pg-add #fBtn{position:fixed;z-index:6;left:50%;transform:translateX(-50%);w
 .mgrid .mfull{grid-column:1/-1}
 .chips.flow{display:flex;flex-wrap:wrap;gap:6px}.chips.flow button{padding:0 12px;min-width:56px}.mgrid .expF input{margin-top:6px}
 .more .chips button{background:var(--card)}.more .chips button[aria-pressed=true]{background:var(--accbg)}
+.priceF{display:grid;gap:6px;font-size:14px;color:var(--mute)}.prow{display:flex;gap:6px}#fCur{flex:0 0 74px;width:74px!important;padding:0 26px 0 10px!important;background-position:right 8px center!important;font-size:15px;color:var(--ink)}.prow input{flex:1 1 auto;min-width:0}#fCurO{text-transform:uppercase}
 </style>
 
 
@@ -415,14 +416,14 @@ function info(it){
 
 function card(it,inf,mode){
   const l=inf.last;
-  const sub=[l&&l.price!==''&&l.price!=null?'上次 HK$'+l.price+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
+  const sub=[l&&money(l)?'上次 '+money(l)+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
   const tag=mode==='exp'&&inf.ex?inf.ex:inf.stock;
   let acts='';
   if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／${VERB(it)}</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
   else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有㗎</button>`;
   else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'又開咗':'開咗'}</button>`:''}`;
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
-  const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
+  const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${esc(money(b))} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
   const ph=okPhoto(it.photo)?`<img class="ph" src="${esc(it.photo)}" alt="" data-big="${esc(it.id)}">`:'';
   const body=`<div class="it"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
@@ -478,6 +479,16 @@ $('#dlgY').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask
 $('#dlgN').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask(false)});
 
 let toastT;function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.append(el)}el.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span>';el.querySelector('span').textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2500)}
+const CUR_SYM={HKD:'HK$',JPY:'¥',USD:'US$',THB:'฿',KRW:'₩',CNY:'¥',TWD:'NT$',EUR:'€',GBP:'£'};
+function money(b){if(!b)return '';const hk=b.price!=null&&b.price!=='';if(b.cur&&b.cur!=='HKD'&&b.orig!=null){const o=(CUR_SYM[b.cur]||b.cur+' ')+Number(b.orig).toLocaleString('en');return o+(hk?'（約 HK$'+b.price+'）':'（HK$ 未計到）')}return hk?'HK$'+b.price:''}
+async function fxRates(){const k='fxHKD';try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&c.d===today())return c}catch(_){}
+  try{const r=await fetch('https://open.er-api.com/v6/latest/HKD');const j=await r.json();if(j.result==='success'){const c={d:today(),rates:j.rates};try{localStorage.setItem(k,JSON.stringify(c))}catch(_){}return c}}catch(_){}
+  try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c)return {...c,old:true}}catch(_){}return null}
+async function toHKD(amt,cur){const fx=await fxRates();const r=fx&&fx.rates&&fx.rates[cur];if(!r)return null;return {hkd:Math.round(amt/r*10)/10,rate:r,est:!!fx.old}}
+let fxBusy=false;async function fxBackfill(){if(fxBusy||document.body.classList.contains('ro')||!db)return;const todo=buys.filter(b=>b.cur&&b.cur!=='HKD'&&b.orig!=null&&(b.price==null||b.fxEst));if(!todo.length)return;fxBusy=true;
+  try{const fx=await fxRates();if(fx&&!fx.old)for(const b of todo){const r=fx.rates[b.cur];if(r)await db.doc('buys/'+b.id).update({price:Math.round(b.orig/r*10)/10,rate:r,fxEst:false})}}catch(e){console.warn(e)}fxBusy=false}
+function curSync(){const o=$('#fCur').value==='__other';$('#fCurO').hidden=!o;if(o&&!$('#fCurO').value)$('#fCurO').focus()}
+function curFill(){const sel=$('#fCur'),keep=sel.value;const used=[...new Set(buys.map(b=>b.cur).filter(c=>c&&c!=='HKD'&&c!=='JPY'))];sel.innerHTML=['HKD','JPY',...used].map(c=>'<option>'+esc(c)+'</option>').join('')+'<option value="__other">其他…</option>';if([...sel.options].some(o=>o.value===keep))sel.value=keep}
 function fail(e){console.error(e);$('#msg').textContent='出咗少少事：'+(e&&e.message||e)}
 
 const SHOPS=['百佳','惠康','屈臣氏','萬寧','7-Eleven','OK便利店','HKTVmall','莎莎','日本城','AEON','街市'];
@@ -495,7 +506,7 @@ function setPick(sel,inp,val){
 }
 function pickVal(sel,inp){const v=$(sel).value;return v==='__other'?$(inp).value.trim():v}
 function wirePick(sel,inp){$(sel).addEventListener('change',()=>{const o=$(sel).value==='__other';$(inp).hidden=!o;if(o){$(inp).value='';$(inp).focus()}})}
-wirePick('#fShopSel','#fShop');wirePick('#fLocSel','#fLoc');
+wirePick('#fShopSel','#fShop');$('#fCur').addEventListener('change',curSync);wirePick('#fLocSel','#fLoc');
 function chipSync(id){const sel=$('#'+id),box=document.querySelector('.chips[data-for="'+id+'"]');if(!sel||!box)return;
   const opts=[...sel.options].filter(o=>!(o.value===''&&!o.textContent.trim()));
   const blank=opts.filter(o=>o.value===''),rest=opts.filter(o=>o.value!=='');
@@ -564,7 +575,7 @@ function known(){
   if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
-  $('#known').textContent='老朋友嚟㗎'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'');
+  $('#known').textContent='老朋友嚟㗎'+(l?'（上次 '+l.date+(money(l)?'，'+money(l):'')+'）':'');
   $('#known').hidden=false;
 }
 $('#fName').addEventListener('change',known);$('#fName').addEventListener('blur',known);
@@ -609,7 +620,7 @@ function expSync(){const v=$('#fExp').value;$('#fExp').parentElement.toggleAttri
 document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{$('#fExp').value=addDays($('#fDate').value||today(),Number(b.dataset.exp));expSync()}));
 $('#fExp').addEventListener('change',expSync);$('#fExp').addEventListener('input',expSync);$('#fExp').addEventListener('click',e=>{try{e.target.showPicker()}catch(_){}});$('#fDate').addEventListener('change',expSync);
 $('#expNA').addEventListener('click',()=>{$('#fExp').value='';expSync()});
-function resetForm(){openNow='1';pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;chipSync('fLocSel');chipSync('fCycle');$('#known').hidden=true;paoShow();expSync()}
+function resetForm(){openNow='1';pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#fCur').value='HKD';$('#fCurO').value='';$('#fCurO').hidden=true;chipSync('fLocSel');chipSync('fCycle');$('#known').hidden=true;paoShow();expSync()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -626,8 +637,10 @@ $('#f').addEventListener('submit',async e=>{
     if(pendingCode){const others=items.find(i=>i!==it&&(i.barcodes||[]).includes(pendingCode));if(!others)patch.barcodes=[...new Set([...((it&&it.barcodes)||[]),pendingCode])]}
     if(it){await db.doc('items/'+it.id).update(patch)}
     else{it={id:uid()};await db.doc('items/'+it.id).set({name,...patch,created:today()})}
-    const p=$('#fPrice').value;
-    await db.doc('buys/'+uid()).set({itemId:it.id,date:$('#fDate').value,qty:Number($('#fQty').value)||1,price:p===''?null:Number(p),shop:pickVal('#fShopSel','#fShop'),expiry:$('#fExp').value||null});
+    const p=$('#fPrice').value;let cur=$('#fCur').value;if(cur==='__other')cur=($('#fCurO').value.trim().toUpperCase()||'HKD');
+    const buy={itemId:it.id,date:$('#fDate').value,qty:Number($('#fQty').value)||1,price:p===''?null:Number(p),shop:pickVal('#fShopSel','#fShop'),expiry:$('#fExp').value||null};
+    if(p!==''&&cur!=='HKD'){const c=await toHKD(Number(p),cur);Object.assign(buy,{cur,orig:Number(p),price:c?c.hkd:null,rate:c?c.rate:null,fxEst:c?c.est:false})}
+    await db.doc('buys/'+uid()).set(buy);
     // a fresh purchase clears "used up", snooze and opened state
     await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:($('#fPao').value&&openNow)?($('#fDate').value||today()):null});
     resetForm();
@@ -647,7 +660,7 @@ document.addEventListener('click',async e=>{
       const l=info(it).last;if(l){setPick('#fShopSel','#fShop',l.shop);$('#fPrice').value=l.price??''}
       $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
     }
-    if(a==='delbuy'){const bd=buys.find(x=>x.id===b.dataset.buy);if(bd&&await confirmBox('Delete呢次買入？',bd.date+' · ×'+bd.qty+(bd.price!=null&&bd.price!==''?' · HK$'+bd.price:'')+'\n其他紀錄唔會郁','Delete'))await db.doc('buys/'+bd.id).delete();return}
+    if(a==='delbuy'){const bd=buys.find(x=>x.id===b.dataset.buy);if(bd&&await confirmBox('Delete呢次買入？',bd.date+' · ×'+bd.qty+(money(bd)?' · '+money(bd):'')+'\n其他紀錄唔會郁','Delete'))await db.doc('buys/'+bd.id).delete();return}
     if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
     if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
     if(a==='open')await ref.update({openedOn:today()});
@@ -665,7 +678,7 @@ $('#xl').addEventListener('click',async()=>{
   if(!window.XLSX)return;
   const byId=Object.fromEntries(items.map(i=>[i.id,i]));
   const s1=items.map(it=>{const f=info(it);return{物品:it.name,類別:it.cat||'',子類別:it.sub||'',位置:it.loc||'',狀態:f.stock.txt,估計用完日:f.runout||'',到期:f.exp||'',開封日:it.openedOn||'',開封後月數:it.pao||'',上次價錢HKD:f.last?.price??'',上次舖頭:f.last?.shop||''}});
-  const s2=buys.slice().sort((a,b)=>a.date<b.date?1:-1).map(b=>({日期:b.date,物品:byId[b.itemId]?.name||'',數量:b.qty,價錢HKD:b.price??'',舖頭:b.shop||'',到期日:b.expiry||''}));
+  const s2=buys.slice().sort((a,b)=>a.date<b.date?1:-1).map(b=>({日期:b.date,物品:byId[b.itemId]?.name||'',數量:b.qty,價錢HKD:b.price??'',原價:b.cur&&b.cur!=='HKD'?b.cur+' '+(b.orig??''):'',舖頭:b.shop||'',到期日:b.expiry||''}));
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s1),'物品');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s2),'買入紀錄');
@@ -705,7 +718,7 @@ function watch(uid){
   unsub.push(w.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));gotI=true;render()},fail));
   CATS=DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply();
   unsub.push(w.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='cats');const l=d&&d.data().list;CATS=Array.isArray(l)?l.map(c=>({n:String(c.n),s:(c.s||[]).map(String)})):DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply()},fail));
-  unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render()},fail));
+  unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render();curFill();fxBackfill()},fail));
 }
 function whoseList(){
   const sel=$('#whose');
