@@ -702,7 +702,7 @@ $('#f').addEventListener('submit',async e=>{
     await db.doc('buys/'+uid()).set({itemId:it.id,date:$('#fDate').value,qty:Number($('#fQty').value)||1,price:p===''?null:Number(p),shop:pickVal('#fShopSel','#fShop'),expiry:$('#fExp').value||null});
     // a fresh purchase clears "used up", snooze and opened state
     await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:($('#fPao').value&&openNow)?($('#fDate').value||today()):null});
-    resetForm();
+    resetForm();go('all',true);
     toast(name+' 已經入庫');
   }catch(err){fail(err)}
   $('#fBtn').disabled=false;
