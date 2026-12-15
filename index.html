@@ -51,7 +51,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
 <header><div class="in"><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<div><h1>屋企存貨</h1><p>記低買咗乜，佢會估幾時用完、幾時過期</p></div>
+<div><h1>屋企存貨</h1><p>買咗乜、用晒未、過咗期未，交俾我睇住</p></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
 <main>
@@ -60,7 +60,7 @@ header .in{position:relative}header h1{padding-right:56px}
 .searching .top,.searching #addSec{display:none}
 .searching #allSec{margin-top:12px;border-top:0;padding-top:0}
 </style>
-<div class="bar" id="sbar"><input id="q" type="search" placeholder="搜尋：屋企有冇呢樣嘢？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
+<div class="bar" id="sbar"><input id="q" type="search" placeholder="屋企仲有冇…？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
 <p id="msg">載入緊…</p>
 <p id="roNote"></p>
 
@@ -77,8 +77,8 @@ header .in{position:relative}header h1{padding-right:56px}
 .empty{color:var(--mute);font-size:15px;padding:14px;border:1px dashed var(--line);border-radius:14px}
 </style>
 <div class="top">
-<section id="buySec"><h2>要買 <span class="cnt" id="kBuy"></span></h2><div class="list" id="buyList"></div></section>
-<section id="expSec"><h2>過期／快過期 <span class="cnt" id="kExp"></span></h2><div class="list" id="expList"></div></section>
+<section id="buySec"><h2>要補貨喇 <span class="cnt" id="kBuy"></span></h2><div class="list" id="buyList"></div></section>
+<section id="expSec"><h2>就嚟過期 <span class="cnt" id="kExp"></span></h2><div class="list" id="expList"></div></section>
 </div>
 
 <style>
@@ -99,14 +99,20 @@ form .wide{grid-column:1/-1}
 #ask{position:fixed;inset:0;z-index:21;background:rgb(0 0 0/.5);display:grid;place-items:end center;padding:16px}
 #ask>div{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(100%,440px);display:grid;gap:12px}
 #ask h3{margin:0;font-size:18px}#ask p{margin:0;font-size:14px;color:var(--mute)}
+.phF{display:grid;gap:4px;font-size:14px;color:var(--mute)}.phRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phBtn{display:inline-flex!important;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+#phPrev{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.it .h{align-items:center}.it .nm{display:flex;align-items:center;gap:10px;min-width:0}
+.it .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line);cursor:zoom-in}
+#bigPh{position:fixed;inset:0;z-index:22;background:rgb(0 0 0/.8);display:grid;place-items:center;padding:16px}#bigPh img{max-width:100%;max-height:80vh;border-radius:14px}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:4px 0 14px}
 #f label>input[hidden]{display:none}#f label>select+input{margin-top:6px}
 </style>
 <section id="addSec">
-<h2>記錄買入</h2>
-<p class="hint">有 * 嘅係必填。揀返以前買過嘅嘢，類別同位置會自動填好。</p>
+<h2>又買咗嘢？</h2>
+
 <form id="f">
 <div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
 <p class="code wide" id="codeNote" hidden></p>
@@ -116,6 +122,8 @@ form .wide{grid-column:1/-1}
 <label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：25"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 <label class="cat">類別<select id="fCat"><option>食物</option><option>飲品</option><option selected>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
+<label>子類別<select id="fSub"></select></label>
+<div class="phF"><span>相片</span><div class="phRow"><img id="phPrev" alt="物品相片預覽" hidden><label class="phBtn" for="fPhoto"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phTxt">影相／揀相</span></label><input id="fPhoto" type="file" accept="image/*" hidden><button type="button" id="phDel" hidden>移除</button></div></div>
 <label>到期日<input id="fExp" type="date"></label>
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
@@ -123,7 +131,7 @@ form .wide{grid-column:1/-1}
 <label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
 <label>一件大約用幾耐<select id="fCycle"><option value="">唔知（App 會自己估）</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
 </div></details>
-<button class="pri wide" type="submit" id="fBtn">儲存</button>
+<button class="pri wide" type="submit" id="fBtn">記低佢</button>
 </form>
 </section>
 
@@ -131,15 +139,35 @@ form .wide{grid-column:1/-1}
 #allSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
 .bar{display:flex;flex-wrap:wrap;gap:10px}.bar{flex-wrap:nowrap}.bar input{flex:1 1 auto}.bar select{flex:0 0 auto;width:auto;max-width:42%}
 #all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+#all.v-m{grid-template-columns:repeat(2,minmax(0,1fr))}#all.v-s{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:900px){#all.v-m{grid-template-columns:repeat(4,minmax(0,1fr))}#all.v-s{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.allH{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.allH h2{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
+.seg button{min-height:36px;min-width:40px;border:0;border-radius:8px;background:none;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--accbg);color:var(--acc)}
+.sk{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.sk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sk .im{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--accbg);display:grid;place-items:center;text-align:center;padding:6px;color:var(--acc);font-weight:700;font-size:14px;line-height:1.25;word-break:break-all}
+.sk .im img{width:100%;height:100%;object-fit:cover}
+.sk .r{display:flex;justify-content:space-between;align-items:center;gap:4px}.sk .q{font-size:13px;color:var(--mute)}
+.sk .tag{font-size:12px;padding:1px 7px}
+.mk{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.mk .top{all:unset;cursor:pointer;display:grid;gap:8px}.mk .im{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--accbg);display:grid;place-items:center;color:var(--acc);font-weight:700;font-size:15px;padding:6px;text-align:center}
+.mk .im img{width:100%;height:100%;object-fit:cover}.mk .n{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk .s{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mk .tag{justify-self:start;font-size:12px}
+.mk .acts button{min-height:36px;font-size:13px;padding:0 10px;flex:1}
+#sheet{position:fixed;inset:0;z-index:21;background:rgb(0 0 0/.45);display:grid;place-items:end center;padding:12px}
+#sheet>div{width:min(100%,480px);max-height:85vh;overflow:auto;background:var(--bg);border-radius:18px;padding:12px;display:grid;gap:10px}
+#sheet .x{justify-self:end}
 details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 .hist div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}
 .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;font-size:14px;color:var(--mute)}
-#dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:9}
+#dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:30}
 #dlg div{background:var(--bg);border-radius:14px;padding:20px;max-width:380px;display:grid;gap:14px}
 #dlg .acts{justify-content:flex-end}
 </style>
 <section id="allSec">
-<h2>全部物品</h2>
+<div class="allH"><h2>屋企有啲咩</h2><div class="seg" role="group" aria-label="顯示大小"><button type="button" data-v="s" aria-pressed="false">S</button><button type="button" data-v="m" aria-pressed="false">M</button><button type="button" data-v="l" aria-pressed="true">L</button></div></div>
 
 <div id="all"></div>
 
@@ -168,25 +196,27 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 </style>
 <section id="shareSec">
 <h3>分享畀朋友睇</h3>
-<p class="hint">輸入朋友登入用嘅 Google 電郵。佢登入後可以喺上面揀睇你嘅紀錄。「可以改」即係佢可以新增、修改同刪除你嘅紀錄。</p>
+<p class="hint">輸入朋友登入用嘅 Google 電郵，佢登入後可以喺頂部揀睇你嘅紀錄<br>「可以改」即係佢可以新增、修改同刪除你嘅紀錄</p>
 <form id="shareF"><input id="shareE" type="email" required placeholder="friend@gmail.com" autocomplete="off"><select id="shareL"><option value="">只可以睇</option><option value="1">可以改</option></select><button class="pri" type="submit">加入</button></form>
 <div id="viewers"></div>
 </section>
-<section><h3>匯出</h3><p class="hint">下載所有物品同買入紀錄做 Excel 檔。</p><button id="xl">匯出 Excel</button></section>
-<section class="help"><h3>使用說明</h3>
-<p>「買咗」：記錄新買入，會自動填返上次嘅舖頭同價錢。</p>
-<p>「仲有」：延遲提醒 7 日。</p>
-<p>「用晒」：即刻加入要買清單，並會令下次估算更準。</p>
-<p>同一樣嘢買過兩次之後，App 就會開始估計幾時用完。</p></section>
+<section><h3>匯出</h3><p class="hint">成個存貨連買入紀錄，一鍵變 Excel</p><button id="xl">匯出 Excel</button></section>
+<section class="help"><h3>點用？</h3>
+<p>「買咗」：記低新買嘅，上次喺邊買、幾錢自動填返</p>
+<p>「仲有㗎」：7 日後先再煩你</p>
+<p>「用晒喇」：即刻放入要補貨，下次仲估得準啲</p>
+<p>同一樣嘢買過兩次，我就識估幾時用晒</p></section>
 </aside>
-<div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">將條碼對準框內，盡量拉近同保持光線充足</p></div>
+<div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
-<h3 id="askT">未見過呢個條碼</h3><p id="askCode"></p>
-<button type="button" class="pri" id="askNew">記錄做新物品</button>
-<label>或者連結去現有物品（例如轉咗牌子）<select id="askSel"></select></label>
+<h3 id="askT">呢個條碼未見過喎</h3><p id="askCode"></p>
+<button type="button" class="pri" id="askNew">當新嘢記低</button>
+<label>定係轉咗牌子？連去舊嗰樣<select id="askSel"></select></label>
 <button type="button" id="askLink">連結</button>
 <button type="button" id="askX">取消</button>
 </div></div>
+<div id="bigPh" hidden role="dialog" aria-modal="true" aria-label="相片"><img alt=""></div>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-label="物品詳情"><div><button type="button" class="x" id="sheetX">關閉</button><div id="sheetBody"></div></div></div>
 <div id="dlg" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="acts"><button id="dlgN">取消</button><button class="pri" id="dlgY">確定</button></div></div></div>
 </main>
 
@@ -233,55 +263,79 @@ function info(it){
   const runout=last&&dpu?addDays(last.date,dpu*(Number(last.qty)||1)):null;
   const snoozed=it.snoozeUntil&&it.snoozeUntil>t;
   let stock;
-  if(!last)stock={k:'none',txt:'未有買入紀錄',c:'t-mute'};
-  else if(out)stock={k:'buy',txt:'用晒',c:'t-red'};
-  else if(!runout)stock={k:'none',txt:'未夠資料估算',c:'t-mute'};
+  if(!last)stock={k:'none',txt:'未買過',c:'t-mute'};
+  else if(out)stock={k:'buy',txt:'用晒喇',c:'t-red'};
+  else if(!runout)stock={k:'none',txt:'資料未夠，估唔到住',c:'t-mute'};
   else{
     const left=diff(t,runout);
-    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'估計已用完':'約 '+left+' 日後用完',c:'t-red'};
-    else stock={k:'ok',txt:snoozed&&left<=LEAD?'已延遲提醒':'約 '+left+' 日後用完',c:'t-ok'};
+    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'應該用晒喇':'撐多 '+left+' 日',c:'t-red',left};
+    else stock={k:'ok',left,txt:snoozed&&left<=LEAD?'等陣先提你':'仲撐到 '+left+' 日',c:'t-ok'};
   }
   // expiry: printed date or after-opening limit, whichever first
   let exp=null,why='';
   if(last&&!out){
-    if(last.expiry){exp=last.expiry;why='到期'}
-    if(it.openedOn&&it.pao){const o=addMonths(it.openedOn,it.pao);if(!exp||o<exp){exp=o;why='開封期限'}}
+    if(last.expiry){exp=last.expiry;why='過期'}
+    if(it.openedOn&&it.pao){const o=addMonths(it.openedOn,it.pao);if(!exp||o<exp){exp=o;why='開封期'}}
   }
   let ex=null;
   if(exp){const d=diff(t,exp);
-    if(d<0)ex={k:'gone',txt:why+'已過 '+(-d)+' 日',c:'t-red'};
-    else if(d<=SOON)ex={k:'soon',txt:d===0?why+'：今日':why+'：'+d+' 日後',c:'t-amb'};
+    const op=why==='開封期';
+    if(d<0)ex={k:'gone',txt:op?'開咗封太耐，唔好搏':'過咗期 '+(-d)+' 日，唔好搏',c:'t-red'};
+    else if(d<=SOON)ex={k:'soon',txt:d===0?(op?'今日要用晒！':'今日過期！'):(op?d+' 日內要用晒':d+' 日後過期'),c:'t-amb'};
   }
   return{ps,last,stock,ex,exp,runout};
 }
 
 function card(it,inf,mode){
   const l=inf.last;
-  const sub=[it.cat,it.loc,l&&l.price!==''&&l.price!=null?'上次 HK$'+l.price+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
+  const sub=[l&&l.price!==''&&l.price!=null?'上次 HK$'+l.price+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
   const tag=mode==='exp'&&inf.ex?inf.ex:inf.stock;
   let acts='';
-  if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／用晒</button><button data-a="buy" data-id="${esc(it.id)}">買咗新</button>`;
-  else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有</button>`;
-  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">刪除</button>`;
+  if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／用晒</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
+  else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有㗎</button>`;
+  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒喇</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">刪走</button>`;
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span>${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}</span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
-  return `<div class="it"><div class="h"><span class="n">${esc(it.name)}</span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
+  const ph=okPhoto(it.photo)?`<img class="ph" src="${esc(it.photo)}" alt="" data-big="${esc(it.id)}">`:'';
+  return `<div class="it"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
 }
 
+function shortTag(inf){
+  if(inf.ex&&inf.ex.k==='gone')return{t:'過期',c:'t-red'};
+  if(inf.stock.k==='buy')return{t:'要買',c:'t-red'};
+  if(inf.ex)return{t:'快過期',c:'t-amb'};
+  if(inf.stock.k==='ok')return{t:inf.stock.left+' 日',c:'t-ok'};
+  return{t:'—',c:'t-mute'};
+}
+const pic=(it,cls)=>okPhoto(it.photo)?`<img src="${esc(it.photo)}" alt="">`:esc(it.name);
+function cardS(it,inf){const t=shortTag(inf),q=inf.last?'×'+esc(inf.last.qty):'';
+  return `<button type="button" class="sk" data-open="${esc(it.id)}" aria-label="${esc(it.name)}"><div class="im">${pic(it)}</div><div class="r"><span class="q">${q}</span><span class="tag ${t.c}">${esc(t.t)}</span></div></button>`}
+function cardM(it,inf){const t=shortTag(inf);const sub=it.cat&&it.sub?it.cat+' › '+it.sub:(it.cat||'');
+  return `<div class="mk"><button type="button" class="top" data-open="${esc(it.id)}"><div class="im">${pic(it)}</div><div class="n">${esc(it.name)}</div><div class="s">${esc(sub)}${inf.last?' · ×'+esc(inf.last.qty):''}</div><span class="tag ${t.c}">${esc(inf.ex?inf.ex.txt:inf.stock.txt)}</span></button><div class="acts"><button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒喇</button></div></div>`}
+let view='l';try{const v=localStorage.getItem('hs-view');if(['s','m','l'].includes(v))view=v}catch(e){}
+function setView(v){view=v;try{localStorage.setItem('hs-view',v)}catch(e){}document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));render()}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const it=items.find(i=>i.id===o.dataset.open);if(!it)return;
+  $('#sheetBody').innerHTML=card(it,info(it),'all');$('#sheet').hidden=false;$('#sheetX').focus()});
+function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML=''}
 function render(){
   if(!gotI||!gotB)return;
-  $('#msg').textContent=items.length?'':'未有物品。喺下面記錄第一樣買咗嘅嘢就開始。';
+  $('#msg').textContent=items.length?'':'仲係吉嘅，記低第一樣嘢開波啦';
   const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
   const buy=all.filter(x=>x.inf.stock.k==='buy');
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
   $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;
   $('#kBuy').classList.toggle('hot',buy.length>0);$('#kExp').classList.toggle('hot',ex.length>0);
-  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時唔使買嘢。</div>';
-  $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期。</div>`;
+  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時乜都唔使買，慳返啲錢先</div>';
+  $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期，穩陣</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
-  const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
-  $('#all').innerHTML=shown.length?shown.map(x=>card(x.it,x.inf,'all')).join(''):'<div class="empty">冇符合嘅物品。</div>';
+  const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
+  $('#all').className='v-'+view;
+  const fn=view==='s'?cardS:view==='m'?cardM:(it,inf)=>card(it,inf,'all');
+  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):'<div class="empty">搵唔到喎，係咪未買過？</div>';
+  if(!$('#sheet').hidden){const id=$('#sheetBody [data-id]')?.dataset.id;const it=id&&items.find(i=>i.id===id);if(it)$('#sheetBody').innerHTML=card(it,info(it),'all');else closeSheet()}
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
   fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'揀舖頭');
@@ -293,7 +347,7 @@ function confirmBox(t){return new Promise(r=>{$('#dlgT').textContent=t;$('#dlg')
 $('#dlgY').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask(true)});
 $('#dlgN').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask(false)});
 
-function fail(e){console.error(e);$('#msg').textContent='儲存唔到：'+(e&&e.message||e)}
+function fail(e){console.error(e);$('#msg').textContent='出咗少少事：'+(e&&e.message||e)}
 
 const SHOPS=['百佳','惠康','屈臣氏','萬寧','7-Eleven','OK便利店','HKTVmall','莎莎','日本城','AEON','街市'];
 const LOCS=['雪櫃','冰格','廚櫃','浴室','儲物櫃','梳妝枱','露台'];
@@ -315,13 +369,27 @@ function paoShow(){const on=PAO_CATS.includes($('#fCat').value);$('#paoL').hidde
 $('#fCat').addEventListener('change',paoShow);
 $('#qMinus').addEventListener('click',()=>{$('#fQty').value=Math.max(1,(Number($('#fQty').value)||1)-1)});
 $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').value)||0)+1});
+const SUBS={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
+function subFill(keep){const c=$('#fCat').value;const list=[...new Set([...(SUBS[c]||[]),...items.filter(i=>i.cat===c&&i.sub).map(i=>i.sub)])];$('#fSub').innerHTML='<option value="">揀子類別</option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
+$('#fCat').addEventListener('change',()=>subFill());
+const okPhoto=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
+let newPhoto=undefined; // undefined = no change, null = remove, string = new
+function phShow(src){const im=$('#phPrev');if(src){im.src=src;im.hidden=false;$('#phDel').hidden=false;$('#phTxt').textContent='換相'}else{im.removeAttribute('src');im.hidden=true;$('#phDel').hidden=true;$('#phTxt').textContent='影相／揀相'}}
+function shrink(file){return new Promise((ok,bad)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=360,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>60000&&q>.35){q-=.1;d=c.toDataURL('image/jpeg',q)}ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);bad(new Error('讀唔到呢張相'))};im.src=u})}
+$('#fPhoto').addEventListener('change',async()=>{const f=$('#fPhoto').files[0];if(!f)return;try{newPhoto=await shrink(f);phShow(newPhoto)}catch(e){fail(e)}$('#fPhoto').value=''});
+$('#phDel').addEventListener('click',()=>{newPhoto=null;phShow(null)});
+document.addEventListener('click',e=>{const t=e.target.closest('img[data-big]');if(!t)return;$('#bigPh img').src=t.src;$('#bigPh').hidden=false});
+$('#bigPh').addEventListener('click',()=>{$('#bigPh').hidden=true});
+$('#sheetX').addEventListener('click',()=>closeSheet());$('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 function known(){
   const n=$('#fName').value.trim().toLowerCase();const it=n&&items.find(i=>i.name.trim().toLowerCase()===n);
   if(!it){$('#known').hidden=true;return}
-  $('#fCat').value=it.cat||'其他';paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  $('#fCat').value=it.cat||'其他';subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
-  $('#known').textContent='以前買過'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'')+'，類別同位置已自動填好。';
+  $('#known').textContent='老朋友嚟㗎'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'')+'，其他我幫你填好晒';
   $('#known').hidden=false;
 }
 $('#fName').addEventListener('change',known);$('#fName').addEventListener('blur',known);
@@ -329,25 +397,25 @@ let pendingCode=null,scanner=null,scanBusy=false;
 function codeNote(){
   const el=$('#codeNote');
   if(!pendingCode){el.hidden=true;el.textContent='';return}
-  el.hidden=false;el.textContent='條碼：'+pendingCode+'（儲存後下次掃就會認得）';
+  el.hidden=false;el.textContent='條碼：'+pendingCode+'（記低咗之後，下次一掃就認得）';
   const b=document.createElement('button');b.type='button';b.textContent='唔要條碼';b.onclick=()=>{pendingCode=null;codeNote()};el.appendChild(b);
 }
 function loadLib(){return window.Html5Qrcode?Promise.resolve():new Promise((ok,bad)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';sc.onload=ok;sc.onerror=()=>bad(new Error('載入唔到掃描工具，請檢查網絡'));document.head.appendChild(sc)})}
 async function stopScan(){$('#scan').hidden=true;if(scanner){try{await scanner.stop()}catch(e){}try{scanner.clear()}catch(e){}scanner=null}}
 async function startScan(){
-  $('#scan').hidden=false;$('#scanMsg').textContent='開緊鏡頭…';scanBusy=false;
+  $('#scan').hidden=false;$('#scanMsg').textContent='開緊鏡頭，等等…';scanBusy=false;
   try{
     await loadLib();
     const F=window.Html5QrcodeSupportedFormats;
     scanner=new Html5Qrcode('reader',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128],experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false});
     await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>({width:Math.min(w*0.85,340),height:Math.min(h*0.4,160)})},c=>{if(scanBusy)return;scanBusy=true;if(navigator.vibrate)navigator.vibrate(60);stopScan().then(()=>onCode(c))});
-    $('#scanMsg').textContent='將條碼對準框內，盡量拉近同保持光線充足';
-  }catch(e){console.error(e);$('#scanMsg').textContent=/Permission|NotAllowed/i.test(String(e&&e.name||e))?'冇鏡頭權限。請喺瀏覽器設定容許呢個網站用鏡頭。':'開唔到鏡頭：'+(e&&e.message||e)}
+    $('#scanMsg').textContent='對準條碼，拎近啲、光啲啲';
+  }catch(e){console.error(e);$('#scanMsg').textContent=/Permission|NotAllowed/i.test(String(e&&e.name||e))?'冇鏡頭權限喎，去瀏覽器設定批准一下先':'開唔到鏡頭：'+(e&&e.message||e)}
 }
 function onCode(code){
   code=String(code).trim();
   const it=items.find(i=>(i.barcodes||[]).includes(code));
-  if(it){resetForm();$('#fName').value=it.name;known();pendingCode=null;codeNote();$('#msg').textContent='認到：'+it.name;goForm();return}
+  if(it){resetForm();$('#fName').value=it.name;known();pendingCode=null;codeNote();$('#msg').textContent='認到喇，係「'+it.name+'」';goForm();return}
   pendingCode=code;
   $('#askCode').textContent='條碼 '+code;
   $('#askSel').innerHTML='<option value="">揀物品…</option>'+items.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh-HK')).map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>').join('');
@@ -362,16 +430,17 @@ $('#askLink').addEventListener('click',()=>{const it=items.find(i=>i.id===$('#as
 $('#askX').addEventListener('click',()=>{$('#ask').hidden=true;pendingCode=null;codeNote()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scan').hidden)stopScan();if(!$('#ask').hidden){$('#ask').hidden=true;pendingCode=null;codeNote()}}});
 document.addEventListener('hs-code',e=>onCode(e.detail));
-function resetForm(){pendingCode=null;codeNote();$('#f').reset();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
+function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!db){$('#msg').textContent='未連接到資料庫，請登入後再試。';return}
+  if(!db){$('#msg').textContent='未連到資料庫，登入咗先再試';return}
   const name=$('#fName').value.trim();if(!name)return;
   $('#fBtn').disabled=true;
   try{
     let it=items.find(i=>i.name.trim().toLowerCase()===name.toLowerCase());
-    const patch={cat:$('#fCat').value};
+    const patch={cat:$('#fCat').value,sub:$('#fSub').value||null};
+    if(newPhoto!==undefined)patch.photo=newPhoto;
     const loc=pickVal('#fLocSel','#fLoc');if(loc)patch.loc=loc;
     if($('#fPao').value)patch.pao=Number($('#fPao').value);
     if($('#fCycle').value)patch.cycle=Number($('#fCycle').value);
@@ -383,7 +452,7 @@ $('#f').addEventListener('submit',async e=>{
     // a fresh purchase clears "used up", snooze and opened state
     await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:null});
     resetForm();
-    $('#msg').textContent='已儲存「'+name+'」。';
+    $('#msg').textContent='記低咗「'+name+'」，收工';
   }catch(err){fail(err)}
   $('#fBtn').disabled=false;
 });
@@ -394,6 +463,7 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.a,ref=db.doc('items/'+it.id);
   try{
     if(a==='buy'){
+      closeSheet();
       resetForm();$('#fName').value=it.name;known();
       const l=info(it).last;if(l){setPick('#fShopSel','#fShop',l.shop);$('#fPrice').value=l.price??''}
       $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
@@ -401,7 +471,7 @@ document.addEventListener('click',async e=>{
     if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
     if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
     if(a==='open')await ref.update({openedOn:today()});
-    if(a==='del'&&await confirmBox('刪除「'+it.name+'」同埋佢所有買入紀錄？')){
+    if(a==='del'&&await confirmBox('真係要刪走「'+it.name+'」？連買入紀錄都會冇晒㗎')){
       for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
       await ref.delete();
     }
@@ -413,7 +483,7 @@ $('#q').addEventListener('input',srch);$('#cat').addEventListener('change',srch)
 $('#xl').addEventListener('click',async()=>{
   if(!window.XLSX)return;
   const byId=Object.fromEntries(items.map(i=>[i.id,i]));
-  const s1=items.map(it=>{const f=info(it);return{物品:it.name,類別:it.cat||'',位置:it.loc||'',狀態:f.stock.txt,估計用完日:f.runout||'',到期:f.exp||'',開封日:it.openedOn||'',開封後月數:it.pao||'',上次價錢HKD:f.last?.price??'',上次舖頭:f.last?.shop||''}});
+  const s1=items.map(it=>{const f=info(it);return{物品:it.name,類別:it.cat||'',子類別:it.sub||'',位置:it.loc||'',狀態:f.stock.txt,估計用完日:f.runout||'',到期:f.exp||'',開封日:it.openedOn||'',開封後月數:it.pao||'',上次價錢HKD:f.last?.price??'',上次舖頭:f.last?.shop||''}});
   const s2=buys.slice().sort((a,b)=>a.date<b.date?1:-1).map(b=>({日期:b.date,物品:byId[b.itemId]?.name||'',數量:b.qty,價錢HKD:b.price??'',舖頭:b.shop||'',到期日:b.expiry||''}));
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s1),'物品');
@@ -440,7 +510,7 @@ function watch(uid){
   const o=withMe.find(x=>x.ownerUid===uid);
   const other=uid!==me.uid, ro=other&&!(o&&o.canEdit);
   document.body.classList.toggle('ro',ro);document.body.classList.toggle('other',other);
-  $('#roNote').textContent=other?'你而家睇緊 '+(o?o.ownerName||o.ownerEmail:'朋友')+' 嘅紀錄'+(ro?'（只可以睇）':'（可以改）'):'';
+  $('#roNote').textContent=other?'你而家睇緊 '+(o?o.ownerName||o.ownerEmail:'朋友')+' 屋企'+(ro?'（淨係睇得）':'（可以幫手改）'):'';
   $('#msg').textContent='載入緊…';
   const w=wrap(uid);db=ro?null:w;
   unsub.push(w.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));gotI=true;render()},fail));
@@ -455,25 +525,25 @@ function whoseList(){
   sel.value=viewing;
 }
 function viewerList(){
-  $('#viewers').innerHTML=mine.length?mine.map(x=>'<div><span>'+esc(x.viewerEmail)+'</span><button data-lvl="'+esc(x.id)+'">'+(x.canEdit?'可以改':'只可以睇')+' ⇄</button><button data-unshare="'+esc(x.id)+'">移除</button></div>').join(''):'<div class="empty">未分享畀任何人。</div>';
+  $('#viewers').innerHTML=mine.length?mine.map(x=>'<div><span>'+esc(x.viewerEmail)+'</span><button data-lvl="'+esc(x.id)+'">'+(x.canEdit?'可以改':'只可以睇')+' ⇄</button><button data-unshare="'+esc(x.id)+'">移除</button></div>').join(''):'<div class="empty">未分享畀任何人住</div>';
 }
 $('#whose').addEventListener('change',e=>watch(e.target.value));
 $('#shareF').addEventListener('submit',async e=>{
   e.preventDefault();if(!me)return;
   const em=$('#shareE').value.trim().toLowerCase();if(!em||em===(me.email||'').toLowerCase())return;
-  try{await setDoc(doc(fs,'shares/'+me.uid+'_'+em),{ownerUid:me.uid,ownerEmail:(me.email||'').toLowerCase(),ownerName:me.displayName||'',viewerEmail:em,canEdit:$('#shareL').value==='1'});$('#shareE').value='';$('#msg').textContent='已分享畀 '+em+'。'}catch(err){fail(err)}
+  try{await setDoc(doc(fs,'shares/'+me.uid+'_'+em),{ownerUid:me.uid,ownerEmail:(me.email||'').toLowerCase(),ownerName:me.displayName||'',viewerEmail:em,canEdit:$('#shareL').value==='1'});$('#shareE').value='';$('#msg').textContent='搞掂，已經分享咗畀 '+em}catch(err){fail(err)}
 });
 $('#viewers').addEventListener('click',async e=>{
   const lv=e.target.closest('button[data-lvl]');
   if(lv){const x=mine.find(m=>m.id===lv.dataset.lvl);if(x)updateDoc(doc(fs,'shares/'+x.id),{canEdit:!x.canEdit}).catch(fail);return}
   const b=e.target.closest('button[data-unshare]');if(!b)return;
   const x=mine.find(m=>m.id===b.dataset.unshare);
-  if(x&&await confirmBox('唔再分享畀 '+x.viewerEmail+'？'))deleteDoc(doc(fs,'shares/'+x.id)).catch(fail);
+  if(x&&await confirmBox('唔再畀 '+x.viewerEmail+' 睇？'))deleteDoc(doc(fs,'shares/'+x.id)).catch(fail);
 });
 onAuthStateChanged(auth,u=>{
   unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];items=[];buys=[];gotI=gotB=false;mine=[];withMe=[];me=u;viewing=null;
   document.body.classList.remove('ro','open','searching');document.body.classList.toggle('out',!u);$('#q').value='';$('#cat').value='';$('#auth').hidden=!!u;$('#menu').hidden=!u;
-  if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='請先登入。';
+  if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='登入先啦';
     ['#buyList','#expList','#all','#viewers'].forEach(s=>$(s).innerHTML='');['#kBuy','#kExp'].forEach(s=>$(s).textContent='');return}
   $('#who').textContent='已登入：'+(u.email||'');
   watch(u.uid);
