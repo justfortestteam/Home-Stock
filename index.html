@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>屋企存貨</title>
+<title>內務府</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#fdebd6">
-<meta name="apple-mobile-web-app-title" content="屋企存貨">
+<meta name="apple-mobile-web-app-title" content="內務府">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 [hidden]{display:none!important}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem("hs-theme")==="auto")document.documentElement.removeAttribute("data-theme")}catch(e){}</script>
@@ -37,7 +38,7 @@ header{background:var(--head);color:var(--ink);border-bottom:1px solid var(--lin
 header .in{max-width:1240px;margin:0 auto;padding:28px 16px 22px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
 header p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.cnt{font:600 15px/1 Outfit,sans-serif;color:var(--mute);background:var(--line);border-radius:99px;padding:3px 10px;vertical-align:middle}.cnt.hot{background:var(--accbg);color:var(--acc)}#expSec .cnt.hot{background:var(--ambbg);color:var(--amber)}
+#buySec h2,#expSec h2{display:flex;align-items:center;gap:8px}.cnt{font:700 15px/1 Outfit,sans-serif;color:var(--mute);background:var(--line);border-radius:99px;min-width:28px;height:26px;padding:0 9px;display:inline-grid;place-items:center}.cnt.hot{background:var(--accbg);color:var(--acc)}#expSec .cnt.hot{background:var(--ambbg);color:var(--amber)}
 @media(max-width:520px){header .in{padding:16px 16px 14px;gap:10px}header h1{font-size:28px}header p{display:none}header .in #menu{top:12px;width:36px;min-height:36px;height:36px;border-radius:9px}}
 #auth{font-size:14px}
 .hbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#menu{position:absolute;top:20px;right:16px;padding:0;width:44px;display:grid;place-items:center;background:var(--card)}#menu[hidden]{display:none}
@@ -45,7 +46,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #whose{margin-top:6px;font-size:15px;min-height:40px}
 #noInv{max-width:520px;margin:40px auto;text-align:center;display:grid;gap:12px;justify-items:center}#noInv p{margin:0;color:var(--mute)}
 .locked main>*:not(#msg):not(#noInv):not(#side):not(#scrim):not(#dlg),.locked #sbar{display:none!important}
-#memF{display:grid;gap:10px}#members{display:grid;gap:8px;margin-top:12px}#members div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}#members span{overflow-wrap:anywhere;flex:1}
+#memF{display:grid;gap:10px;grid-template-columns:1fr}#members{display:grid;gap:8px;margin-top:12px}#members div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}#members span{overflow-wrap:anywhere;flex:1}
 .ro .acts,.ro #addSec,.other #shareSec{display:none}
 .out #sbar{display:none}
 .other #roNote{display:block}
@@ -53,7 +54,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
 <header><div class="in"><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<div><h1>屋企存貨</h1><p>買咗乜、用晒未、過咗期未，交俾我睇住</p></div>
+<div><h1>內務府</h1></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
 <main>
@@ -86,11 +87,11 @@ header .in{position:relative}header h1{padding-right:56px}
 
 <style>
 #addSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:end}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}@media(min-width:760px){#f{grid-template-columns:repeat(4,minmax(0,1fr))}}
 form .wide{grid-column:1/-1}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 14px}
 .qty{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.step button{padding:0;font-size:20px}.step input{text-align:center}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:4px}.step button{padding:0;font-size:20px}.step input{text-align:center;padding:0;font-size:18px;font-weight:700;line-height:44px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .nameRow{display:grid;gap:4px;font-size:14px;color:var(--mute)}.nr{display:flex;gap:8px}.nr input{flex:1 1 auto}
 .scanBtn{flex:0 0 48px;width:48px;padding:0;display:grid;place-items:center;border-radius:10px;border-color:var(--acc);background:var(--accbg);color:var(--acc)}
 .code{margin:0;font-size:13px;color:var(--mute)}.code button{min-height:32px;font-size:13px;padding:0 10px;margin-left:8px}
@@ -102,19 +103,24 @@ form .wide{grid-column:1/-1}
 #ask{position:fixed;inset:0;z-index:21;background:rgb(0 0 0/.5);display:grid;place-items:end center;padding:16px}
 #ask>div{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(100%,440px);display:grid;gap:12px}
 #ask h3{margin:0;font-size:18px}#ask p{margin:0;font-size:14px;color:var(--mute)}
-.phF{display:grid;gap:4px;font-size:14px;color:var(--mute)}.phRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.addH{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.addH h2{margin:0}.phF{display:flex;align-items:center}.phRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .phBtn{display:inline-flex!important;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
-#phPrev{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+#phPrev{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
 .it .h{align-items:center}.it .nm{display:flex;align-items:center;gap:10px;min-width:0}
 .it .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line);cursor:zoom-in}
 #bigPh{position:fixed;inset:0;z-index:22;background:rgb(0 0 0/.8);display:grid;place-items:center;padding:16px}#bigPh img{max-width:100%;max-height:80vh;border-radius:14px}
+.expF{display:grid;gap:6px;font-size:14px;color:var(--mute)}.expRow{display:flex;gap:8px}.expRow input{flex:1 1 auto}#expClr{flex:none;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;background:var(--card);border-color:var(--line);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:700}
+input[type=date]{color-scheme:light;color:var(--ink)}:root[data-theme=dark] input[type=date]{color-scheme:dark}:root:not([data-theme]) input[type=date]{color-scheme:light dark}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:4px 0 14px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 14px}
 #f label>input[hidden]{display:none}#f label>select+input{margin-top:6px}
 </style>
 <section id="addSec">
-<h2>又買咗嘢？</h2>
+<div class="addH"><h2>又買咗嘢？</h2><div class="phF"><div class="phRow"><img id="phPrev" alt="物品相片預覽" hidden><label class="phBtn" for="fPhoto"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phTxt">相片</span></label><input id="fPhoto" type="file" accept="image/*" hidden><button type="button" id="phDel" hidden>移除</button></div></div></div>
 
 <form id="f">
 <div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
@@ -122,17 +128,18 @@ form .wide{grid-column:1/-1}
 <datalist id="names"></datalist>
 <p class="known wide" id="known" hidden></p>
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
-<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：25"></label>
+<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
-<label class="cat">類別<select id="fCat"><option>食物</option><option>飲品</option><option selected>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
+<label class="cat">類別<select id="fCat"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
 <label>子類別<select id="fSub"></select></label>
-<div class="phF"><span>相片</span><div class="phRow"><img id="phPrev" alt="物品相片預覽" hidden><label class="phBtn" for="fPhoto"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phTxt">影相／揀相</span></label><input id="fPhoto" type="file" accept="image/*" hidden><button type="button" id="phDel" hidden>移除</button></div></div>
-<label>到期日<input id="fExp" type="date"></label>
+
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
+<div class="wide expF"><label for="fExp">到期日</label><div class="expRow"><input id="fExp" type="date"><button type="button" id="expClr" hidden aria-label="清除到期日">清除</button></div>
+<div class="chips" role="group" aria-label="快速揀到期日"><button type="button" data-exp="7">1 星期</button><button type="button" data-exp="30">1 個月</button><button type="button" data-exp="90">3 個月</button><button type="button" data-exp="180">半年</button><button type="button" data-exp="365">1 年</button></div></div>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
 <label>買入日期<input id="fDate" type="date" required></label>
 <label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
-<label>一件大約用幾耐<select id="fCycle"><option value="">唔知（App 會自己估）</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
+<label>一件大約用幾耐<select id="fCycle"><option value="">唔知</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
 </div></details>
 <button class="pri wide" type="submit" id="fBtn">Save</button>
 </form>
@@ -204,7 +211,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <div id="members"></div></section>
 <style>
 #shareSec{margin-top:28px}
-#shareF{display:grid;gap:10px}
+#shareF{display:grid;gap:10px;grid-template-columns:1fr}
 #viewers{display:grid;gap:8px;margin-top:12px}
 #viewers div span{flex:1}#viewers div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}
 </style>
@@ -219,8 +226,8 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <section class="help"><h3>點用？</h3>
 <p>「買咗」：記低新買嘅，上次喺邊買、幾錢自動填返</p>
 <p>「仲有㗎」：7 日後先再煩你</p>
-<p>「用晒喇」：即刻放入要補貨，下次仲估得準啲</p>
-<p>同一樣嘢買過兩次，我就識估幾時用晒</p></section>
+<p>「用曬喇」（食物係「食曬喇」、飲品係「飲曬喇」）：即刻放入要補貨，下次仲估得準啲</p>
+<p>同一樣嘢買過兩次，我就識估幾時用曬</p></section>
 </aside>
 <div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
@@ -257,6 +264,7 @@ let db=null, items=[], buys=[], gotI=false, gotB=false;
 
 $('#fDate').value=today();
 
+const VERB=it=>it.cat==='飲品'?'飲曬':it.cat==='食物'?'食曬':'用曬';
 function info(it){
   const t=today();
   const ps=buys.filter(b=>b.itemId===it.id).sort((a,b)=>a.date<b.date?-1:1);
@@ -279,11 +287,11 @@ function info(it){
   const snoozed=it.snoozeUntil&&it.snoozeUntil>t;
   let stock;
   if(!last)stock={k:'none',txt:'未買過',c:'t-mute'};
-  else if(out)stock={k:'buy',txt:'用晒喇',c:'t-red'};
+  else if(out)stock={k:'buy',txt:VERB(it)+'喇',c:'t-red'};
   else if(!runout)stock={k:'none',txt:'資料未夠，估唔到住',c:'t-mute'};
   else{
     const left=diff(t,runout);
-    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'應該用晒喇':'撐多 '+left+' 日',c:'t-red',left};
+    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'應該'+VERB(it)+'喇':'撐多 '+left+' 日',c:'t-red',left};
     else stock={k:'ok',left,txt:snoozed&&left<=LEAD?'等陣先提你':'仲撐到 '+left+' 日',c:'t-ok'};
   }
   // expiry: printed date or after-opening limit, whichever first
@@ -296,7 +304,7 @@ function info(it){
   if(exp){const d=diff(t,exp);
     const op=why==='開封期';
     if(d<0)ex={k:'gone',txt:op?'開咗太耐喇':'過咗期 '+(-d)+' 日',c:'t-red'};
-    else if(d<=SOON)ex={k:'soon',txt:d===0?(op?'今日要用晒！':'今日過期！'):(op?d+' 日內要用晒':d+' 日後過期'),c:'t-amb'};
+    else if(d<=SOON)ex={k:'soon',txt:d===0?(op?'今日要用曬！':'今日過期！'):(op?d+' 日內要用曬':d+' 日後過期'),c:'t-amb'};
   }
   return{ps,last,stock,ex,exp,runout};
 }
@@ -306,9 +314,9 @@ function card(it,inf,mode){
   const sub=[l&&l.price!==''&&l.price!=null?'上次 HK$'+l.price+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
   const tag=mode==='exp'&&inf.ex?inf.ex:inf.stock;
   let acts='';
-  if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／用晒</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
+  if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／${VERB(it)}</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
   else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有㗎</button>`;
-  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒喇</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">Delete</button>`;
+  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}喇</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">Delete</button>`;
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
@@ -327,7 +335,7 @@ const pic=(it,cls)=>okPhoto(it.photo)?`<img src="${esc(it.photo)}" alt="">`:esc(
 function cardS(it,inf){const t=shortTag(inf),q=inf.last?'×'+esc(inf.last.qty):'';
   return `<button type="button" class="sk" data-open="${esc(it.id)}" aria-label="${esc(it.name)}"><div class="im">${pic(it)}</div><div class="r"><span class="q">${q}</span><span class="tag ${t.c}">${esc(t.t)}</span></div></button>`}
 function cardM(it,inf){const t=shortTag(inf);const sub=it.cat&&it.sub?it.cat+' › '+it.sub:(it.cat||'');
-  return `<div class="mk"><button type="button" class="top" data-open="${esc(it.id)}"><div class="im">${pic(it)}</div><div class="n">${esc(it.name)}</div><div class="s">${esc(sub)}${inf.last?' · ×'+esc(inf.last.qty):''}</div><span class="tag ${t.c}">${esc(inf.ex?inf.ex.txt:inf.stock.txt)}</span></button><div class="acts"><button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒喇</button></div></div>`}
+  return `<div class="mk"><button type="button" class="top" data-open="${esc(it.id)}"><div class="im">${pic(it)}</div><div class="n">${esc(it.name)}</div><div class="s">${esc(sub)}${inf.last?' · ×'+esc(inf.last.qty):''}</div><span class="tag ${t.c}">${esc(inf.ex?inf.ex.txt:inf.stock.txt)}</span></button><div class="acts"><button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}喇</button></div></div>`}
 let view='l';try{const v=localStorage.getItem('hs-view');if(['s','m','l'].includes(v))view=v}catch(e){}
 function setView(v){view=v;try{localStorage.setItem('hs-view',v)}catch(e){}document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));render()}
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
@@ -337,13 +345,13 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML=''}
 function render(){
   if(!gotI||!gotB)return;
-  $('#msg').textContent=items.length?'':'仲係吉嘅，記低第一樣嘢開波啦';
+  $('#msg').textContent=items.length?'':'乜嘢都冇';
   const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
   const buy=all.filter(x=>x.inf.stock.k==='buy');
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
   $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;
   $('#kBuy').classList.toggle('hot',buy.length>0);$('#kExp').classList.toggle('hot',ex.length>0);
-  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時乜都唔使買，慳返啲錢先</div>';
+  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">唔使買住</div>';
   $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期，穩陣</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
   const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
@@ -353,8 +361,8 @@ function render(){
   if(!$('#sheet').hidden){const id=$('#sheetBody [data-id]')?.dataset.id;const it=id&&items.find(i=>i.id===id);if(it)$('#sheetBody').innerHTML=card(it,info(it),'all');else closeSheet()}
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
-  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'揀舖頭');
-  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'揀位置');
+  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'');
+  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'');
 }
 
 let ask=null;
@@ -387,11 +395,11 @@ $('#fCat').addEventListener('change',paoShow);
 $('#qMinus').addEventListener('click',()=>{$('#fQty').value=Math.max(1,(Number($('#fQty').value)||1)-1)});
 $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').value)||0)+1});
 const SUBS={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
-function subFill(keep){const c=$('#fCat').value;const list=[...new Set([...(SUBS[c]||[]),...items.filter(i=>i.cat===c&&i.sub).map(i=>i.sub)])];$('#fSub').innerHTML='<option value="">揀子類別</option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
+function subFill(keep){const c=$('#fCat').value;const list=[...new Set([...(SUBS[c]||[]),...items.filter(i=>i.cat===c&&i.sub).map(i=>i.sub)])];$('#fSub').innerHTML='<option value=""></option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
 $('#fCat').addEventListener('change',()=>subFill());
 const okPhoto=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
 let newPhoto=undefined; // undefined = no change, null = remove, string = new
-function phShow(src){const im=$('#phPrev');if(src){im.src=src;im.hidden=false;$('#phDel').hidden=false;$('#phTxt').textContent='換相'}else{im.removeAttribute('src');im.hidden=true;$('#phDel').hidden=true;$('#phTxt').textContent='影相／揀相'}}
+function phShow(src){const im=$('#phPrev');if(src){im.src=src;im.hidden=false;$('#phDel').hidden=false;$('#phTxt').textContent='換相'}else{im.removeAttribute('src');im.hidden=true;$('#phDel').hidden=true;$('#phTxt').textContent='相片'}}
 function shrink(file){return new Promise((ok,bad)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=360,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>60000&&q>.35){q-=.1;d=c.toDataURL('image/jpeg',q)}ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);bad(new Error('讀唔到呢張相'))};im.src=u})}
 $('#fPhoto').addEventListener('change',async()=>{const f=$('#fPhoto').files[0];if(!f)return;try{newPhoto=await shrink(f);phShow(newPhoto)}catch(e){fail(e)}$('#fPhoto').value=''});
 $('#phDel').addEventListener('click',()=>{newPhoto=null;phShow(null)});
@@ -402,11 +410,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 function known(){
   const n=$('#fName').value.trim().toLowerCase();const it=n&&items.find(i=>i.name.trim().toLowerCase()===n);
   if(!it){$('#known').hidden=true;return}
-  $('#fCat').value=it.cat||'其他';subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  $('#fCat').value=it.cat||'';subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
   if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
-  $('#known').textContent='老朋友嚟㗎'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'')+'，其他我幫你填好晒';
+  $('#known').textContent='老朋友嚟㗎'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'');
   $('#known').hidden=false;
 }
 $('#fName').addEventListener('change',known);$('#fName').addEventListener('blur',known);
@@ -447,7 +455,11 @@ $('#askLink').addEventListener('click',()=>{const it=items.find(i=>i.id===$('#as
 $('#askX').addEventListener('click',()=>{$('#ask').hidden=true;pendingCode=null;codeNote()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scan').hidden)stopScan();if(!$('#ask').hidden){$('#ask').hidden=true;pendingCode=null;codeNote()}}});
 document.addEventListener('hs-code',e=>onCode(e.detail));
-function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
+function expSync(){const v=$('#fExp').value;$('#expClr').hidden=!v;const days=v?diff($('#fDate').value||today(),v):null;document.querySelectorAll('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',days!==null&&Number(b.dataset.exp)===days))}
+document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{$('#fExp').value=addDays($('#fDate').value||today(),Number(b.dataset.exp));expSync()}));
+$('#fExp').addEventListener('change',expSync);$('#fDate').addEventListener('change',expSync);
+$('#expClr').addEventListener('click',()=>{$('#fExp').value='';expSync()});
+function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow();expSync()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -456,7 +468,7 @@ $('#f').addEventListener('submit',async e=>{
   $('#fBtn').disabled=true;
   try{
     let it=items.find(i=>i.name.trim().toLowerCase()===name.toLowerCase());
-    const patch={cat:$('#fCat').value,sub:$('#fSub').value||null};
+    const patch={cat:$('#fCat').value||null,sub:$('#fSub').value||null};
     if(newPhoto!==undefined)patch.photo=newPhoto;
     const loc=pickVal('#fLocSel','#fLoc');if(loc)patch.loc=loc;
     if($('#fPao').value)patch.pao=Number($('#fPao').value);
@@ -469,7 +481,7 @@ $('#f').addEventListener('submit',async e=>{
     // a fresh purchase clears "used up", snooze and opened state
     await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:null});
     resetForm();
-    $('#msg').textContent='記低咗「'+name+'」，收工';
+    $('#msg').textContent='「'+name+'」已經入庫';
   }catch(err){fail(err)}
   $('#fBtn').disabled=false;
 });
@@ -489,7 +501,7 @@ document.addEventListener('click',async e=>{
     if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
     if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
     if(a==='open')await ref.update({openedOn:today()});
-    if(a==='del'&&await confirmBox('Delete「'+it.name+'」？','連埋所有買入紀錄都會冇晒，救唔返㗎','Delete')){
+    if(a==='del'&&await confirmBox('Delete「'+it.name+'」？','連埋所有買入紀錄都會冇曬，救唔返㗎','Delete')){
       for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
       await ref.delete();
     }
