@@ -7,3 +7,6 @@ export const firebaseConfig = {
   messagingSenderId: "865431337360",
   appId: "1:865431337360:web:7cc43da3c0a2c9a9145b15"
 };
+
+// App 主人嘅 Google 電郵（可以管理白名單）
+export const ownerEmail = "OWNER_EMAIL_HERE";
