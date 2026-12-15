@@ -614,7 +614,7 @@ $('#f').addEventListener('submit',async e=>{
     // a fresh purchase clears "used up", snooze and opened state
     await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:null});
     resetForm();
-    toast('「'+name+'」已經入庫');
+    toast(name+' 已經入庫');
   }catch(err){fail(err)}
   $('#fBtn').disabled=false;
 });
