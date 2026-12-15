@@ -88,6 +88,17 @@ form .wide{grid-column:1/-1}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 14px}
 .qty{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.step button{padding:0;font-size:20px}.step input{text-align:center}
+.nameRow{display:grid;gap:4px;font-size:14px;color:var(--mute)}.nr{display:flex;gap:8px}.nr input{flex:1 1 auto}
+.scanBtn{flex:0 0 48px;width:48px;padding:0;display:grid;place-items:center;border-radius:10px;border-color:var(--acc);background:var(--accbg);color:var(--acc)}
+.code{margin:0;font-size:13px;color:var(--mute)}.code button{min-height:32px;font-size:13px;padding:0 10px;margin-left:8px}
+#scan{position:fixed;inset:0;z-index:20;background:#0b0f16;color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#scan header{all:unset;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+#scan h3{margin:0;font-size:17px}#scan button{background:#ffffff1f;color:#fff;border-color:#ffffff33}
+#reader{width:100%;max-width:560px;margin:0 auto;align-self:center}#reader video{border-radius:12px}
+#scanMsg{padding:14px 16px 20px;text-align:center;font-size:15px;color:#cfd8e6}
+#ask{position:fixed;inset:0;z-index:21;background:rgb(0 0 0/.5);display:grid;place-items:end center;padding:16px}
+#ask>div{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(100%,440px);display:grid;gap:12px}
+#ask h3{margin:0;font-size:18px}#ask p{margin:0;font-size:14px;color:var(--mute)}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:4px 0 14px}
@@ -95,18 +106,19 @@ form .wide{grid-column:1/-1}
 </style>
 <section id="addSec">
 <h2>記錄買入</h2>
-<p class="hint">只有名稱同數量係必填，其他可以略過。揀返以前買過嘅嘢，類別同位置會自動填好。</p>
+<p class="hint">有 * 嘅係必填。揀返以前買過嘅嘢，類別同位置會自動填好。</p>
 <form id="f">
-<label class="wide">物品名稱 *<input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"></label>
+<div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
+<p class="code wide" id="codeNote" hidden></p>
 <datalist id="names"></datalist>
 <p class="known wide" id="known" hidden></p>
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
-<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="可略過"></label>
+<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：25"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 <label class="cat">類別<select id="fCat"><option>食物</option><option>飲品</option><option selected>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
 <label>到期日<input id="fExp" type="date"></label>
-<label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知／略過</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
-<details class="wide more"><summary>更多資料（可略過）</summary><div class="mgrid">
+<label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
+<details class="wide more"><summary>更多資料</summary><div class="mgrid">
 <label>買入日期<input id="fDate" type="date" required></label>
 <label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
 <label>一件大約用幾耐<select id="fCycle"><option value="">唔知（App 會自己估）</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
@@ -167,6 +179,14 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <p>「用晒」：即刻加入要買清單，並會令下次估算更準。</p>
 <p>同一樣嘢買過兩次之後，App 就會開始估計幾時用完。</p></section>
 </aside>
+<div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">將條碼對準框內，盡量拉近同保持光線充足</p></div>
+<div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
+<h3 id="askT">未見過呢個條碼</h3><p id="askCode"></p>
+<button type="button" class="pri" id="askNew">記錄做新物品</button>
+<label>或者連結去現有物品（例如轉咗牌子）<select id="askSel"></select></label>
+<button type="button" id="askLink">連結</button>
+<button type="button" id="askX">取消</button>
+</div></div>
 <div id="dlg" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="acts"><button id="dlgN">取消</button><button class="pri" id="dlgY">確定</button></div></div></div>
 </main>
 
@@ -264,8 +284,8 @@ function render(){
   $('#all').innerHTML=shown.length?shown.map(x=>card(x.it,x.inf,'all')).join(''):'<div class="empty">冇符合嘅物品。</div>';
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
-  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'唔記得／略過');
-  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'略過');
+  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'揀舖頭');
+  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'揀位置');
 }
 
 let ask=null;
@@ -305,7 +325,44 @@ function known(){
   $('#known').hidden=false;
 }
 $('#fName').addEventListener('change',known);$('#fName').addEventListener('blur',known);
-function resetForm(){$('#f').reset();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
+let pendingCode=null,scanner=null,scanBusy=false;
+function codeNote(){
+  const el=$('#codeNote');
+  if(!pendingCode){el.hidden=true;el.textContent='';return}
+  el.hidden=false;el.textContent='條碼：'+pendingCode+'（儲存後下次掃就會認得）';
+  const b=document.createElement('button');b.type='button';b.textContent='唔要條碼';b.onclick=()=>{pendingCode=null;codeNote()};el.appendChild(b);
+}
+function loadLib(){return window.Html5Qrcode?Promise.resolve():new Promise((ok,bad)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';sc.onload=ok;sc.onerror=()=>bad(new Error('載入唔到掃描工具，請檢查網絡'));document.head.appendChild(sc)})}
+async function stopScan(){$('#scan').hidden=true;if(scanner){try{await scanner.stop()}catch(e){}try{scanner.clear()}catch(e){}scanner=null}}
+async function startScan(){
+  $('#scan').hidden=false;$('#scanMsg').textContent='開緊鏡頭…';scanBusy=false;
+  try{
+    await loadLib();
+    const F=window.Html5QrcodeSupportedFormats;
+    scanner=new Html5Qrcode('reader',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128],experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false});
+    await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>({width:Math.min(w*0.85,340),height:Math.min(h*0.4,160)})},c=>{if(scanBusy)return;scanBusy=true;if(navigator.vibrate)navigator.vibrate(60);stopScan().then(()=>onCode(c))});
+    $('#scanMsg').textContent='將條碼對準框內，盡量拉近同保持光線充足';
+  }catch(e){console.error(e);$('#scanMsg').textContent=/Permission|NotAllowed/i.test(String(e&&e.name||e))?'冇鏡頭權限。請喺瀏覽器設定容許呢個網站用鏡頭。':'開唔到鏡頭：'+(e&&e.message||e)}
+}
+function onCode(code){
+  code=String(code).trim();
+  const it=items.find(i=>(i.barcodes||[]).includes(code));
+  if(it){resetForm();$('#fName').value=it.name;known();pendingCode=null;codeNote();$('#msg').textContent='認到：'+it.name;goForm();return}
+  pendingCode=code;
+  $('#askCode').textContent='條碼 '+code;
+  $('#askSel').innerHTML='<option value="">揀物品…</option>'+items.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh-HK')).map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>').join('');
+  $('#askLink').disabled=true;$('#ask').hidden=false;$('#askNew').focus();
+}
+function goForm(){$('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),350)}
+$('#scanBtn').addEventListener('click',startScan);
+$('#scanX').addEventListener('click',stopScan);
+$('#askSel').addEventListener('change',()=>{$('#askLink').disabled=!$('#askSel').value});
+$('#askNew').addEventListener('click',()=>{$('#ask').hidden=true;const c=pendingCode;resetForm();pendingCode=c;codeNote();$('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fName').focus(),350)});
+$('#askLink').addEventListener('click',()=>{const it=items.find(i=>i.id===$('#askSel').value);if(!it)return;$('#ask').hidden=true;const c=pendingCode;resetForm();pendingCode=c;$('#fName').value=it.name;known();codeNote();goForm()});
+$('#askX').addEventListener('click',()=>{$('#ask').hidden=true;pendingCode=null;codeNote()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scan').hidden)stopScan();if(!$('#ask').hidden){$('#ask').hidden=true;pendingCode=null;codeNote()}}});
+document.addEventListener('hs-code',e=>onCode(e.detail));
+function resetForm(){pendingCode=null;codeNote();$('#f').reset();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -318,6 +375,7 @@ $('#f').addEventListener('submit',async e=>{
     const loc=pickVal('#fLocSel','#fLoc');if(loc)patch.loc=loc;
     if($('#fPao').value)patch.pao=Number($('#fPao').value);
     if($('#fCycle').value)patch.cycle=Number($('#fCycle').value);
+    if(pendingCode){const others=items.find(i=>i!==it&&(i.barcodes||[]).includes(pendingCode));if(!others)patch.barcodes=[...new Set([...((it&&it.barcodes)||[]),pendingCode])]}
     if(it){await db.doc('items/'+it.id).update(patch)}
     else{it={id:uid()};await db.doc('items/'+it.id).set({name,...patch,created:today()})}
     const p=$('#fPrice').value;
