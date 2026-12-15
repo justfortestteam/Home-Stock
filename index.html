@@ -574,7 +574,9 @@ $('#eCatBtn').addEventListener('click',()=>{pkT=PK_E;pkMain();$('#catPk').hidden
 $('#ePaoC').addEventListener('click',e=>{const b=e.target.closest('[data-pao]');if(!b)return;ed.pao=b.dataset.pao;edPaoSync()});
 $('#eNotOpen').addEventListener('click',()=>{$('#eOpen').value='';edPaoSync()});$('#eOpen').addEventListener('input',edPaoSync);$('#eOpen').addEventListener('change',edPaoSync);
 wirePick('#eLoc','#eLocO');
-function buyRow(b,n){return `<div class="eb" data-bid="${esc(b.id)}"><div class="ebH"><span>Purchase ${n}</span><button type="button" class="ebDel" data-a="delbuy" data-id="${esc(ed.id)}" data-buy="${esc(b.id)}" aria-label="Delete Purchase ${n}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div><div class="ebg">
+function zhN(n){const d='零一二三四五六七八九';if(n<10)return d[n];if(n<20)return '十'+(n%10?d[n%10]:'');if(n<100)return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'');return String(n)}
+const buyLbl=n=>'第'+zhN(n)+'次買';
+function buyRow(b,n){return `<div class="eb" data-bid="${esc(b.id)}"><div class="ebH"><span>${buyLbl(n)}</span><button type="button" class="ebDel" data-a="delbuy" data-id="${esc(ed.id)}" data-buy="${esc(b.id)}" aria-label="Delete ${buyLbl(n)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div><div class="ebg">
 <label>日期<input type="date" class="bD" value="${esc(b.date||'')}"></label>
 <label>數量<input type="number" class="bQ" min="1" step="1" inputmode="numeric" value="${esc(b.qty??1)}"></label>
 <label>價錢（HKD）<input type="number" class="bP" min="0" step="any" inputmode="decimal" value="${esc(b.price??'')}"></label>
@@ -778,7 +780,7 @@ function watch(uid){
   unsub.push(w.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));gotI=true;render();if(ed.id&&!items.some(i=>i.id===ed.id))closeEdit()},fail));
   CATS=DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply();
   unsub.push(w.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='cats');const l=d&&d.data().list;CATS=Array.isArray(l)?l.map(c=>({n:String(c.n),s:(c.s||[]).map(String)})):DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply()},fail));
-  unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render();if(ed.id){document.querySelectorAll('#eBuys .eb').forEach(r=>{if(!buys.some(b=>b.id===r.dataset.bid))r.remove()});const rs=[...document.querySelectorAll('#eBuys .eb')];rs.forEach((r,i)=>{const n=rs.length-i;r.querySelector('.ebH span').textContent='Purchase '+n;r.querySelector('.ebDel').setAttribute('aria-label','Delete Purchase '+n)})}},fail));
+  unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render();if(ed.id){document.querySelectorAll('#eBuys .eb').forEach(r=>{if(!buys.some(b=>b.id===r.dataset.bid))r.remove()});const rs=[...document.querySelectorAll('#eBuys .eb')];rs.forEach((r,i)=>{const n=rs.length-i;r.querySelector('.ebH span').textContent=buyLbl(n);r.querySelector('.ebDel').setAttribute('aria-label','Delete '+buyLbl(n))})}},fail));
 }
 function whoseList(){
   const sel=$('#whose');
