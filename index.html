@@ -411,12 +411,12 @@ function render(){
   $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;
   $('#kBuy').classList.toggle('hot',buy.length>0);{const n=buy.length+ex.length;$('#tabBadge').textContent=n;$('#tabBadge').hidden=!n}$('#kExp').classList.toggle('hot',ex.length>0);
   $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">唔使買住</div>';
-  $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期，穩陣</div>`;
+  $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
   const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
   $('#all').className='v-'+view;
   const fn=view==='s'?cardS:view==='m'?cardM:(it,inf)=>card(it,inf,'all');
-  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):(items.length?'<div class="empty">搵唔到喎，係咪未買過？</div>':'<div class="empty">乜嘢都冇</div>');
+  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):(items.length?'<div class="empty">搵唔到喎</div>':'<div class="empty">乜嘢都冇</div>');
   if(!$('#sheet').hidden){const id=$('#sheetBody [data-id]')?.dataset.id;const it=id&&items.find(i=>i.id===id);if(it)$('#sheetBody').innerHTML=card(it,info(it),'all');else closeSheet()}
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
