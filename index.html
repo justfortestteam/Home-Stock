@@ -38,11 +38,11 @@ header{background:var(--head);color:var(--ink);border-bottom:1px solid var(--lin
 header .in{max-width:1240px;margin:0 auto;padding:28px 16px 22px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
 header p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.kpis{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpis{flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .k{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgb(20 40 80/.06)}
 .k i{grid-row:1/3;width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
 .k b{font:800 28px/1 Outfit,sans-serif}.k span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.k-buy i{background:var(--accbg);color:var(--acc)}.k-exp i{background:var(--ambbg);color:var(--amber)}.k-all i{background:light-dark(#e6f4ee,#1f3329);color:var(--ok)}
+.k-buy i{background:var(--accbg);color:var(--acc)}.k-exp i{background:var(--ambbg);color:var(--amber)}
 .k.hot.k-buy b{color:var(--acc)}.k.hot.k-exp b{color:var(--amber)}
 .k:active{transform:scale(.98)}
 @media(max-width:520px){.kpis{gap:8px}.k{grid-template-columns:auto 1fr;gap:0 8px;padding:8px 10px;border-radius:12px}.k i{width:28px;height:28px;border-radius:8px}.k i svg{width:16px;height:16px}.k b{font-size:20px}.k span{font-size:12px}
@@ -61,7 +61,7 @@ header .in{position:relative}header h1{padding-right:56px}
 <header><div class="in"><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div><h1>屋企存貨</h1><p>記低買咗乜，佢會估幾時用完、幾時過期</p></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
-<nav class="kpis" aria-label="摘要"><a class="k k-buy" href="#buySec"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></i><b id="kBuy">–</b><span>要買</span></a><a class="k k-exp" href="#expSec"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><b id="kExp">–</b><span>快過期</span></a><a class="k k-all" href="#allSec"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></i><b id="kAll">–</b><span>件物品</span></a></nav>
+<nav class="kpis" aria-label="摘要"><a class="k k-buy" href="#buySec"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></i><b id="kBuy">–</b><span>要買</span></a><a class="k k-exp" href="#expSec"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><b id="kExp">–</b><span>快過期</span></a></nav>
 </div></header>
 <main>
 <style>
@@ -264,7 +264,7 @@ function render(){
   const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
   const buy=all.filter(x=>x.inf.stock.k==='buy');
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
-  $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;$('#kAll').textContent=items.length;
+  $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;
   document.querySelector('.k-buy').classList.toggle('hot',buy.length>0);document.querySelector('.k-exp').classList.toggle('hot',ex.length>0);
   $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時唔使買嘢。</div>';
   $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期。</div>`;
@@ -426,7 +426,7 @@ onAuthStateChanged(auth,u=>{
   unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];items=[];buys=[];gotI=gotB=false;mine=[];withMe=[];me=u;viewing=null;
   document.body.classList.remove('ro','open','searching');document.body.classList.toggle('out',!u);$('#q').value='';$('#cat').value='';$('#auth').hidden=!!u;$('#menu').hidden=!u;
   if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='請先登入。';
-    ['#buyList','#expList','#all','#viewers'].forEach(s=>$(s).innerHTML='');['#kBuy','#kExp','#kAll'].forEach(s=>$(s).textContent='–');return}
+    ['#buyList','#expList','#all','#viewers'].forEach(s=>$(s).innerHTML='');['#kBuy','#kExp'].forEach(s=>$(s).textContent='–');return}
   $('#who').textContent='已登入：'+(u.email||'');
   watch(u.uid);
   shareUnsub.push(onSnapshot(query(collection(fs,'shares'),where('ownerUid','==',u.uid)),s=>{mine=s.docs.map(d=>({id:d.id,...d.data()}));viewerList()},fail));
