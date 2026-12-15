@@ -54,7 +54,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
 <header><div class="in"><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<div><h1>屋企存貨</h1><p>買咗乜、用晒未、過咗期未，交俾我睇住</p></div>
+<div><h1>屋企存貨</h1><p>買咗乜、用曬未、過咗期未，交俾我睇住</p></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
 <main>
@@ -226,8 +226,8 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <section class="help"><h3>點用？</h3>
 <p>「買咗」：記低新買嘅，上次喺邊買、幾錢自動填返</p>
 <p>「仲有㗎」：7 日後先再煩你</p>
-<p>「用晒喇」（食物係「食晒喇」、飲品係「飲晒喇」）：即刻放入要補貨，下次仲估得準啲</p>
-<p>同一樣嘢買過兩次，我就識估幾時用晒</p></section>
+<p>「用曬喇」（食物係「食曬喇」、飲品係「飲曬喇」）：即刻放入要補貨，下次仲估得準啲</p>
+<p>同一樣嘢買過兩次，我就識估幾時用曬</p></section>
 </aside>
 <div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
@@ -264,7 +264,7 @@ let db=null, items=[], buys=[], gotI=false, gotB=false;
 
 $('#fDate').value=today();
 
-const VERB=it=>it.cat==='飲品'?'飲晒':it.cat==='食物'?'食晒':'用晒';
+const VERB=it=>it.cat==='飲品'?'飲曬':it.cat==='食物'?'食曬':'用曬';
 function info(it){
   const t=today();
   const ps=buys.filter(b=>b.itemId===it.id).sort((a,b)=>a.date<b.date?-1:1);
@@ -304,7 +304,7 @@ function info(it){
   if(exp){const d=diff(t,exp);
     const op=why==='開封期';
     if(d<0)ex={k:'gone',txt:op?'開咗太耐喇':'過咗期 '+(-d)+' 日',c:'t-red'};
-    else if(d<=SOON)ex={k:'soon',txt:d===0?(op?'今日要用晒！':'今日過期！'):(op?d+' 日內要用晒':d+' 日後過期'),c:'t-amb'};
+    else if(d<=SOON)ex={k:'soon',txt:d===0?(op?'今日要用曬！':'今日過期！'):(op?d+' 日內要用曬':d+' 日後過期'),c:'t-amb'};
   }
   return{ps,last,stock,ex,exp,runout};
 }
@@ -501,7 +501,7 @@ document.addEventListener('click',async e=>{
     if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
     if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
     if(a==='open')await ref.update({openedOn:today()});
-    if(a==='del'&&await confirmBox('Delete「'+it.name+'」？','連埋所有買入紀錄都會冇晒，救唔返㗎','Delete')){
+    if(a==='del'&&await confirmBox('Delete「'+it.name+'」？','連埋所有買入紀錄都會冇曬，救唔返㗎','Delete')){
       for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
       await ref.delete();
     }
