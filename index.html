@@ -99,6 +99,12 @@ form .wide{grid-column:1/-1}
 #ask{position:fixed;inset:0;z-index:21;background:rgb(0 0 0/.5);display:grid;place-items:end center;padding:16px}
 #ask>div{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:min(100%,440px);display:grid;gap:12px}
 #ask h3{margin:0;font-size:18px}#ask p{margin:0;font-size:14px;color:var(--mute)}
+.phF{display:grid;gap:4px;font-size:14px;color:var(--mute)}.phRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phBtn{display:inline-flex!important;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+#phPrev{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.it .h{align-items:center}.it .nm{display:flex;align-items:center;gap:10px;min-width:0}
+.it .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line);cursor:zoom-in}
+#bigPh{position:fixed;inset:0;z-index:22;background:rgb(0 0 0/.8);display:grid;place-items:center;padding:16px}#bigPh img{max-width:100%;max-height:80vh;border-radius:14px}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:4px 0 14px}
@@ -116,6 +122,8 @@ form .wide{grid-column:1/-1}
 <label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：25"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 <label class="cat">類別<select id="fCat"><option>食物</option><option>飲品</option><option selected>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
+<label>子類別<select id="fSub"></select></label>
+<div class="phF"><span>相片</span><div class="phRow"><img id="phPrev" alt="物品相片預覽" hidden><label class="phBtn" for="fPhoto"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phTxt">影相／揀相</span></label><input id="fPhoto" type="file" accept="image/*" hidden><button type="button" id="phDel" hidden>移除</button></div></div>
 <label>到期日<input id="fExp" type="date"></label>
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
@@ -187,6 +195,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <button type="button" id="askLink">連結</button>
 <button type="button" id="askX">取消</button>
 </div></div>
+<div id="bigPh" hidden role="dialog" aria-modal="true" aria-label="相片"><img alt=""></div>
 <div id="dlg" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="acts"><button id="dlgN">取消</button><button class="pri" id="dlgY">確定</button></div></div></div>
 </main>
 
@@ -257,7 +266,7 @@ function info(it){
 
 function card(it,inf,mode){
   const l=inf.last;
-  const sub=[it.cat,it.loc,l&&l.price!==''&&l.price!=null?'上次 HK$'+l.price+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
+  const sub=[it.cat&&it.sub?it.cat+' › '+it.sub:it.cat,it.loc,l&&l.price!==''&&l.price!=null?'上次 HK$'+l.price+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
   const tag=mode==='exp'&&inf.ex?inf.ex:inf.stock;
   let acts='';
   if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／用晒</button><button data-a="buy" data-id="${esc(it.id)}">買咗新</button>`;
@@ -266,7 +275,8 @@ function card(it,inf,mode){
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span>${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}</span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
-  return `<div class="it"><div class="h"><span class="n">${esc(it.name)}</span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
+  const ph=okPhoto(it.photo)?`<img class="ph" src="${esc(it.photo)}" alt="" data-big="${esc(it.id)}">`:'';
+  return `<div class="it"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
 }
 
 function render(){
@@ -280,7 +290,7 @@ function render(){
   $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時唔使買嘢。</div>';
   $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期。</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
-  const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
+  const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
   $('#all').innerHTML=shown.length?shown.map(x=>card(x.it,x.inf,'all')).join(''):'<div class="empty">冇符合嘅物品。</div>';
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
@@ -315,10 +325,22 @@ function paoShow(){const on=PAO_CATS.includes($('#fCat').value);$('#paoL').hidde
 $('#fCat').addEventListener('change',paoShow);
 $('#qMinus').addEventListener('click',()=>{$('#fQty').value=Math.max(1,(Number($('#fQty').value)||1)-1)});
 $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').value)||0)+1});
+const SUBS={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
+function subFill(keep){const c=$('#fCat').value;const list=[...new Set([...(SUBS[c]||[]),...items.filter(i=>i.cat===c&&i.sub).map(i=>i.sub)])];$('#fSub').innerHTML='<option value="">揀子類別</option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
+$('#fCat').addEventListener('change',()=>subFill());
+const okPhoto=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
+let newPhoto=undefined; // undefined = no change, null = remove, string = new
+function phShow(src){const im=$('#phPrev');if(src){im.src=src;im.hidden=false;$('#phDel').hidden=false;$('#phTxt').textContent='換相'}else{im.removeAttribute('src');im.hidden=true;$('#phDel').hidden=true;$('#phTxt').textContent='影相／揀相'}}
+function shrink(file){return new Promise((ok,bad)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=360,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>60000&&q>.35){q-=.1;d=c.toDataURL('image/jpeg',q)}ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);bad(new Error('讀唔到呢張相'))};im.src=u})}
+$('#fPhoto').addEventListener('change',async()=>{const f=$('#fPhoto').files[0];if(!f)return;try{newPhoto=await shrink(f);phShow(newPhoto)}catch(e){fail(e)}$('#fPhoto').value=''});
+$('#phDel').addEventListener('click',()=>{newPhoto=null;phShow(null)});
+document.addEventListener('click',e=>{const t=e.target.closest('img[data-big]');if(!t)return;$('#bigPh img').src=t.src;$('#bigPh').hidden=false});
+$('#bigPh').addEventListener('click',()=>{$('#bigPh').hidden=true});
 function known(){
   const n=$('#fName').value.trim().toLowerCase();const it=n&&items.find(i=>i.name.trim().toLowerCase()===n);
   if(!it){$('#known').hidden=true;return}
-  $('#fCat').value=it.cat||'其他';paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  $('#fCat').value=it.cat||'其他';subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
   $('#known').textContent='以前買過'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'')+'，類別同位置已自動填好。';
@@ -362,7 +384,7 @@ $('#askLink').addEventListener('click',()=>{const it=items.find(i=>i.id===$('#as
 $('#askX').addEventListener('click',()=>{$('#ask').hidden=true;pendingCode=null;codeNote()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scan').hidden)stopScan();if(!$('#ask').hidden){$('#ask').hidden=true;pendingCode=null;codeNote()}}});
 document.addEventListener('hs-code',e=>onCode(e.detail));
-function resetForm(){pendingCode=null;codeNote();$('#f').reset();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
+function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -371,7 +393,8 @@ $('#f').addEventListener('submit',async e=>{
   $('#fBtn').disabled=true;
   try{
     let it=items.find(i=>i.name.trim().toLowerCase()===name.toLowerCase());
-    const patch={cat:$('#fCat').value};
+    const patch={cat:$('#fCat').value,sub:$('#fSub').value||null};
+    if(newPhoto!==undefined)patch.photo=newPhoto;
     const loc=pickVal('#fLocSel','#fLoc');if(loc)patch.loc=loc;
     if($('#fPao').value)patch.pao=Number($('#fPao').value);
     if($('#fCycle').value)patch.cycle=Number($('#fCycle').value);
@@ -413,7 +436,7 @@ $('#q').addEventListener('input',srch);$('#cat').addEventListener('change',srch)
 $('#xl').addEventListener('click',async()=>{
   if(!window.XLSX)return;
   const byId=Object.fromEntries(items.map(i=>[i.id,i]));
-  const s1=items.map(it=>{const f=info(it);return{物品:it.name,類別:it.cat||'',位置:it.loc||'',狀態:f.stock.txt,估計用完日:f.runout||'',到期:f.exp||'',開封日:it.openedOn||'',開封後月數:it.pao||'',上次價錢HKD:f.last?.price??'',上次舖頭:f.last?.shop||''}});
+  const s1=items.map(it=>{const f=info(it);return{物品:it.name,類別:it.cat||'',子類別:it.sub||'',位置:it.loc||'',狀態:f.stock.txt,估計用完日:f.runout||'',到期:f.exp||'',開封日:it.openedOn||'',開封後月數:it.pao||'',上次價錢HKD:f.last?.price??'',上次舖頭:f.last?.shop||''}});
   const s2=buys.slice().sort((a,b)=>a.date<b.date?1:-1).map(b=>({日期:b.date,物品:byId[b.itemId]?.name||'',數量:b.qty,價錢HKD:b.price??'',舖頭:b.shop||'',到期日:b.expiry||''}));
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s1),'物品');
