@@ -112,7 +112,7 @@ form .wide{grid-column:1/-1}
 </style>
 <section id="addSec">
 <h2>記錄買入</h2>
-<p class="hint">有 * 嘅係必填。揀返以前買過嘅嘢，類別同位置會自動填好。</p>
+<p class="hint">有 * 嘅係必填，揀返以前買過嘅嘢，類別同位置會自動填好</p>
 <form id="f">
 <div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
 <p class="code wide" id="codeNote" hidden></p>
@@ -196,16 +196,16 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 </style>
 <section id="shareSec">
 <h3>分享畀朋友睇</h3>
-<p class="hint">輸入朋友登入用嘅 Google 電郵。佢登入後可以喺上面揀睇你嘅紀錄。「可以改」即係佢可以新增、修改同刪除你嘅紀錄。</p>
+<p class="hint">輸入朋友登入用嘅 Google 電郵，佢登入後可以喺頂部揀睇你嘅紀錄<br>「可以改」即係佢可以新增、修改同刪除你嘅紀錄</p>
 <form id="shareF"><input id="shareE" type="email" required placeholder="friend@gmail.com" autocomplete="off"><select id="shareL"><option value="">只可以睇</option><option value="1">可以改</option></select><button class="pri" type="submit">加入</button></form>
 <div id="viewers"></div>
 </section>
-<section><h3>匯出</h3><p class="hint">下載所有物品同買入紀錄做 Excel 檔。</p><button id="xl">匯出 Excel</button></section>
+<section><h3>匯出</h3><p class="hint">下載所有物品同買入紀錄做 Excel 檔</p><button id="xl">匯出 Excel</button></section>
 <section class="help"><h3>使用說明</h3>
-<p>「買咗」：記錄新買入，會自動填返上次嘅舖頭同價錢。</p>
-<p>「仲有」：延遲提醒 7 日。</p>
-<p>「用晒」：即刻加入要買清單，並會令下次估算更準。</p>
-<p>同一樣嘢買過兩次之後，App 就會開始估計幾時用完。</p></section>
+<p>「買咗」：記錄新買入，會自動填返上次嘅舖頭同價錢</p>
+<p>「仲有」：延遲提醒 7 日</p>
+<p>「用晒」：即刻加入要買清單，並會令下次估算更準</p>
+<p>同一樣嘢買過兩次之後，App 就會開始估計幾時用完</p></section>
 </aside>
 <div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">將條碼對準框內，盡量拉近同保持光線充足</p></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
@@ -321,19 +321,19 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML=''}
 function render(){
   if(!gotI||!gotB)return;
-  $('#msg').textContent=items.length?'':'未有物品。喺下面記錄第一樣買咗嘅嘢就開始。';
+  $('#msg').textContent=items.length?'':'未有物品，喺下面記錄第一樣買咗嘅嘢就開始';
   const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
   const buy=all.filter(x=>x.inf.stock.k==='buy');
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
   $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;
   $('#kBuy').classList.toggle('hot',buy.length>0);$('#kExp').classList.toggle('hot',ex.length>0);
-  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時唔使買嘢。</div>';
-  $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期。</div>`;
+  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時唔使買嘢</div>';
+  $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
   const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
   $('#all').className='v-'+view;
   const fn=view==='s'?cardS:view==='m'?cardM:(it,inf)=>card(it,inf,'all');
-  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):'<div class="empty">冇符合嘅物品。</div>';
+  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):'<div class="empty">冇符合嘅物品</div>';
   if(!$('#sheet').hidden){const id=$('#sheetBody [data-id]')?.dataset.id;const it=id&&items.find(i=>i.id===id);if(it)$('#sheetBody').innerHTML=card(it,info(it),'all');else closeSheet()}
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
@@ -388,7 +388,7 @@ function known(){
   if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
-  $('#known').textContent='以前買過'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'')+'，類別同位置已自動填好。';
+  $('#known').textContent='以前買過'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'')+'，類別同位置已自動填好';
   $('#known').hidden=false;
 }
 $('#fName').addEventListener('change',known);$('#fName').addEventListener('blur',known);
@@ -409,7 +409,7 @@ async function startScan(){
     scanner=new Html5Qrcode('reader',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128],experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false});
     await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>({width:Math.min(w*0.85,340),height:Math.min(h*0.4,160)})},c=>{if(scanBusy)return;scanBusy=true;if(navigator.vibrate)navigator.vibrate(60);stopScan().then(()=>onCode(c))});
     $('#scanMsg').textContent='將條碼對準框內，盡量拉近同保持光線充足';
-  }catch(e){console.error(e);$('#scanMsg').textContent=/Permission|NotAllowed/i.test(String(e&&e.name||e))?'冇鏡頭權限。請喺瀏覽器設定容許呢個網站用鏡頭。':'開唔到鏡頭：'+(e&&e.message||e)}
+  }catch(e){console.error(e);$('#scanMsg').textContent=/Permission|NotAllowed/i.test(String(e&&e.name||e))?'冇鏡頭權限，請喺瀏覽器設定容許呢個網站用鏡頭':'開唔到鏡頭：'+(e&&e.message||e)}
 }
 function onCode(code){
   code=String(code).trim();
@@ -433,7 +433,7 @@ function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null)
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!db){$('#msg').textContent='未連接到資料庫，請登入後再試。';return}
+  if(!db){$('#msg').textContent='未連接到資料庫，請登入後再試';return}
   const name=$('#fName').value.trim();if(!name)return;
   $('#fBtn').disabled=true;
   try{
@@ -451,7 +451,7 @@ $('#f').addEventListener('submit',async e=>{
     // a fresh purchase clears "used up", snooze and opened state
     await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:null});
     resetForm();
-    $('#msg').textContent='已儲存「'+name+'」。';
+    $('#msg').textContent='已儲存「'+name+'」';
   }catch(err){fail(err)}
   $('#fBtn').disabled=false;
 });
@@ -524,13 +524,13 @@ function whoseList(){
   sel.value=viewing;
 }
 function viewerList(){
-  $('#viewers').innerHTML=mine.length?mine.map(x=>'<div><span>'+esc(x.viewerEmail)+'</span><button data-lvl="'+esc(x.id)+'">'+(x.canEdit?'可以改':'只可以睇')+' ⇄</button><button data-unshare="'+esc(x.id)+'">移除</button></div>').join(''):'<div class="empty">未分享畀任何人。</div>';
+  $('#viewers').innerHTML=mine.length?mine.map(x=>'<div><span>'+esc(x.viewerEmail)+'</span><button data-lvl="'+esc(x.id)+'">'+(x.canEdit?'可以改':'只可以睇')+' ⇄</button><button data-unshare="'+esc(x.id)+'">移除</button></div>').join(''):'<div class="empty">未分享畀任何人</div>';
 }
 $('#whose').addEventListener('change',e=>watch(e.target.value));
 $('#shareF').addEventListener('submit',async e=>{
   e.preventDefault();if(!me)return;
   const em=$('#shareE').value.trim().toLowerCase();if(!em||em===(me.email||'').toLowerCase())return;
-  try{await setDoc(doc(fs,'shares/'+me.uid+'_'+em),{ownerUid:me.uid,ownerEmail:(me.email||'').toLowerCase(),ownerName:me.displayName||'',viewerEmail:em,canEdit:$('#shareL').value==='1'});$('#shareE').value='';$('#msg').textContent='已分享畀 '+em+'。'}catch(err){fail(err)}
+  try{await setDoc(doc(fs,'shares/'+me.uid+'_'+em),{ownerUid:me.uid,ownerEmail:(me.email||'').toLowerCase(),ownerName:me.displayName||'',viewerEmail:em,canEdit:$('#shareL').value==='1'});$('#shareE').value='';$('#msg').textContent='已分享畀 '+em+''}catch(err){fail(err)}
 });
 $('#viewers').addEventListener('click',async e=>{
   const lv=e.target.closest('button[data-lvl]');
@@ -542,7 +542,7 @@ $('#viewers').addEventListener('click',async e=>{
 onAuthStateChanged(auth,u=>{
   unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];items=[];buys=[];gotI=gotB=false;mine=[];withMe=[];me=u;viewing=null;
   document.body.classList.remove('ro','open','searching');document.body.classList.toggle('out',!u);$('#q').value='';$('#cat').value='';$('#auth').hidden=!!u;$('#menu').hidden=!u;
-  if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='請先登入。';
+  if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='請先登入';
     ['#buyList','#expList','#all','#viewers'].forEach(s=>$(s).innerHTML='');['#kBuy','#kExp'].forEach(s=>$(s).textContent='');return}
   $('#who').textContent='已登入：'+(u.email||'');
   watch(u.uid);
