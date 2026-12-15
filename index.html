@@ -226,7 +226,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <section class="help"><h3>點用？</h3>
 <p>「買咗」：記低新買嘅，上次喺邊買、幾錢自動填返</p>
 <p>「仲有㗎」：7 日後先再煩你</p>
-<p>「用曬喇」（食物係「食曬喇」、飲品係「飲曬喇」）：即刻放入要補貨，下次仲估得準啲</p>
+<p>「用曬」（食物係「食曬」、飲品係「飲曬」）：即刻放入要補貨，下次仲估得準啲</p>
 <p>同一樣嘢買過兩次，我就識估幾時用曬</p></section>
 </aside>
 <div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
@@ -287,11 +287,11 @@ function info(it){
   const snoozed=it.snoozeUntil&&it.snoozeUntil>t;
   let stock;
   if(!last)stock={k:'none',txt:'未買過',c:'t-mute'};
-  else if(out)stock={k:'buy',txt:VERB(it)+'喇',c:'t-red'};
+  else if(out)stock={k:'buy',txt:VERB(it),c:'t-red'};
   else if(!runout)stock={k:'none',txt:'資料未夠，估唔到住',c:'t-mute'};
   else{
     const left=diff(t,runout);
-    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'應該'+VERB(it)+'喇':'撐多 '+left+' 日',c:'t-red',left};
+    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'應該'+VERB(it):'撐多 '+left+' 日',c:'t-red',left};
     else stock={k:'ok',left,txt:snoozed&&left<=LEAD?'等陣先提你':'仲撐到 '+left+' 日',c:'t-ok'};
   }
   // expiry: printed date or after-opening limit, whichever first
@@ -316,7 +316,7 @@ function card(it,inf,mode){
   let acts='';
   if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／${VERB(it)}</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
   else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有㗎</button>`;
-  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}喇</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">Delete</button>`;
+  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">Delete</button>`;
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
@@ -335,7 +335,7 @@ const pic=(it,cls)=>okPhoto(it.photo)?`<img src="${esc(it.photo)}" alt="">`:esc(
 function cardS(it,inf){const t=shortTag(inf),q=inf.last?'×'+esc(inf.last.qty):'';
   return `<button type="button" class="sk" data-open="${esc(it.id)}" aria-label="${esc(it.name)}"><div class="im">${pic(it)}</div><div class="r"><span class="q">${q}</span><span class="tag ${t.c}">${esc(t.t)}</span></div></button>`}
 function cardM(it,inf){const t=shortTag(inf);const sub=it.cat&&it.sub?it.cat+' › '+it.sub:(it.cat||'');
-  return `<div class="mk"><button type="button" class="top" data-open="${esc(it.id)}"><div class="im">${pic(it)}</div><div class="n">${esc(it.name)}</div><div class="s">${esc(sub)}${inf.last?' · ×'+esc(inf.last.qty):''}</div><span class="tag ${t.c}">${esc(inf.ex?inf.ex.txt:inf.stock.txt)}</span></button><div class="acts"><button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}喇</button></div></div>`}
+  return `<div class="mk"><button type="button" class="top" data-open="${esc(it.id)}"><div class="im">${pic(it)}</div><div class="n">${esc(it.name)}</div><div class="s">${esc(sub)}${inf.last?' · ×'+esc(inf.last.qty):''}</div><span class="tag ${t.c}">${esc(inf.ex?inf.ex.txt:inf.stock.txt)}</span></button><div class="acts"><button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}</button></div></div>`}
 let view='l';try{const v=localStorage.getItem('hs-view');if(['s','m','l'].includes(v))view=v}catch(e){}
 function setView(v){view=v;try{localStorage.setItem('hs-view',v)}catch(e){}document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));render()}
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
