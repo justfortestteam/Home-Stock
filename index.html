@@ -67,7 +67,8 @@ header .in{position:relative}header h1{padding-right:56px}
 .searching .top,.searching #addSec{display:none}
 .searching #allSec{margin-top:12px;border-top:0;padding-top:0}
 </style>
-<div class="bar" id="sbar"><input id="q" type="search" placeholder="屋企仲有冇…？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
+<div id="stick"><nav id="tabs" aria-label="分頁"><button type="button" data-pg="home" aria-current="page">主頁</button><button type="button" data-pg="alert">提醒<b id="tabBadge" hidden></b></button><button type="button" data-pg="all">屋企有啲咩</button></nav>
+<div class="bar" id="sbar"><input id="q" type="search" placeholder="屋企仲有冇…？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div></div>
 <p id="msg">載入緊…</p>
 <div id="noInv" hidden><h2>你未被邀請喎</h2><p>呢個 App 淨係畀受邀請嘅人用，想用就搵 App 主人加你入名單</p><p id="noInvWho"></p><button type="button" id="noInvOut">登出</button></div>
 <p id="roNote"></p>
@@ -248,7 +249,6 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-label="物品詳情"><div><button type="button" class="x" id="sheetX">關閉</button><div id="sheetBody"></div></div></div>
 <div id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgM"><div class="box"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg></div><p id="dlgT"></p><p id="dlgM"></p><div class="btns"><button id="dlgN">Cancel</button><button id="dlgY">OK</button></div></div></div>
 </main>
-<nav id="tabs" aria-label="分頁"><button type="button" data-pg="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg><span>主頁</span></button><button type="button" data-pg="alert"><span class="tb"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></span><span>提醒</span></button><button type="button" data-pg="all"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span>屋企有啲咩</span></button></nav>
 <style id="flat">
 /* fewer boxes */
 header{border-bottom:0}#sbar{border-bottom:0}
@@ -282,16 +282,19 @@ input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
 .sk{padding:0;overflow:hidden;gap:0}.sk .im{border-radius:0}.sk .im:has(img){padding:0}.sk .r{padding:8px 10px}
 .mk{padding:0 0 10px;overflow:hidden}.mk .im{border-radius:0}.mk .im:has(img){padding:0}.mk .mtop>:not(.im){margin-inline:10px}.mk .acts{padding:0 10px}
 /* pages */
-#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-#tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;min-height:52px;font-size:12px;color:var(--mute);padding:4px 0}
-#tabs button[aria-current=page]{color:var(--acc);font-weight:700}
-body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+#stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:grid;gap:8px}
+#stick #sbar{position:static;padding:0;margin:0;background:none}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:light-dark(#eef7f5,#1f2b29)}
+#tabs button{border:0;background:none;min-height:40px;border-radius:9px;font-size:15px;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;white-space:nowrap}
+#tabs button[aria-current=page]{background:var(--card);color:var(--acc);font-weight:700;box-shadow:0 1px 3px rgb(20 60 55/.12)}
+#tabBadge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:light-dark(#fff,#121a19);font:700 12px/20px Outfit,sans-serif;text-align:center}
+.out #stick,.locked #stick{display:none}
 .out #tabs,.locked #tabs{display:none}
 body:not(.pg-all) #allSec{display:none}
 body:not(.pg-alert) .top{display:none}
 .pg-all #addSec,.pg-alert #addSec{display:none}
 .pg-alert .top{margin-top:8px}
-.tb{position:relative;display:inline-block}#tabBadge{position:absolute;top:-6px;right:-12px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--acc);color:light-dark(#fff,#121a19);font:700 11px/18px Outfit,sans-serif;text-align:center}
+
 .pg-all #allSec{margin-top:16px}
 </style>
 
