@@ -416,7 +416,7 @@ function card(it,inf,mode){
   let acts='';
   if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／${VERB(it)}</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
   else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有㗎</button>`;
-  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}`;
+  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">${VERB(it)}</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'又開咗':'開咗'}</button>`:''}`;
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
