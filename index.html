@@ -241,7 +241,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <p>同一樣嘢買過兩次，我就識估幾時用曬</p>
 <p>喺「屋企有啲咩」將物品向左掃，就會出現 Delete</p></section>
 </aside>
-<div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
+<div id="scan" hidden role="dialog" aria-modal="true" aria-label="Scan Bar Code"><header><h3>Scan Bar Code</h3><button type="button" id="scanX">Cancel</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
 <h3 id="askT">呢個條碼未見過喎</h3><p id="askCode"></p>
 <button type="button" class="pri" id="askNew">當新嘢記低</button>
@@ -375,6 +375,7 @@ body.pg-add #fBtn{position:fixed;z-index:6;left:50%;transform:translateX(-50%);w
 body.editing{overflow:hidden}
 .edCard input,.eb input{color:var(--ink)}.it .pen{flex:none;width:15px;height:15px;margin-left:6px;color:var(--mute);vertical-align:-2px;opacity:.8}
 .edT{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;min-width:0}.edT input{all:unset;box-sizing:border-box;min-width:0;max-width:100%;width:auto;field-sizing:content;font-size:20px;font-weight:700;line-height:44px;text-align:center;color:var(--ink);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border-bottom:1.5px solid transparent}.edT input:focus{border-bottom-color:var(--acc)}.edT svg{flex:none;width:16px;height:16px;color:var(--mute)}
+#scan #scanX{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px;min-height:44px;font-size:16px;color:#fff}
 </style>
 
 
