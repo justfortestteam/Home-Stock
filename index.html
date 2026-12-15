@@ -408,7 +408,7 @@ function known(){
   if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
-  $('#known').textContent='老朋友嚟㗎'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'')+'，其他我幫你填好晒';
+  $('#known').textContent='老朋友嚟㗎'+(l?'（上次 '+l.date+(l.price!=null&&l.price!==''?'，HK$'+l.price:'')+'）':'');
   $('#known').hidden=false;
 }
 $('#fName').addEventListener('change',known);$('#fName').addEventListener('blur',known);
