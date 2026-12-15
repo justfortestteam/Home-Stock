@@ -251,9 +251,8 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 </div></div>
 <div id="bigPh" hidden role="dialog" aria-modal="true" aria-label="相片"><img alt=""></div>
 <div id="catPk" hidden role="dialog" aria-modal="true" aria-labelledby="catPkT"><div><div class="pkHd"><button type="button" id="catPkB" aria-label="返回" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="catPkT">揀類別</h3><button type="button" id="catPkX" aria-label="關閉">✕</button></div><div id="catPkL" class="pkL"></div></div></div>
-<div id="edit" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="edT"><div class="edH"><button type="button" id="edBack" aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="edT">Edit</h2></div>
+<div id="edit" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Edit"><div class="edH"><button type="button" id="edBack" aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label class="edT"><input id="eName" autocomplete="off" required aria-label="物品名稱"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></label></div>
 <form id="ef" novalidate><div class="edCard">
-<label class="wide">物品名稱<input id="eName" autocomplete="off" required></label>
 <label class="wide">類別<button type="button" id="eCatBtn" class="pick" aria-haspopup="dialog"><span id="eCatTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></label>
 <div class="wide expF"><span>擺邊度</span><div class="chips flow" data-for="eLoc"></div><select id="eLoc" hidden tabindex="-1"></select><input id="eLocO" hidden autocomplete="off" placeholder="輸入位置"></div>
 <div class="wide expF" id="ePaoF"><span>開封後有效期</span><div class="chips" id="ePaoC"><button type="button" data-pao="3">3個月</button><button type="button" data-pao="6">6個月</button><button type="button" data-pao="12">1年</button><button type="button" data-pao="24">2年</button><button type="button" data-pao="36">3年</button><button type="button" data-pao="">唔知</button></div></div>
@@ -375,6 +374,7 @@ body.pg-add #fBtn{position:fixed;z-index:6;left:50%;transform:translateX(-50%);w
 [data-card]{cursor:pointer}
 body.editing{overflow:hidden}
 .edCard input,.eb input{color:var(--ink)}.it .pen{flex:none;width:15px;height:15px;margin-left:6px;color:var(--mute);vertical-align:-2px;opacity:.8}
+.edT{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;min-width:0}.edT input{all:unset;box-sizing:border-box;min-width:0;max-width:100%;width:auto;field-sizing:content;font-size:20px;font-weight:700;line-height:44px;text-align:center;color:var(--ink);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border-bottom:1.5px solid transparent}.edT input:focus{border-bottom-color:var(--acc)}.edT svg{flex:none;width:16px;height:16px;color:var(--mute)}
 </style>
 
 
@@ -580,14 +580,14 @@ function buyRow(b){return `<div class="eb" data-bid="${esc(b.id)}"><div class="e
 <label class="wide">到期日<input type="date" class="bE" value="${esc(b.expiry||'')}"></label>
 </div><button type="button" class="ebDel" data-a="delbuy" data-id="${esc(ed.id)}" data-buy="${esc(b.id)}">Delete呢次買入</button></div>`}
 function openEdit(id){const it=items.find(i=>i.id===id);if(!it)return;ed.id=id;ed.cat=it.cat||'';ed.sub=it.sub||'';ed.pao=it.pao?String(it.pao):'';
-  $('#eName').value=it.name||'';$('#eOpen').value=it.openedOn||'';
+  $('#eName').value=it.name||'';eNameSize();$('#eOpen').value=it.openedOn||'';
   fillSel('#eLoc',LOCS,items.map(i=>i.loc),'');setPick('#eLoc','#eLocO',it.loc);
   $('#eCycle').innerHTML=$('#fCycle').innerHTML;$('#eCycle').value=it.cycle?String(it.cycle):'';if($('#eCycle').value!==(it.cycle?String(it.cycle):''))$('#eCycle').value='';chipSync('eCycle');
   const shops=[...new Set([...[...$('#fShopSel').options].map(o=>o.value).filter(v=>v&&v!=='__other'),...buys.map(b=>b.shop).filter(Boolean)])];$('#shopList').innerHTML=shops.map(v=>'<option value="'+esc(v)+'">').join('');
   const bs=buys.filter(b=>b.itemId===id).sort((a,b)=>a.date<b.date?1:-1);$('#eBuys').innerHTML=bs.length?bs.map(buyRow).join(''):'<p class="eNone">未有買入紀錄</p>';
   $('#eDel').dataset.id=id;edCatSync();edPaoSync();$('#edit').hidden=false;$('#edit').scrollTop=0;document.body.classList.add('editing');$('#edit').focus({preventScroll:true})}
 function closeEdit(){$('#edit').hidden=true;ed.id=null;document.body.classList.remove('editing')}
-$('#edBack').addEventListener('click',closeEdit);
+$('#edBack').addEventListener('click',closeEdit);function eNameSize(){const v=$('#eName').value;$('#eName').size=Math.max(2,[...v].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?2:1),0)+1)}$('#eName').addEventListener('input',eNameSize);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#edit').hidden&&$('#catPk').hidden&&$('#dlg').style.display!=='grid')closeEdit()});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-card]');if(!c||$('#edit').contains(c)||document.body.classList.contains('ro'))return;
   if(e.target.closest('button,a,summary,details,input,select,label,img[data-big]'))return;const sw=c.closest('.sw');if(sw&&sw.scrollLeft>4){sw.scrollTo({left:0,behavior:'smooth'});return}openEdit(c.dataset.card)});
