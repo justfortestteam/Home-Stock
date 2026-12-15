@@ -39,7 +39,7 @@ header .in{max-width:1240px;margin:0 auto;padding:28px 16px 22px;display:flex;fl
 header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
 header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 #buySec h2,#expSec h2{display:flex;align-items:center;gap:8px}.cnt{font:700 15px/1 Outfit,sans-serif;color:var(--mute);background:var(--line);border-radius:99px;min-width:28px;height:26px;padding:0 9px;display:inline-grid;place-items:center}.cnt.hot{background:var(--accbg);color:var(--acc)}#expSec .cnt.hot{background:var(--ambbg);color:var(--amber)}
-@media(max-width:520px){header .in{padding:16px 16px 14px;gap:10px}header h1{font-size:28px}header p{display:none}header .in #menu{top:12px;width:36px;min-height:36px;height:36px;border-radius:9px}}
+@media(max-width:520px){header .in{padding:16px 16px 14px;gap:10px}header h1{font-size:28px}header p{display:none}header .in #menu{top:12px;width:36px;min-height:36px;height:36px;border-radius:9px}header .in #bell{top:12px;right:58px;min-height:36px;height:36px;width:36px}}
 #auth{font-size:14px}
 .hbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#menu{position:absolute;top:20px;right:16px;padding:0;width:44px;display:grid;place-items:center;background:var(--card)}#menu[hidden]{display:none}
 header .in{position:relative}header h1{padding-right:56px}
@@ -57,7 +57,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
-<header><div class="in"><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<header><div class="in"><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div><h1>內務府</h1></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
@@ -67,7 +67,7 @@ header .in{position:relative}header h1{padding-right:56px}
 .searching .top,.searching #addSec{display:none}
 .searching #allSec{margin-top:12px;border-top:0;padding-top:0}
 </style>
-<div id="stick"><nav id="tabs" aria-label="分頁"><button type="button" data-pg="home" aria-current="page">主頁</button><button type="button" data-pg="alert">提醒<b id="tabBadge" hidden></b></button><button type="button" data-pg="all">屋企有啲咩</button></nav></div>
+<div id="stick"><nav id="tabs" aria-label="分頁"><button type="button" data-pg="home" aria-current="page">主頁</button><button type="button" data-pg="all">屋企有啲咩</button></nav></div>
 <div class="bar" id="sbar"><input id="q" type="search" placeholder="屋企仲有冇…？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
 <p id="msg">載入緊…</p>
 <div id="noInv" hidden><h2>你未被邀請喎</h2><p>呢個 App 淨係畀受邀請嘅人用，想用就搵 App 主人加你入名單</p><p id="noInvWho"></p><button type="button" id="noInvOut">登出</button></div>
@@ -282,10 +282,12 @@ input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
 .mk{padding:0 0 10px;overflow:hidden}.mk .im{border-radius:0}.mk .im:has(img){padding:0}.mk .mtop>:not(.im){margin-inline:10px}.mk .acts{padding:0 10px}
 /* pages */
 #stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:light-dark(#eef7f5,#1f2b29)}
+#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:light-dark(#eef7f5,#1f2b29)}
 #tabs button{border:0;background:none;min-height:38px;border-radius:9px;font-size:15px;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;white-space:nowrap}
 #tabs button[aria-current=page]{background:var(--card);color:var(--acc);font-weight:700;box-shadow:0 1px 3px rgb(20 60 55/.12)}
-#tabBadge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:light-dark(#fff,#121a19);font:700 12px/20px Outfit,sans-serif;text-align:center}
+#bell{position:absolute;top:20px;right:68px;width:44px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--ink)}#bell[aria-current=page]{color:var(--acc)}#bell[hidden]{display:none}
+#tabBadge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e0533d;color:#fff;font:700 11px/18px Outfit,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--head)}
+header h1{padding-right:110px!important}
 #sbar{position:static!important;padding:4px 0 0!important}
 .out #stick,.locked #stick{display:none}
 .out #stick,.locked #stick{display:none}
@@ -605,8 +607,8 @@ $('#auth').addEventListener('click',()=>signInWithPopup(auth,new GoogleAuthProvi
 function themeSet(v,save){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('[data-theme-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeV===v));if(save){try{localStorage.setItem('hs-theme',v)}catch(e){}}}
 document.querySelectorAll('[data-theme-v]').forEach(b=>b.addEventListener('click',()=>themeSet(b.dataset.themeV,true)));
 themeSet(document.documentElement.hasAttribute('data-theme')?'light':'auto',false);
-function go(pg,push){document.body.classList.toggle('pg-all',pg==='all');document.body.classList.toggle('pg-alert',pg==='alert');document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.pg===pg)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(push){try{history.replaceState(null,'',pg==='home'?location.pathname+location.search:'#'+pg)}catch(e){}}window.scrollTo(0,0)}
-document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pg,true)));
+function go(pg,push){document.body.classList.toggle('pg-all',pg==='all');document.body.classList.toggle('pg-alert',pg==='alert');document.querySelectorAll('#tabs button,#bell').forEach(b=>{if(b.dataset.pg===pg)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(push){try{history.replaceState(null,'',pg==='home'?location.pathname+location.search:'#'+pg)}catch(e){}}window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button,#bell').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pg,true)));
 window.addEventListener('hashchange',()=>go(['#all','#alert'].includes(location.hash)?location.hash.slice(1):'home',false));
 go(['#all','#alert'].includes(location.hash)?location.hash.slice(1):'home',false);
 function side(open){document.body.classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);if(open)$('#close').focus();else $('#menu').focus()}
@@ -671,14 +673,14 @@ onAuthStateChanged(auth,async u=>{
   if(u&&!(await isMember(u))){
     me=null;db=null;unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];
     document.body.classList.add('locked');$('#noInv').hidden=false;$('#noInvWho').textContent='你而家用緊：'+(u.email||'');
-    $('#msg').textContent='';$('#auth').hidden=true;$('#menu').hidden=true;return;
+    $('#msg').textContent='';$('#auth').hidden=true;$('#menu').hidden=true;$('#bell').hidden=true;return;
   }
   if(u&&OWNER&&(u.email||'').toLowerCase()===OWNER){
     $('#memSec').hidden=false;
     memUnsub=onSnapshot(collection(fs,'members'),s=>{members=s.docs.map(d=>({id:d.id}));memList()},fail);
   }
   unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];items=[];buys=[];gotI=gotB=false;mine=[];withMe=[];me=u;viewing=null;
-  document.body.classList.remove('ro','open','searching');document.body.classList.toggle('out',!u);$('#q').value='';$('#cat').value='';$('#auth').hidden=!!u;$('#menu').hidden=!u;
+  document.body.classList.remove('ro','open','searching');document.body.classList.toggle('out',!u);$('#q').value='';$('#cat').value='';$('#auth').hidden=!!u;$('#menu').hidden=!u;$('#bell').hidden=!u;
   if(!u){db=null;$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='登入先啦';
     ['#buyList','#expList','#all','#viewers'].forEach(s=>$(s).innerHTML='');['#kBuy','#kExp'].forEach(s=>$(s).textContent='');return}
   $('#who').textContent='已登入：'+(u.email||'');
