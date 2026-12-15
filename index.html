@@ -146,9 +146,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 <div class="wide expF"><label for="fExp">到期日</label><div class="expRow dt" data-empty><input id="fExp" type="date"><span class="ph">揀日期</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
 <div class="chips" role="group" aria-label="快速揀到期日"><button type="button" data-exp="7">1星期</button><button type="button" data-exp="30">1個月</button><button type="button" data-exp="90">3個月</button><button type="button" data-exp="180">半年</button><button type="button" data-exp="365">1年</button><button type="button" id="expNA" aria-pressed="true">N/A</button></div></div>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
-<label>買入日期<input id="fDate" type="date" required></label>
-<label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
-<label>一件大約用幾耐<select id="fCycle"><option value="">唔知</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
+<label class="mfull">買入日期<input id="fDate" type="date" required></label>
+<div class="mfull expF"><span>擺邊度</span><div class="chips flow" data-for="fLocSel"></div><select id="fLocSel" hidden tabindex="-1"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></div>
+<div class="mfull expF"><span>一件大約用幾耐</span><div class="chips flow" data-for="fCycle"></div><select id="fCycle" hidden tabindex="-1"><option value="">唔知</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></div>
 </div></details>
 <button class="pri wide" type="submit" id="fBtn">Save</button>
 </form>
@@ -340,6 +340,9 @@ body.pg-add,body.pg-alert{padding-bottom:calc(12px + env(safe-area-inset-bottom)
 body.pg-add #fBtn{position:fixed;z-index:6;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),720px);bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 0 0 12px var(--bg),0 12px 0 12px var(--bg)}body.pg-add{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 #toast{position:fixed;z-index:30;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:calc(100% - 48px);padding:10px 16px;border-radius:99px;background:#16302d;color:#fff;font-size:15px;box-shadow:0 6px 20px rgb(0 0 0/.18);transition:opacity .2s,transform .2s}#toast svg{flex:none;color:#7fe0d4}#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 .chips.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2px}.chips.two[hidden]{display:none}
+.mgrid .mfull{grid-column:1/-1}
+.chips.flow{display:flex;flex-wrap:wrap;gap:6px}.chips.flow button{padding:0 12px;min-width:56px}.mgrid .expF input{margin-top:6px}
+.more .chips button{background:var(--card)}.more .chips button[aria-pressed=true]{background:var(--accbg)}
 </style>
 
 
@@ -478,7 +481,7 @@ let toastT;function toast(t){let el=$('#toast');if(!el){el=document.createElemen
 function fail(e){console.error(e);$('#msg').textContent='出咗少少事：'+(e&&e.message||e)}
 
 const SHOPS=['百佳','惠康','屈臣氏','萬寧','7-Eleven','OK便利店','HKTVmall','莎莎','日本城','AEON','街市'];
-const LOCS=['雪櫃','冰格','廚櫃','浴室','儲物櫃','梳妝枱','露台'];
+const LOCS=['雪櫃','冰格','廚櫃','浴室','儲物室'];
 const PAO_CATS=['護膚／化妝','藥物'];
 function fillSel(sel,base,extra,blank){
   const keep=$(sel).value;
@@ -493,6 +496,15 @@ function setPick(sel,inp,val){
 function pickVal(sel,inp){const v=$(sel).value;return v==='__other'?$(inp).value.trim():v}
 function wirePick(sel,inp){$(sel).addEventListener('change',()=>{const o=$(sel).value==='__other';$(inp).hidden=!o;if(o){$(inp).value='';$(inp).focus()}})}
 wirePick('#fShopSel','#fShop');wirePick('#fLocSel','#fLoc');
+function chipSync(id){const sel=$('#'+id),box=document.querySelector('.chips[data-for="'+id+'"]');if(!sel||!box)return;
+  const opts=[...sel.options].filter(o=>!(o.value===''&&!o.textContent.trim()));
+  const blank=opts.filter(o=>o.value===''),rest=opts.filter(o=>o.value!=='');
+  box.innerHTML=[...rest,...blank].map(o=>`<button type="button" data-v="${esc(o.value)}" aria-pressed="${o.value===sel.value}">${o.value==='__other'?'＋ 其他':esc(o.textContent.replace(/\s+/g,''))}</button>`).join('')}
+document.querySelectorAll('.chips[data-for]').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const sel=$('#'+box.dataset.for);
+  const v=b.dataset.v;sel.value=(sel.value===v&&v!==''&&sel.querySelector('option[value=""]'))?'':v;sel.dispatchEvent(new Event('change'));chipSync(box.dataset.for)}));
+{const _fs=fillSel;fillSel=function(sel,...a){_fs(sel,...a);chipSync(sel.slice(1))};const _sp=setPick;setPick=function(sel,...a){_sp(sel,...a);chipSync(sel.slice(1))}}
+chipSync('fLocSel');chipSync('fCycle');
+
 let openNow='1';function openSync(){document.querySelectorAll('#openC [data-open]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.open===openNow))}
 function paoSync(){const v=$('#fPao').value;document.querySelectorAll('#paoC [data-pao]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pao===v));$('#openC').hidden=!v;openSync()}
 $('#openC').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;openNow=b.dataset.open;openSync()});
@@ -597,7 +609,7 @@ function expSync(){const v=$('#fExp').value;$('#fExp').parentElement.toggleAttri
 document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{$('#fExp').value=addDays($('#fDate').value||today(),Number(b.dataset.exp));expSync()}));
 $('#fExp').addEventListener('change',expSync);$('#fExp').addEventListener('input',expSync);$('#fExp').addEventListener('click',e=>{try{e.target.showPicker()}catch(_){}});$('#fDate').addEventListener('change',expSync);
 $('#expNA').addEventListener('click',()=>{$('#fExp').value='';expSync()});
-function resetForm(){openNow='1';pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow();expSync()}
+function resetForm(){openNow='1';pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;chipSync('fLocSel');chipSync('fCycle');$('#known').hidden=true;paoShow();expSync()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
