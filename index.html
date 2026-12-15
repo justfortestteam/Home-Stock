@@ -58,7 +58,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
 <header><div class="in"><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<div><h1>內務府</h1></div>
+<div class="ttl"><h1>內務府</h1></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
 <main>
@@ -280,6 +280,13 @@ input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
 #all.v-l>.sw:last-child,#sheetBody .sw{border-bottom:0}
 .sk{padding:0;overflow:hidden;gap:0}.sk .im{border-radius:0}.sk .im:has(img){padding:0}.sk .r{padding:8px 10px}
 .mk{padding:0 0 10px;overflow:hidden}.mk .im{border-radius:0}.mk .im:has(img){padding:0}.mk .mtop>:not(.im){margin-inline:10px}.mk .acts{padding:0 10px}
+/* header: menu left (no box), centred title, bell right; side panel from the left */
+header .ttl{flex:1 1 100%;text-align:center}
+header h1{padding:0 56px!important}
+header .in #menu,#menu{left:6px;right:auto;background:none!important;border:0!important;box-shadow:none;color:var(--ink)}
+header .in #bell,#bell{right:6px}
+#side{left:0;right:auto;transform:translateX(-105%);border-right:0}
+.open #side{transform:none}
 /* pages */
 #stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
 #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:light-dark(#eef7f5,#1f2b29)}
