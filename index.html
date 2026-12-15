@@ -311,7 +311,7 @@ function card(it,inf,mode){
   let acts='';
   if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／用晒</button><button data-a="buy" data-id="${esc(it.id)}">補返新嘅</button>`;
   else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有㗎</button>`;
-  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒喇</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">刪走</button>`;
+  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒喇</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">Delete</button>`;
   const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
@@ -488,11 +488,11 @@ document.addEventListener('click',async e=>{
       const l=info(it).last;if(l){setPick('#fShopSel','#fShop',l.shop);$('#fPrice').value=l.price??''}
       $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
     }
-    if(a==='delbuy'){const bd=buys.find(x=>x.id===b.dataset.buy);if(bd&&await confirmBox('刪走呢次買入？',bd.date+' · ×'+bd.qty+(bd.price!=null&&bd.price!==''?' · HK$'+bd.price:'')+'\n其他紀錄唔會郁','刪走'))await db.doc('buys/'+bd.id).delete();return}
+    if(a==='delbuy'){const bd=buys.find(x=>x.id===b.dataset.buy);if(bd&&await confirmBox('刪走呢次買入？',bd.date+' · ×'+bd.qty+(bd.price!=null&&bd.price!==''?' · HK$'+bd.price:'')+'\n其他紀錄唔會郁','Delete'))await db.doc('buys/'+bd.id).delete();return}
     if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
     if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
     if(a==='open')await ref.update({openedOn:today()});
-    if(a==='del'&&await confirmBox('刪走「'+it.name+'」？','連埋所有買入紀錄都會冇晒，救唔返㗎','刪走')){
+    if(a==='del'&&await confirmBox('刪走「'+it.name+'」？','連埋所有買入紀錄都會冇晒，救唔返㗎','Delete')){
       for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
       await ref.delete();
     }
