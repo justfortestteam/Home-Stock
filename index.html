@@ -488,11 +488,11 @@ document.addEventListener('click',async e=>{
       const l=info(it).last;if(l){setPick('#fShopSel','#fShop',l.shop);$('#fPrice').value=l.price??''}
       $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
     }
-    if(a==='delbuy'){const bd=buys.find(x=>x.id===b.dataset.buy);if(bd&&await confirmBox('刪走呢次買入？',bd.date+' · ×'+bd.qty+(bd.price!=null&&bd.price!==''?' · HK$'+bd.price:'')+'\n其他紀錄唔會郁','Delete'))await db.doc('buys/'+bd.id).delete();return}
+    if(a==='delbuy'){const bd=buys.find(x=>x.id===b.dataset.buy);if(bd&&await confirmBox('Delete this purchase?',bd.date+' · ×'+bd.qty+(bd.price!=null&&bd.price!==''?' · HK$'+bd.price:'')+'\n其他紀錄唔會郁','Delete'))await db.doc('buys/'+bd.id).delete();return}
     if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
     if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
     if(a==='open')await ref.update({openedOn:today()});
-    if(a==='del'&&await confirmBox('刪走「'+it.name+'」？','連埋所有買入紀錄都會冇晒，救唔返㗎','Delete')){
+    if(a==='del'&&await confirmBox('Delete「'+it.name+'」?','連埋所有買入紀錄都會冇晒，救唔返㗎','Delete')){
       for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
       await ref.delete();
     }
