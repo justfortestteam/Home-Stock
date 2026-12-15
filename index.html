@@ -8,12 +8,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#fdebd6">
+<meta name="theme-color" content="#d9f3ef">
 <meta name="apple-mobile-web-app-title" content="內務府">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1d1915);--ink:light-dark(#3b2f26,#f4ece3);--mute:light-dark(#7a6a5c,#bfae9e);--line:light-dark(#efe3d3,#3a322a);--card:light-dark(#ffffff,#26211c);--head:light-dark(#fdebd6,#2e2620);--acc:light-dark(#c0661c,#f2a865);--accbg:light-dark(#fde3c8,#4a3320);--blue:light-dark(#c0661c,#f2a865);--amber:light-dark(#8a6400,#f0cf6a);--ambbg:light-dark(#fbefc4,#3d3418);--ok:light-dark(#4d7a52,#9fd3a5)}
+:root{color-scheme:light dark;--bg:light-dark(#f7fcfb,#121a19);--ink:light-dark(#1d3533,#e8f4f2);--mute:light-dark(#5f7774,#a3bab7);--line:light-dark(#dcefec,#24322f);--card:light-dark(#ffffff,#18211f);--head:light-dark(#d9f3ef,#17302c);--acc:light-dark(#178a80,#7fd8cf);--accbg:light-dark(#d4f2ee,#1d3b37);--blue:light-dark(#178a80,#7fd8cf);--amber:light-dark(#8a6400,#f0cf6a);--ambbg:light-dark(#fbefc4,#3d3418);--ok:light-dark(#3f6f8f,#9cc8e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans HK",system-ui,sans-serif;overflow-x:clip}
@@ -123,15 +123,15 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 <div class="addH"><h2>又買咗嘢？</h2><div class="phF"><div class="phRow"><img id="phPrev" alt="物品相片預覽" hidden><label class="phBtn" for="fPhoto"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phTxt">相片</span></label><input id="fPhoto" type="file" accept="image/*" hidden><button type="button" id="phDel" hidden>移除</button></div></div></div>
 
 <form id="f">
-<div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
+<div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
 <p class="code wide" id="codeNote" hidden></p>
 <datalist id="names"></datalist>
 <p class="known wide" id="known" hidden></p>
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
 <label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></label>
-<label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 <label class="cat">類別<select id="fCat"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
 <label>子類別<select id="fSub"></select></label>
+<label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
 <div class="wide expF"><label for="fExp">到期日</label><div class="expRow"><input id="fExp" type="date"><button type="button" id="expClr" hidden aria-label="清除到期日">清除</button></div>
@@ -227,7 +227,8 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <p>「買咗」：記低新買嘅，上次喺邊買、幾錢自動填返</p>
 <p>「仲有㗎」：7 日後先再煩你</p>
 <p>「用曬」（食物係「食曬」、飲品係「飲曬」）：即刻放入要補貨，下次仲估得準啲</p>
-<p>同一樣嘢買過兩次，我就識估幾時用曬</p></section>
+<p>同一樣嘢買過兩次，我就識估幾時用曬</p>
+<p>喺「屋企有啲咩」將物品向左掃，就會出現 Delete</p></section>
 </aside>
 <div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
@@ -241,6 +242,47 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-label="物品詳情"><div><button type="button" class="x" id="sheetX">關閉</button><div id="sheetBody"></div></div></div>
 <div id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgM"><div class="box"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg></div><p id="dlgT"></p><p id="dlgM"></p><div class="btns"><button id="dlgN">Cancel</button><button id="dlgY">OK</button></div></div></div>
 </main>
+<nav id="tabs" aria-label="分頁"><button type="button" data-pg="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg><span>主頁</span></button><button type="button" data-pg="all"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span>屋企有啲咩</span></button></nav>
+<style id="flat">
+/* fewer boxes */
+header{border-bottom:0}#sbar{border-bottom:0}
+input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
+.it{border:0;border-radius:0;background:transparent;padding:14px 16px;border-bottom:1px solid var(--line)}
+.list{background:var(--card);border-radius:18px;overflow:hidden;gap:0}
+.list>.it:last-child,#all.v-l>.it:last-child{border-bottom:0}
+#all.v-l{grid-template-columns:1fr;gap:0;background:var(--card);border-radius:18px;overflow:hidden}
+@media(min-width:900px){#all.v-l{grid-template-columns:1fr 1fr}#all.v-l>.it{border-right:1px solid var(--line)}}
+.acts button,.step button,.chips button,#expClr,#scanBtn,.seg,.hdel{border:0;background:light-dark(#eef7f5,#1f2b29)}
+.acts button{border-radius:99px}
+.phBtn{border:0!important;background:light-dark(#eef7f5,#1f2b29)!important}
+.empty{border:0;padding:4px 2px;background:none}
+.list:not(:has(.it)),#all:not(:has(.it,.sk,.mk)){background:none!important;border-radius:0}
+.empty{color:var(--mute);font-size:15px}
+#addSec,#allSec{border-top:0;padding-top:0}
+#f{background:var(--card);border-radius:18px;padding:16px}
+.more{border:0;background:light-dark(#eef7f5,#1f2b29)}
+.sk,.mk{border:0;box-shadow:0 1px 3px rgb(60 40 20/.08)}
+.acct,#members div,#viewers div{border:0;background:light-dark(#eef7f5,#1f2b29)}
+#side{border-left:0}
+.cnt{background:light-dark(#eef7f5,#1f2b29)}
+/* swipe left to delete */
+.sw{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.sw::-webkit-scrollbar{display:none}
+.sw>.it{flex:0 0 100%;scroll-snap-align:start;border-bottom:0}
+.swDel{flex:0 0 92px;scroll-snap-align:end;border:0;border-radius:0;background:var(--acc);color:light-dark(#fff,#1d1915);font-weight:700;font-size:15px;min-height:auto}
+#all.v-l>.sw:last-child,#sheetBody .sw{border-bottom:0}
+@media (hover:none){.sw .acts button[data-a=del]{display:none}}
+/* pages */
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;min-height:52px;font-size:12px;color:var(--mute);padding:4px 0}
+#tabs button[aria-current=page]{color:var(--acc);font-weight:700}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.out #tabs,.locked #tabs{display:none}
+body:not(.pg-all):not(.searching) #allSec{display:none}
+.pg-all .top,.pg-all #addSec{display:none}
+.pg-all #allSec{margin-top:16px}
+</style>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
@@ -321,7 +363,8 @@ function card(it,inf,mode){
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
   const ph=okPhoto(it.photo)?`<img class="ph" src="${esc(it.photo)}" alt="" data-big="${esc(it.id)}">`:'';
-  return `<div class="it"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
+  const body=`<div class="it"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
+  return mode==='all'?`<div class="sw">${body}<button class="swDel" data-a="del" data-id="${esc(it.id)}">Delete</button></div>`:body;
 }
 
 function shortTag(inf){
@@ -492,7 +535,7 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.a,ref=db.doc('items/'+it.id);
   try{
     if(a==='buy'){
-      closeSheet();
+      closeSheet();go('home',true);
       resetForm();$('#fName').value=it.name;known();
       const l=info(it).last;if(l){setPick('#fShopSel','#fShop',l.shop);$('#fPrice').value=l.price??''}
       $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
@@ -501,7 +544,8 @@ document.addEventListener('click',async e=>{
     if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
     if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
     if(a==='open')await ref.update({openedOn:today()});
-    if(a==='del'&&await confirmBox('Delete「'+it.name+'」？','連埋所有買入紀錄都會冇曬，救唔返㗎','Delete')){
+    if(a==='del'){const row=b.closest('.sw');const ok=await confirmBox('Delete「'+it.name+'」？','連埋所有買入紀錄都會冇曬，救唔返㗎','Delete');
+      if(!ok){if(row)row.scrollTo({left:0,behavior:'smooth'});return}
       for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
       await ref.delete();
     }
@@ -532,6 +576,10 @@ $('#auth').addEventListener('click',()=>signInWithPopup(auth,new GoogleAuthProvi
 function themeSet(v,save){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('[data-theme-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeV===v));if(save){try{localStorage.setItem('hs-theme',v)}catch(e){}}}
 document.querySelectorAll('[data-theme-v]').forEach(b=>b.addEventListener('click',()=>themeSet(b.dataset.themeV,true)));
 themeSet(document.documentElement.hasAttribute('data-theme')?'light':'auto',false);
+function go(pg,push){document.body.classList.toggle('pg-all',pg==='all');document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.pg===pg)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(push){try{history.replaceState(null,'',pg==='all'?'#all':location.pathname+location.search)}catch(e){}}window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.pg,true)));
+window.addEventListener('hashchange',()=>go(location.hash==='#all'?'all':'home',false));
+go(location.hash==='#all'?'all':'home',false);
 function side(open){document.body.classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);if(open)$('#close').focus();else $('#menu').focus()}
 $('#menu').addEventListener('click',()=>side(true));
 $('#close').addEventListener('click',()=>side(false));
