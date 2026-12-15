@@ -19,7 +19,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans HK",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Outfit,"Noto Sans HK",sans-serif;line-height:1.05;margin:0}
 h2{font-size:22px;margin-bottom:12px}
-main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
+main{max-width:1240px;margin:0 auto;padding:0 16px 16px}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -47,7 +47,11 @@ header .in{position:relative}header h1{padding-right:56px}
 #noInv{max-width:520px;margin:40px auto;text-align:center;display:grid;gap:12px;justify-items:center}#noInv p{margin:0;color:var(--mute)}
 .locked main>*:not(#msg):not(#noInv):not(#side):not(#scrim):not(#dlg),.locked #sbar{display:none!important}
 #memF{display:grid;gap:10px;grid-template-columns:1fr}#members{display:grid;gap:8px;margin-top:12px}#members div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}#members span{overflow-wrap:anywhere;flex:1}
-.ro .acts,.ro #addSec,.other #shareSec{display:none}
+.ro .acts,.ro #addSec,.other #shareSec,.other #catSec{display:none}
+.inl{display:flex!important;gap:8px;margin-top:10px}.inl input{flex:1 1 auto}.inl button{flex:none}
+#catList{display:grid;gap:6px}#catList details{background:light-dark(#eef7f5,#1f2b29);border-radius:12px;padding:0 12px}#catList summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:var(--ink);font-weight:700}#catList summary small{font-weight:400;color:var(--mute)}
+.subs{display:flex;flex-wrap:wrap;gap:6px}.subs span{display:inline-flex;align-items:center;gap:2px;background:var(--card);border-radius:99px;padding:2px 4px 2px 12px;font-size:14px;color:var(--ink)}.subs button{min-height:32px;min-width:32px;padding:0;border:0;background:none;color:var(--mute);font-size:16px}
+.delcat{margin:10px 0 12px;min-height:40px;font-size:14px;border:0;background:var(--card);color:var(--mute)}
 .out #sbar{display:none}
 .other #roNote{display:block}
 #roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
@@ -107,10 +111,10 @@ form .wide{grid-column:1/-1}
 .phBtn{display:inline-flex!important;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
 #phPrev{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
 .it .h{align-items:center}.it .nm{display:flex;align-items:center;gap:10px;min-width:0}
-.it .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line);cursor:zoom-in}
+.it .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;cursor:zoom-in}
 #bigPh{position:fixed;inset:0;z-index:22;background:rgb(0 0 0/.8);display:grid;place-items:center;padding:16px}#bigPh img{max-width:100%;max-height:80vh;border-radius:14px}
 .expF{display:grid;gap:6px;font-size:14px;color:var(--mute)}.expRow{display:flex;gap:8px}.expRow input{flex:1 1 auto}#expClr{flex:none;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px;background:var(--card);border-color:var(--line);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 10px;border-radius:99px;font-size:13px;background:var(--card);border-color:var(--line);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:700}
 input[type=date]{color-scheme:light;color:var(--ink)}:root[data-theme=dark] input[type=date]{color-scheme:dark}:root:not([data-theme]) input[type=date]{color-scheme:light dark}
 input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
@@ -134,8 +138,8 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
-<div class="wide expF"><label for="fExp">到期日</label><div class="expRow"><input id="fExp" type="date"><button type="button" id="expClr" hidden aria-label="清除到期日">清除</button></div>
-<div class="chips" role="group" aria-label="快速揀到期日"><button type="button" data-exp="7">1 星期</button><button type="button" data-exp="30">1 個月</button><button type="button" data-exp="90">3 個月</button><button type="button" data-exp="180">半年</button><button type="button" data-exp="365">1 年</button></div></div>
+<div class="wide expF"><label for="fExp">到期日</label><div class="expRow"><input id="fExp" type="date"></div>
+<div class="chips" role="group" aria-label="快速揀到期日"><button type="button" data-exp="7">1 星期</button><button type="button" data-exp="30">1 個月</button><button type="button" data-exp="90">3 個月</button><button type="button" data-exp="180">半年</button><button type="button" data-exp="365">1 年</button><button type="button" id="expNA" aria-pressed="true">N/A</button></div></div>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
 <label>買入日期<input id="fDate" type="date" required></label>
 <label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
@@ -222,6 +226,8 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <div id="viewers"></div>
 </section>
 <section><h3>匯出</h3><p class="hint">成個存貨連買入紀錄，一鍵變 Excel</p><button id="xl">匯出 Excel</button></section>
+<section id="catSec"><h3>類別設定</h3><p class="hint">撳類別睇同改子類別。刪除類別或者子類別唔會改到已經記錄咗嘅物品</p><div id="catList"></div>
+<form id="catAdd" class="inl"><input id="catNew" placeholder="新類別名" autocomplete="off" aria-label="新類別名"><button class="pri" type="submit">加入</button></form></section>
 <section><h3>外觀</h3><div class="seg" role="group" aria-label="外觀"><button type="button" data-theme-v="light" aria-pressed="true">淺色</button><button type="button" data-theme-v="auto" aria-pressed="false">跟手機</button></div></section>
 <section class="help"><h3>點用？</h3>
 <p>「買咗」：記低新買嘅，上次喺邊買、幾錢自動填返</p>
@@ -273,11 +279,13 @@ input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
 .swDel{flex:0 0 92px;scroll-snap-align:end;border:0;border-radius:0;background:var(--acc);color:light-dark(#fff,#1d1915);font-weight:700;font-size:15px;min-height:auto}
 #all.v-l>.sw:last-child,#sheetBody .sw{border-bottom:0}
 @media (hover:none){.sw .acts button[data-a=del]{display:none}}
+.sk{padding:0;overflow:hidden;gap:0}.sk .im{border-radius:0}.sk .im:has(img){padding:0}.sk .r{padding:8px 10px}
+.mk{padding:0 0 10px;overflow:hidden}.mk .im{border-radius:0}.mk .im:has(img){padding:0}.mk .mtop>:not(.im){margin-inline:10px}.mk .acts{padding:0 10px}
 /* pages */
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 #tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;min-height:52px;font-size:12px;color:var(--mute);padding:4px 0}
 #tabs button[aria-current=page]{color:var(--acc);font-weight:700}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .out #tabs,.locked #tabs{display:none}
 body:not(.pg-all) #allSec{display:none}
 body:not(.pg-alert) .top{display:none}
@@ -441,9 +449,24 @@ function paoShow(){const on=PAO_CATS.includes($('#fCat').value);$('#paoL').hidde
 $('#fCat').addEventListener('change',paoShow);
 $('#qMinus').addEventListener('click',()=>{$('#fQty').value=Math.max(1,(Number($('#fQty').value)||1)-1)});
 $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').value)||0)+1});
-const SUBS={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
-function subFill(keep){const c=$('#fCat').value;const list=[...new Set([...(SUBS[c]||[]),...items.filter(i=>i.cat===c&&i.sub).map(i=>i.sub)])];$('#fSub').innerHTML='<option value=""></option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
+const SUBS0={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
+function subFill(keep){const c=$('#fCat').value;const list=[...((CATS.find(x=>x.n===c)||{}).s||[])];if(keep&&!list.includes(keep))list.push(keep);$('#fSub').innerHTML='<option value=""></option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
 $('#fCat').addEventListener('change',()=>subFill());
+const DEF_CATS=Object.keys(SUBS0).map(n=>({n,s:[...SUBS0[n]]}));
+let CATS=DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));
+function catOpts(sel,first,keep){const have=CATS.map(c=>c.n);if(keep&&!have.includes(keep))have.push(keep);$(sel).innerHTML=first+have.map(n=>'<option>'+esc(n)+'</option>').join('');$(sel).value=keep||''}
+function catsApply(){const f=$('#fCat').value,sb=$('#fSub').value,c=$('#cat').value;catOpts('#fCat','<option value=""></option>',f);catOpts('#cat','<option value="">所有類別</option>',c);subFill(sb);catEditor()}
+function catEditor(){
+  const open=[...document.querySelectorAll('#catList details[open]')].map(d=>d.dataset.ci);
+  $('#catList').innerHTML=CATS.map((c,ci)=>'<details data-ci="'+ci+'"'+(open.includes(String(ci))?' open':'')+'><summary>'+esc(c.n)+' <small>'+c.s.length+' 個子類別</small></summary><div class="subs">'+c.s.map((v,si)=>'<span>'+esc(v)+'<button type="button" data-delsub="'+ci+'|'+si+'" aria-label="刪除子類別 '+esc(v)+'">×</button></span>').join('')+'</div><form class="inl" data-addsub="'+ci+'"><input placeholder="新子類別" autocomplete="off" aria-label="'+esc(c.n)+' 新子類別"><button type="submit">加入</button></form><button type="button" class="delcat" data-delcat="'+ci+'">刪除「'+esc(c.n)+'」類別</button></details>').join('');
+}
+async function catsSave(){catsApply();if(!db)return;try{await db.doc('settings/cats').set({list:CATS})}catch(e){fail(e)}}
+$('#catAdd').addEventListener('submit',e=>{e.preventDefault();const n=$('#catNew').value.trim();if(!n||CATS.some(c=>c.n===n))return;CATS.push({n,s:[]});$('#catNew').value='';catsSave()});
+$('#catList').addEventListener('submit',e=>{const f=e.target.closest('form[data-addsub]');if(!f)return;e.preventDefault();const c=CATS[+f.dataset.addsub],v=f.querySelector('input').value.trim();if(!c||!v||c.s.includes(v))return;c.s.push(v);catsSave()});
+$('#catList').addEventListener('click',async e=>{
+  const ds=e.target.closest('[data-delsub]');if(ds){const[ci,si]=ds.dataset.delsub.split('|').map(Number);CATS[ci].s.splice(si,1);catsSave();return}
+  const dc=e.target.closest('[data-delcat]');if(dc){const ci=+dc.dataset.delcat;if(await confirmBox('Delete「'+CATS[ci].n+'」類別？','已經記錄咗嘅物品唔會受影響','Delete')){CATS.splice(ci,1);catsSave()}}
+});
 const okPhoto=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
 let newPhoto=undefined; // undefined = no change, null = remove, string = new
 function phShow(src){const im=$('#phPrev');if(src){im.src=src;im.hidden=false;$('#phDel').hidden=false;$('#phTxt').textContent='換相'}else{im.removeAttribute('src');im.hidden=true;$('#phDel').hidden=true;$('#phTxt').textContent='相片'}}
@@ -457,7 +480,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 function known(){
   const n=$('#fName').value.trim().toLowerCase();const it=n&&items.find(i=>i.name.trim().toLowerCase()===n);
   if(!it){$('#known').hidden=true;return}
-  $('#fCat').value=it.cat||'';subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  catOpts('#fCat','<option value=""></option>',it.cat||'');subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
   if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
@@ -502,10 +525,10 @@ $('#askLink').addEventListener('click',()=>{const it=items.find(i=>i.id===$('#as
 $('#askX').addEventListener('click',()=>{$('#ask').hidden=true;pendingCode=null;codeNote()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scan').hidden)stopScan();if(!$('#ask').hidden){$('#ask').hidden=true;pendingCode=null;codeNote()}}});
 document.addEventListener('hs-code',e=>onCode(e.detail));
-function expSync(){const v=$('#fExp').value;$('#expClr').hidden=!v;const days=v?diff($('#fDate').value||today(),v):null;document.querySelectorAll('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',days!==null&&Number(b.dataset.exp)===days))}
+function expSync(){const v=$('#fExp').value;$('#expNA').setAttribute('aria-pressed',!v);const days=v?diff($('#fDate').value||today(),v):null;document.querySelectorAll('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',days!==null&&Number(b.dataset.exp)===days))}
 document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{$('#fExp').value=addDays($('#fDate').value||today(),Number(b.dataset.exp));expSync()}));
 $('#fExp').addEventListener('change',expSync);$('#fDate').addEventListener('change',expSync);
-$('#expClr').addEventListener('click',()=>{$('#fExp').value='';expSync()});
+$('#expNA').addEventListener('click',()=>{$('#fExp').value='';expSync()});
 function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow();expSync()}
 resetForm();
 $('#f').addEventListener('submit',async e=>{
@@ -599,6 +622,8 @@ function watch(uid){
   $('#msg').textContent='載入緊…';
   const w=wrap(uid);db=ro?null:w;
   unsub.push(w.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));gotI=true;render()},fail));
+  CATS=DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply();
+  unsub.push(w.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='cats');const l=d&&d.data().list;CATS=Array.isArray(l)?l.map(c=>({n:String(c.n),s:(c.s||[]).map(String)})):DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply()},fail));
   unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render()},fail));
 }
 function whoseList(){
