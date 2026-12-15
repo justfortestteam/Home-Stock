@@ -241,7 +241,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <p>同一樣嘢買過兩次，我就識估幾時用曬</p>
 <p>喺「屋企有啲咩」將物品向左掃，就會出現 Delete</p></section>
 </aside>
-<div id="scan" hidden role="dialog" aria-modal="true" aria-label="掃條碼"><header><h3>掃條碼</h3><button type="button" id="scanX">取消</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
+<div id="scan" hidden role="dialog" aria-modal="true" aria-label="Scan Bar Code"><header><h3>Scan Bar Code</h3><button type="button" id="scanX">Cancel</button></header><div id="reader"></div><p id="scanMsg">對準條碼，拎近啲、光啲啲</p></div>
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div>
 <h3 id="askT">呢個條碼未見過喎</h3><p id="askCode"></p>
 <button type="button" class="pri" id="askNew">當新嘢記低</button>
@@ -343,6 +343,7 @@ body.pg-add #fBtn{position:fixed;z-index:6;left:50%;transform:translateX(-50%);w
 .mgrid .mfull{grid-column:1/-1}
 .chips.flow{display:flex;flex-wrap:wrap;gap:6px}.chips.flow button{padding:0 12px;min-width:56px}.mgrid .expF input{margin-top:6px}
 .more .chips button{background:var(--card)}.more .chips button[aria-pressed=true]{background:var(--accbg)}
+#scan #scanX{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px;min-height:44px;font-size:16px;color:#fff}
 </style>
 
 
