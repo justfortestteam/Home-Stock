@@ -1,6 +1,6 @@
 {
-  "name": "屋企存貨",
-  "short_name": "屋企存貨",
+  "name": "國庫空虛",
+  "short_name": "國庫空虛",
   "description": "記錄屋企買咗乜、幾錢、幾時過期，估計幾時用完。",
   "start_url": "./",
   "scope": "./",

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>屋企存貨</title>
+<title>國庫空虛</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#fdebd6">
-<meta name="apple-mobile-web-app-title" content="屋企存貨">
+<meta name="apple-mobile-web-app-title" content="國庫空虛">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
 <header><div class="in"><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-<div><h1>屋企存貨</h1><p>買咗乜、用曬未、過咗期未，交俾我睇住</p></div>
+<div><h1>國庫空虛</h1><p>睇實屋企存貨，國庫先唔會再空虛</p></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
 <main>
@@ -81,7 +81,7 @@ header .in{position:relative}header h1{padding-right:56px}
 .empty{color:var(--mute);font-size:15px;padding:14px;border:1px dashed var(--line);border-radius:14px}
 </style>
 <div class="top">
-<section id="buySec"><h2>要補貨喇 <span class="cnt" id="kBuy"></span></h2><div class="list" id="buyList"></div></section>
+<section id="buySec"><h2>國庫告急 <span class="cnt" id="kBuy"></span></h2><div class="list" id="buyList"></div></section>
 <section id="expSec"><h2>就嚟過期 <span class="cnt" id="kExp"></span></h2><div class="list" id="expList"></div></section>
 </div>
 
@@ -120,7 +120,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 #f label>input[hidden]{display:none}#f label>select+input{margin-top:6px}
 </style>
 <section id="addSec">
-<div class="addH"><h2>又買咗嘢？</h2><div class="phF"><div class="phRow"><img id="phPrev" alt="物品相片預覽" hidden><label class="phBtn" for="fPhoto"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phTxt">相片</span></label><input id="fPhoto" type="file" accept="image/*" hidden><button type="button" id="phDel" hidden>移除</button></div></div></div>
+<div class="addH"><h2>又花錢喇？</h2><div class="phF"><div class="phRow"><img id="phPrev" alt="物品相片預覽" hidden><label class="phBtn" for="fPhoto"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phTxt">相片</span></label><input id="fPhoto" type="file" accept="image/*" hidden><button type="button" id="phDel" hidden>移除</button></div></div></div>
 
 <form id="f">
 <div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
@@ -185,7 +185,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 #dlgY{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#1d1915)}
 </style>
 <section id="allSec">
-<div class="allH"><h2>屋企有啲咩</h2><div class="seg" role="group" aria-label="顯示大小"><button type="button" data-v="s" aria-pressed="false">S</button><button type="button" data-v="m" aria-pressed="false">M</button><button type="button" data-v="l" aria-pressed="true">L</button></div></div>
+<div class="allH"><h2>國庫存貨</h2><div class="seg" role="group" aria-label="顯示大小"><button type="button" data-v="s" aria-pressed="false">S</button><button type="button" data-v="m" aria-pressed="false">M</button><button type="button" data-v="l" aria-pressed="true">L</button></div></div>
 
 <div id="all"></div>
 
@@ -345,13 +345,13 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML=''}
 function render(){
   if(!gotI||!gotB)return;
-  $('#msg').textContent=items.length?'':'仲係吉嘅，記低第一樣嘢開波啦';
+  $('#msg').textContent=items.length?'':'國庫仲係空虛，記低第一樣嘢開波啦';
   const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
   const buy=all.filter(x=>x.inf.stock.k==='buy');
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
   $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;
   $('#kBuy').classList.toggle('hot',buy.length>0);$('#kExp').classList.toggle('hot',ex.length>0);
-  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時乜都唔使買，慳返啲錢先</div>';
+  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">國庫充足，暫時唔使買</div>';
   $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期，穩陣</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
   const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
@@ -481,7 +481,7 @@ $('#f').addEventListener('submit',async e=>{
     // a fresh purchase clears "used up", snooze and opened state
     await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:null});
     resetForm();
-    $('#msg').textContent='記低咗「'+name+'」，收工';
+    $('#msg').textContent='「'+name+'」已經入庫';
   }catch(err){fail(err)}
   $('#fBtn').disabled=false;
 });
@@ -519,7 +519,7 @@ $('#xl').addEventListener('click',async()=>{
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s1),'物品');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s2),'買入紀錄');
   const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='屋企存貨_'+today()+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='國庫空虛_'+today()+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
