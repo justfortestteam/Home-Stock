@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#d9f3ef">
 <meta name="apple-mobile-web-app-title" content="內務府">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@700&text=%E5%85%A7%E5%8B%99%E5%BA%9C&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7fcfb,#121a19);--ink:light-dark(#1d3533,#e8f4f2);--mute:light-dark(#5f7774,#a3bab7);--line:light-dark(#dcefec,#24322f);--card:light-dark(#ffffff,#18211f);--head:light-dark(#d9f3ef,#17302c);--acc:light-dark(#178a80,#7fd8cf);--accbg:light-dark(#d4f2ee,#1d3b37);--blue:light-dark(#178a80,#7fd8cf);--amber:light-dark(#8a6400,#f0cf6a);--ambbg:light-dark(#fbefc4,#3d3418);--ok:light-dark(#3f6f8f,#9cc8e6)}
@@ -57,7 +58,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
-<header><div class="in"><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<header><div class="in"><button type="button" id="back" data-pg="all" aria-label="返回"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div class="ttl"><h1>內務府</h1></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
@@ -67,7 +68,6 @@ header .in{position:relative}header h1{padding-right:56px}
 .searching .top,.searching #addSec{display:none}
 .searching #allSec{margin-top:12px;border-top:0;padding-top:0}
 </style>
-<button type="button" id="back" data-pg="all">‹ 返回</button>
 <div class="bar" id="sbar"><input id="q" type="search" placeholder="屋企仲有冇…？" aria-label="搜尋物品"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
 <p id="msg">載入緊…</p>
 <div id="noInv" hidden><h2>你未被邀請喎</h2><p>呢個 App 淨係畀受邀請嘅人用，想用就搵 App 主人加你入名單</p><p id="noInvWho"></p><button type="button" id="noInvOut">登出</button></div>
@@ -119,6 +119,7 @@ form .wide{grid-column:1/-1}
 .chips button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:700}
 input[type=date]{color-scheme:light;color:var(--ink)}:root[data-theme=dark] input[type=date]{color-scheme:dark}:root:not([data-theme]) input[type=date]{color-scheme:light dark}
 input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.dt{position:relative;align-items:center}.dt input{width:100%;padding-right:46px;cursor:pointer}.dt svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--acc);pointer-events:none}.dt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}.dt .ph{display:none;position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none;font-size:16px}.dt[data-empty] .ph{display:block}.dt[data-empty] input{color:transparent}.dt[data-empty] input::-webkit-datetime-edit{color:transparent}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 14px}
@@ -139,7 +140,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
-<div class="wide expF"><label for="fExp">到期日</label><div class="expRow"><input id="fExp" type="date"></div>
+<div class="wide expF"><label for="fExp">到期日</label><div class="expRow dt" data-empty><input id="fExp" type="date"><span class="ph">揀日期</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
 <div class="chips" role="group" aria-label="快速揀到期日"><button type="button" data-exp="7">1星期</button><button type="button" data-exp="30">1個月</button><button type="button" data-exp="90">3個月</button><button type="button" data-exp="180">半年</button><button type="button" data-exp="365">1年</button><button type="button" id="expNA" aria-pressed="true">N/A</button></div></div>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
 <label>買入日期<input id="fDate" type="date" required></label>
@@ -282,8 +283,8 @@ input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
 .sk{padding:0;overflow:hidden;gap:0}.sk .im{border-radius:0}.sk .im:has(img){padding:0}.sk .r{padding:8px 10px}
 .mk{padding:0 0 10px;overflow:hidden}.mk .im{border-radius:0}.mk .im:has(img){padding:0}.mk .mtop>:not(.im){margin-inline:10px}.mk .acts{padding:0 10px}
 /* header: menu left (no box), centred title, bell right; side panel from the left */
-header .ttl{flex:1 1 100%;text-align:left}
-header h1{padding:0 56px 0 40px!important}
+header .ttl{flex:1 1 100%;text-align:center}
+header h1{padding:0 52px!important;font-family:"Chiron Sung HK","Noto Serif TC",serif;font-weight:700;letter-spacing:.04em}
 header .in #menu,#menu{left:6px;right:auto;background:none!important;border:0!important;box-shadow:none;color:var(--ink)}
 header .in #bell,#bell{right:6px}
 #side{left:0;right:auto;transform:translateX(-105%);border-right:0}
@@ -296,8 +297,9 @@ header .in #bell,#bell{right:6px}
 #addBtn{position:fixed;z-index:6;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;min-height:58px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:light-dark(#fff,#121a19);box-shadow:0 8px 22px rgb(20 90 80/.35)}#addBtn:active{transform:scale(.94)}#addBtn[hidden],.pg-add #addBtn,.open #addBtn{display:none}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
-#back{display:none;border:0;background:none;color:var(--acc);font-weight:700;font-size:16px;padding:10px 0;min-height:44px}
-body:not(.pg-all) #back{display:inline-flex}
+#back{display:none;position:absolute;left:6px;top:20px;width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);place-items:center}
+header .in #back{top:12px;height:36px;min-height:36px;width:36px}
+body:not(.pg-all) #back{display:grid}body:not(.pg-all) #menu{display:none!important}
 .pg-add #sbar,.pg-alert #sbar{display:none}
 .pg-add #addSec{margin-top:4px}
 #stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
@@ -306,7 +308,6 @@ body:not(.pg-all) #back{display:inline-flex}
 #tabs button[aria-current=page]{background:var(--card);color:var(--acc);font-weight:700;box-shadow:0 1px 3px rgb(20 60 55/.12)}
 #bell{position:absolute;top:20px;right:68px;width:44px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--ink)}#bell[aria-current=page]{color:var(--acc)}#bell[hidden]{display:none}
 #tabBadge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e0533d;color:#fff;font:700 11px/18px Outfit,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--head)}
-header h1{padding-right:110px!important}
 #sbar{position:static!important;padding:4px 0 0!important}
 .out #stick,.locked #stick{display:none}
 .out #stick,.locked #stick{display:none}
@@ -548,9 +549,9 @@ $('#askLink').addEventListener('click',()=>{const it=items.find(i=>i.id===$('#as
 $('#askX').addEventListener('click',()=>{$('#ask').hidden=true;pendingCode=null;codeNote()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scan').hidden)stopScan();if(!$('#ask').hidden){$('#ask').hidden=true;pendingCode=null;codeNote()}}});
 document.addEventListener('hs-code',e=>onCode(e.detail));
-function expSync(){const v=$('#fExp').value;$('#expNA').setAttribute('aria-pressed',!v);const days=v?diff($('#fDate').value||today(),v):null;document.querySelectorAll('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',days!==null&&Number(b.dataset.exp)===days))}
+function expSync(){const v=$('#fExp').value;$('#fExp').parentElement.toggleAttribute('data-empty',!v);$('#expNA').setAttribute('aria-pressed',!v);const days=v?diff($('#fDate').value||today(),v):null;document.querySelectorAll('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',days!==null&&Number(b.dataset.exp)===days))}
 document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{$('#fExp').value=addDays($('#fDate').value||today(),Number(b.dataset.exp));expSync()}));
-$('#fExp').addEventListener('change',expSync);$('#fDate').addEventListener('change',expSync);
+$('#fExp').addEventListener('change',expSync);$('#fExp').addEventListener('input',expSync);$('#fExp').addEventListener('click',e=>{try{e.target.showPicker()}catch(_){}});$('#fDate').addEventListener('change',expSync);
 $('#expNA').addEventListener('click',()=>{$('#fExp').value='';expSync()});
 function resetForm(){pendingCode=null;codeNote();newPhoto=undefined;phShow(null);$('#f').reset();subFill();$('#fDate').value=today();$('#fQty').value=1;$('#fShop').hidden=true;$('#fLoc').hidden=true;$('#known').hidden=true;paoShow();expSync()}
 resetForm();
