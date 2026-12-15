@@ -458,7 +458,7 @@ function card(it,inf,mode){
   const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span class="hr">${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}<button class="hdel" data-a="delbuy" data-id="${esc(it.id)}" data-buy="${esc(b.id)}" aria-label="刪除 ${esc(b.date)} 呢次買入">刪</button></span></div>`).join('')}</div></details>`:'';
   const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
   const ph=okPhoto(it.photo)?`<img class="ph" src="${esc(it.photo)}" alt="" data-big="${esc(it.id)}">`:'';
-  const body=`<div class="it" data-card="${esc(it.id)}"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span><svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
+  const body=`<div class="it" data-card="${esc(it.id)}"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
   return mode==='all'?`<div class="sw">${body}<button class="swDel" data-a="del" data-id="${esc(it.id)}">Delete</button></div>`:body;
 }
 
