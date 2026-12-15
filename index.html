@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屋企存貨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#171a21);--ink:light-dark(#1f2a3a,#eef2f8);--mute:light-dark(#5f6b7c,#a6b0bf);--line:light-dark(#dde5ef,#2c333f);--card:light-dark(#ffffff,#1f242d);--head:light-dark(#e4f0fb,#1e2a3a);--acc:light-dark(#3a78c9,#8db8f0);--accbg:light-dark(#dbeafc,#24364f);--blue:light-dark(#3a78c9,#8db8f0);--amber:light-dark(#9a5b00,#f2c071);--ambbg:light-dark(#fdf0d8,#3a2f1c);--ok:light-dark(#2f6b55,#8fd1b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans HK",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,"Noto Sans HK",sans-serif;line-height:1.05;margin:0}
+h2{font-size:22px;margin-bottom:12px}
+main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#10151d);font-weight:700}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--head);color:var(--ink);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:0 auto;padding:28px 16px 22px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.kpis{display:flex;gap:24px;flex-wrap:wrap}
+.kpis div{display:grid}.kpis b{font:800 34px/1 Outfit,sans-serif;color:var(--acc)}.kpis span{font-size:13px;color:var(--mute)}
+#auth{font-size:14px}
+#who{display:block;font-size:13px;color:var(--mute)}
+#whose{margin-top:6px;font-size:15px;min-height:40px}
+.ro .acts,.ro #addSec,.other #shareSec{display:none}
+.other #roNote{display:block}
+#roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
+#msg{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<header><div class="in">
+<div><h1>屋企存貨</h1><p>記低買咗乜，佢會估幾時用完、幾時過期</p></div>
+<div class="kpis"><div><button id="auth" hidden>用 Google 登入</button><span id="who"></span><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div><div><b id="kBuy">–</b><span>要買</span></div><div><b id="kExp">–</b><span>過期／快過期</span></div><div><b id="kAll">–</b><span>件物品</span></div></div>
+</div></header>
+<main>
+<p id="msg">載入緊…</p>
+<p id="roNote"></p>
+
+<style>
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:20px}
+.list{display:grid;gap:10px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.it .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.it .n{font-weight:700;font-size:17px}
+.it .s{font-size:14px;color:var(--mute)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.t-red{background:var(--accbg);color:var(--acc)}.t-amb{background:var(--ambbg);color:var(--amber)}.t-ok{color:var(--ok);border:1px solid currentColor}.t-mute{color:var(--mute);border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}.acts button{min-height:40px;font-size:14px;padding:0 12px}
+.empty{color:var(--mute);font-size:15px;padding:14px;border:1px dashed var(--line);border-radius:14px}
+</style>
+<div class="top">
+<section><h2>要買</h2><div class="list" id="buyList"></div></section>
+<section><h2>過期／快過期</h2><div class="list" id="expList"></div></section>
+</div>
+
+<style>
+#addSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:end}
+form .wide{grid-column:1/-1}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 14px}
+</style>
+<section id="addSec">
+<h2>記錄買入</h2>
+<p class="hint">只有名稱同數量係必填。同名嘅物品會自動當同一樣，買過兩次之後就開始估幾時用完。</p>
+<form id="f">
+<label class="wide">物品名稱<input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"></label>
+<datalist id="names"></datalist>
+<label>數量<input id="fQty" type="number" min="0.1" step="any" value="1" required inputmode="decimal"></label>
+<label>買入日期<input id="fDate" type="date" required></label>
+<label>到期日<input id="fExp" type="date"></label>
+<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>邊度買<input id="fShop" list="shops" autocomplete="off"></label>
+<datalist id="shops"></datalist>
+<label>類別<select id="fCat"><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
+<label>擺邊度<input id="fLoc" list="locs" autocomplete="off" placeholder="雪櫃、浴室…"></label>
+<datalist id="locs"></datalist>
+<label>開封後幾多個月內用完<input id="fPao" type="number" min="0" step="1" inputmode="numeric" placeholder="例如護膚品 12"></label>
+<label>一件大約用幾多日<input id="fCycle" type="number" min="1" step="1" inputmode="numeric" placeholder="未有紀錄時用"></label>
+<button class="pri" type="submit" id="fBtn">儲存</button>
+</form>
+</section>
+
+<style>
+#allSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.bar input{flex:1 1 220px}.bar select{flex:0 1 180px}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
+.hist div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;font-size:14px;color:var(--mute)}
+#dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:9}
+#dlg div{background:var(--bg);border-radius:14px;padding:20px;max-width:380px;display:grid;gap:14px}
+#dlg .acts{justify-content:flex-end}
+</style>
+<section id="allSec">
+<h2>全部物品</h2>
+<div class="bar"><input id="q" type="search" placeholder="搜尋名稱、舖頭、位置"><select id="cat"><option value="">所有類別</option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></div>
+<div id="all"></div>
+<div class="foot"><button id="xl">匯出 Excel</button><span>「仲有」＝延遲提醒 7 日；「用晒」＝即刻加入要買清單，並會令下次估算更準。</span></div>
+</section>
+<style>
+#shareSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
+#shareF{display:flex;flex-wrap:wrap;gap:10px}#shareF input{flex:1 1 240px}
+#viewers{display:grid;gap:8px;margin-top:12px}
+#viewers div span{flex:1}#viewers div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}
+</style>
+<section id="shareSec">
+<h2>分享畀朋友睇</h2>
+<p class="hint">輸入朋友登入用嘅 Google 電郵。佢登入後可以喺上面揀睇你嘅紀錄。「可以改」即係佢可以新增、修改同刪除你嘅紀錄。</p>
+<form id="shareF"><input id="shareE" type="email" required placeholder="friend@gmail.com" autocomplete="off"><select id="shareL" style="flex:0 1 150px"><option value="">只可以睇</option><option value="1">可以改</option></select><button class="pri" type="submit">加入</button></form>
+<div id="viewers"></div>
+</section>
+<div id="dlg" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="acts"><button id="dlgN">取消</button><button class="pri" id="dlgY">確定</button></div></div></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,updateDoc,deleteDoc,collection,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>fmt(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+Math.round(n));return fmt(d)};
+const addMonths=(s,n)=>{const d=parse(s);d.setMonth(d.getMonth()+Number(n));return fmt(d)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const LEAD=7, SOON=7;
+let db=null, items=[], buys=[], gotI=false, gotB=false;
+
+$('#fDate').value=today();
+
+function info(it){
+  const t=today();
+  const ps=buys.filter(b=>b.itemId===it.id).sort((a,b)=>a.date<b.date?-1:1);
+  const last=ps.at(-1);
+  // days per unit from history
+  let dpu=null;
+  if(ps.length>=2){
+    let gap=0,used=0;
+    for(let i=1;i<ps.length;i++){const g=diff(ps[i-1].date,ps[i].date);if(g>0){gap+=g;used+=Number(ps[i-1].qty)||1}}
+    if(used>0&&gap>0)dpu=gap/used;
+  }
+  // a recorded "used up" date sharpens the last cycle
+  if(last&&it.emptyOn&&it.emptyOn>=last.date){
+    const g=diff(last.date,it.emptyOn);
+    if(g>0){const one=g/(Number(last.qty)||1);dpu=dpu?(dpu+one)/2:one}
+  }
+  if(!dpu&&it.cycle)dpu=Number(it.cycle);
+  const out=last&&it.emptyOn&&it.emptyOn>=last.date;
+  const runout=last&&dpu?addDays(last.date,dpu*(Number(last.qty)||1)):null;
+  const snoozed=it.snoozeUntil&&it.snoozeUntil>t;
+  let stock;
+  if(!last)stock={k:'none',txt:'未有買入紀錄',c:'t-mute'};
+  else if(out)stock={k:'buy',txt:'用晒',c:'t-red'};
+  else if(!runout)stock={k:'none',txt:'未夠資料估算',c:'t-mute'};
+  else{
+    const left=diff(t,runout);
+    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'估計已用完':'約 '+left+' 日後用完',c:'t-red'};
+    else stock={k:'ok',txt:snoozed&&left<=LEAD?'已延遲提醒':'約 '+left+' 日後用完',c:'t-ok'};
+  }
+  // expiry: printed date or after-opening limit, whichever first
+  let exp=null,why='';
+  if(last&&!out){
+    if(last.expiry){exp=last.expiry;why='到期'}
+    if(it.openedOn&&it.pao){const o=addMonths(it.openedOn,it.pao);if(!exp||o<exp){exp=o;why='開封期限'}}
+  }
+  let ex=null;
+  if(exp){const d=diff(t,exp);
+    if(d<0)ex={k:'gone',txt:why+'已過 '+(-d)+' 日',c:'t-red'};
+    else if(d<=SOON)ex={k:'soon',txt:d===0?why+'：今日':why+'：'+d+' 日後',c:'t-amb'};
+  }
+  return{ps,last,stock,ex,exp,runout};
+}
+
+function card(it,inf,mode){
+  const l=inf.last;
+  const sub=[it.cat,it.loc,l&&l.price!==''&&l.price!=null?'上次 HK$'+l.price+(l.shop?' @ '+l.shop:''):l&&l.shop?'上次 @ '+l.shop:''].filter(Boolean).map(esc).join(' · ');
+  const tag=mode==='exp'&&inf.ex?inf.ex:inf.stock;
+  let acts='';
+  if(mode==='exp')acts=`<button data-a="toss" data-id="${esc(it.id)}">掉咗／用晒</button><button data-a="buy" data-id="${esc(it.id)}">買咗新</button>`;
+  else if(mode==='buy')acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="snooze" data-id="${esc(it.id)}">仲有</button>`;
+  else acts=`<button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒</button>${it.pao?`<button data-a="open" data-id="${esc(it.id)}">${it.openedOn?'重新開封':'開封'}</button>`:''}<button data-a="del" data-id="${esc(it.id)}">刪除</button>`;
+  const extra=mode==='all'&&inf.ex?` <span class="tag ${inf.ex.c}">${esc(inf.ex.txt)}</span>`:'';
+  const hist=mode==='all'&&inf.ps.length?`<details><summary>買入紀錄（${inf.ps.length}）</summary><div class="hist">${inf.ps.slice().reverse().map(b=>`<div><span>${esc(b.date)} × ${esc(b.qty)}</span><span>${b.price!==''&&b.price!=null?'HK$'+esc(b.price):''} ${esc(b.shop||'')}</span></div>`).join('')}</div></details>`:'';
+  const opened=it.openedOn?`<div class="s">開封：${esc(it.openedOn)}（${esc(it.pao)} 個月內用）</div>`:'';
+  return `<div class="it"><div class="h"><span class="n">${esc(it.name)}</span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
+}
+
+function render(){
+  if(!gotI||!gotB)return;
+  $('#msg').textContent=items.length?'':'未有物品。喺下面記錄第一樣買咗嘅嘢就開始。';
+  const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
+  const buy=all.filter(x=>x.inf.stock.k==='buy');
+  const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
+  $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;$('#kAll').textContent=items.length;
+  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">暫時唔使買嘢。</div>';
+  $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期。</div>`;
+  const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
+  const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
+  $('#all').innerHTML=shown.length?shown.map(x=>card(x.it,x.inf,'all')).join(''):'<div class="empty">冇符合嘅物品。</div>';
+  const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
+  $('#names').innerHTML=uniq(items.map(i=>i.name));
+  $('#shops').innerHTML=uniq(buys.map(b=>b.shop));
+  $('#locs').innerHTML=uniq(items.map(i=>i.loc));
+}
+
+let ask=null;
+function confirmBox(t){return new Promise(r=>{$('#dlgT').textContent=t;$('#dlg').style.display='grid';ask=r;$('#dlgY').focus()})}
+$('#dlgY').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask(true)});
+$('#dlgN').addEventListener('click',()=>{$('#dlg').style.display='none';ask&&ask(false)});
+
+function fail(e){console.error(e);$('#msg').textContent='儲存唔到：'+(e&&e.message||e)}
+
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!db){$('#msg').textContent='未連接到資料庫，請登入後再試。';return}
+  const name=$('#fName').value.trim();if(!name)return;
+  $('#fBtn').disabled=true;
+  try{
+    let it=items.find(i=>i.name.trim().toLowerCase()===name.toLowerCase());
+    const patch={cat:$('#fCat').value};
+    if($('#fLoc').value.trim())patch.loc=$('#fLoc').value.trim();
+    if($('#fPao').value)patch.pao=Number($('#fPao').value);
+    if($('#fCycle').value)patch.cycle=Number($('#fCycle').value);
+    if(it){await db.doc('items/'+it.id).update(patch)}
+    else{it={id:uid()};await db.doc('items/'+it.id).set({name,...patch,created:today()})}
+    const p=$('#fPrice').value;
+    await db.doc('buys/'+uid()).set({itemId:it.id,date:$('#fDate').value,qty:Number($('#fQty').value)||1,price:p===''?null:Number(p),shop:$('#fShop').value.trim(),expiry:$('#fExp').value||null});
+    // a fresh purchase clears "used up", snooze and opened state
+    await db.doc('items/'+it.id).update({emptyOn:null,snoozeUntil:null,openedOn:null});
+    $('#f').reset();$('#fDate').value=today();$('#fQty').value=1;
+    $('#msg').textContent='已儲存「'+name+'」。';
+  }catch(err){fail(err)}
+  $('#fBtn').disabled=false;
+});
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b||!db)return;
+  const it=items.find(i=>i.id===b.dataset.id);if(!it)return;
+  const a=b.dataset.a,ref=db.doc('items/'+it.id);
+  try{
+    if(a==='buy'){
+      $('#fName').value=it.name;$('#fCat').value=it.cat||'其他';$('#fLoc').value=it.loc||'';$('#fPao').value=it.pao||'';$('#fCycle').value='';
+      const l=info(it).last;if(l){$('#fShop').value=l.shop||'';$('#fPrice').value=l.price??''}
+      $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
+    }
+    if(a==='snooze')await ref.update({snoozeUntil:addDays(today(),7)});
+    if(a==='empty'||a==='toss')await ref.update({emptyOn:today()});
+    if(a==='open')await ref.update({openedOn:today()});
+    if(a==='del'&&await confirmBox('刪除「'+it.name+'」同埋佢所有買入紀錄？')){
+      for(const p of buys.filter(x=>x.itemId===it.id))await db.doc('buys/'+p.id).delete();
+      await ref.delete();
+    }
+  }catch(err){fail(err)}
+});
+$('#q').addEventListener('input',render);$('#cat').addEventListener('change',render);
+
+$('#xl').addEventListener('click',async()=>{
+  if(!window.XLSX)return;
+  const byId=Object.fromEntries(items.map(i=>[i.id,i]));
+  const s1=items.map(it=>{const f=info(it);return{物品:it.name,類別:it.cat||'',位置:it.loc||'',狀態:f.stock.txt,估計用完日:f.runout||'',到期:f.exp||'',開封日:it.openedOn||'',開封後月數:it.pao||'',上次價錢HKD:f.last?.price??'',上次舖頭:f.last?.shop||''}});
+  const s2=buys.slice().sort((a,b)=>a.date<b.date?1:-1).map(b=>({日期:b.date,物品:byId[b.itemId]?.name||'',數量:b.qty,價錢HKD:b.price??'',舖頭:b.shop||'',到期日:b.expiry||''}));
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s1),'物品');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s2),'買入紀錄');
+  const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='屋企存貨_'+today()+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
+let unsub=[],me=null,viewing=null,shareUnsub=[],mine=[],withMe=[];
+// adapter: the page reads and writes users/<uid>/...
+function wrap(uid){const base='users/'+uid+'/';return{
+  doc:p=>{const r=doc(fs,base+p);return{set:d=>setDoc(r,d),update:d=>updateDoc(r,d),delete:()=>deleteDoc(r)}},
+  collection:p=>({onSnapshot:(ok,bad)=>onSnapshot(collection(fs,base+p),ok,bad)})}}
+$('#auth').addEventListener('click',()=>{if(auth.currentUser)signOut(auth);else signInWithPopup(auth,new GoogleAuthProvider()).catch(fail)});
+function watch(uid){
+  unsub.forEach(f=>f());unsub=[];items=[];buys=[];gotI=gotB=false;viewing=uid;
+  const o=withMe.find(x=>x.ownerUid===uid);
+  const other=uid!==me.uid, ro=other&&!(o&&o.canEdit);
+  document.body.classList.toggle('ro',ro);document.body.classList.toggle('other',other);
+  $('#roNote').textContent=other?'你而家睇緊 '+(o?o.ownerName||o.ownerEmail:'朋友')+' 嘅紀錄'+(ro?'（只可以睇）':'（可以改）'):'';
+  $('#msg').textContent='載入緊…';
+  const w=wrap(uid);db=ro?null:w;
+  unsub.push(w.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));gotI=true;render()},fail));
+  unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render()},fail));
+}
+function whoseList(){
+  const sel=$('#whose');
+  sel.innerHTML='<option value="'+esc(me.uid)+'">我嘅紀錄</option>'+withMe.map(x=>'<option value="'+esc(x.ownerUid)+'">'+esc(x.ownerName||x.ownerEmail)+' 嘅紀錄</option>').join('');
+  sel.hidden=!withMe.length;
+  if(![me.uid,...withMe.map(x=>x.ownerUid)].includes(viewing))watch(me.uid);
+  else if(viewing!==me.uid){const o=withMe.find(x=>x.ownerUid===viewing);if(!!(o&&o.canEdit)===document.body.classList.contains('ro'))watch(viewing)}
+  sel.value=viewing;
+}
+function viewerList(){
+  $('#viewers').innerHTML=mine.length?mine.map(x=>'<div><span>'+esc(x.viewerEmail)+'</span><button data-lvl="'+esc(x.id)+'">'+(x.canEdit?'可以改':'只可以睇')+' ⇄</button><button data-unshare="'+esc(x.id)+'">移除</button></div>').join(''):'<div class="empty">未分享畀任何人。</div>';
+}
+$('#whose').addEventListener('change',e=>watch(e.target.value));
+$('#shareF').addEventListener('submit',async e=>{
+  e.preventDefault();if(!me)return;
+  const em=$('#shareE').value.trim().toLowerCase();if(!em||em===(me.email||'').toLowerCase())return;
+  try{await setDoc(doc(fs,'shares/'+me.uid+'_'+em),{ownerUid:me.uid,ownerEmail:(me.email||'').toLowerCase(),ownerName:me.displayName||'',viewerEmail:em,canEdit:$('#shareL').value==='1'});$('#shareE').value='';$('#msg').textContent='已分享畀 '+em+'。'}catch(err){fail(err)}
+});
+$('#viewers').addEventListener('click',async e=>{
+  const lv=e.target.closest('button[data-lvl]');
+  if(lv){const x=mine.find(m=>m.id===lv.dataset.lvl);if(x)updateDoc(doc(fs,'shares/'+x.id),{canEdit:!x.canEdit}).catch(fail);return}
+  const b=e.target.closest('button[data-unshare]');if(!b)return;
+  const x=mine.find(m=>m.id===b.dataset.unshare);
+  if(x&&await confirmBox('唔再分享畀 '+x.viewerEmail+'？'))deleteDoc(doc(fs,'shares/'+x.id)).catch(fail);
+});
+onAuthStateChanged(auth,u=>{
+  unsub.forEach(f=>f());unsub=[];shareUnsub.forEach(f=>f());shareUnsub=[];items=[];buys=[];gotI=gotB=false;mine=[];withMe=[];me=u;viewing=null;
+  $('#auth').hidden=false;document.body.classList.remove('ro');
+  if(!u){db=null;$('#auth').textContent='用 Google 登入';$('#who').textContent='';$('#whose').hidden=true;$('#msg').textContent='請先登入。';
+    ['#buyList','#expList','#all','#viewers'].forEach(s=>$(s).innerHTML='');['#kBuy','#kExp','#kAll'].forEach(s=>$(s).textContent='–');return}
+  $('#auth').textContent='登出';$('#who').textContent=u.email||'';
+  watch(u.uid);
+  shareUnsub.push(onSnapshot(query(collection(fs,'shares'),where('ownerUid','==',u.uid)),s=>{mine=s.docs.map(d=>({id:d.id,...d.data()}));viewerList()},fail));
+  shareUnsub.push(onSnapshot(query(collection(fs,'shares'),where('viewerEmail','==',(u.email||'').toLowerCase())),s=>{withMe=s.docs.map(d=>({id:d.id,...d.data()}));whoseList()},fail));
+});
+}
+</script>
+</body>
+</html>

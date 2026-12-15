@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function shareOf(uid) {
+      return /databases/$(database)/documents/shares/$(uid + '_' + request.auth.token.email.lower());
+    }
+
+    // 自己嘅資料：自己讀寫；被分享嘅朋友可以讀，有「可以改」權限先可以寫
+    match /users/{uid}/{document=**} {
+      allow read: if request.auth != null && (
+        request.auth.uid == uid || exists(shareOf(uid))
+      );
+      allow write: if request.auth != null && (
+        request.auth.uid == uid ||
+        (exists(shareOf(uid)) && get(shareOf(uid)).data.canEdit == true)
+      );
+    }
+
+    // 分享紀錄：文件 ID = <擁有人 uid>_<朋友電郵>，只有擁有人可以新增、改權限、移除
+    match /shares/{id} {
+      allow read: if request.auth != null && (
+        resource.data.ownerUid == request.auth.uid ||
+        resource.data.viewerEmail == request.auth.token.email.lower()
+      );
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.viewerEmail;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.viewerEmail == resource.data.viewerEmail;
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}
