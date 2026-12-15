@@ -139,15 +139,35 @@ form .wide{grid-column:1/-1}
 #allSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
 .bar{display:flex;flex-wrap:wrap;gap:10px}.bar{flex-wrap:nowrap}.bar input{flex:1 1 auto}.bar select{flex:0 0 auto;width:auto;max-width:42%}
 #all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+#all.v-m{grid-template-columns:repeat(2,minmax(0,1fr))}#all.v-s{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:900px){#all.v-m{grid-template-columns:repeat(4,minmax(0,1fr))}#all.v-s{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.allH{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.allH h2{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
+.seg button{min-height:36px;min-width:40px;border:0;border-radius:8px;background:none;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--accbg);color:var(--acc)}
+.sk{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.sk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sk .im{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--accbg);display:grid;place-items:center;text-align:center;padding:6px;color:var(--acc);font-weight:700;font-size:14px;line-height:1.25;word-break:break-all}
+.sk .im img{width:100%;height:100%;object-fit:cover}
+.sk .r{display:flex;justify-content:space-between;align-items:center;gap:4px}.sk .q{font-size:13px;color:var(--mute)}
+.sk .tag{font-size:12px;padding:1px 7px}
+.mk{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.mk .top{all:unset;cursor:pointer;display:grid;gap:8px}.mk .im{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--accbg);display:grid;place-items:center;color:var(--acc);font-weight:700;font-size:15px;padding:6px;text-align:center}
+.mk .im img{width:100%;height:100%;object-fit:cover}.mk .n{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk .s{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mk .tag{justify-self:start;font-size:12px}
+.mk .acts button{min-height:36px;font-size:13px;padding:0 10px;flex:1}
+#sheet{position:fixed;inset:0;z-index:21;background:rgb(0 0 0/.45);display:grid;place-items:end center;padding:12px}
+#sheet>div{width:min(100%,480px);max-height:85vh;overflow:auto;background:var(--bg);border-radius:18px;padding:12px;display:grid;gap:10px}
+#sheet .x{justify-self:end}
 details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 .hist div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}
 .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;font-size:14px;color:var(--mute)}
-#dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:9}
+#dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:30}
 #dlg div{background:var(--bg);border-radius:14px;padding:20px;max-width:380px;display:grid;gap:14px}
 #dlg .acts{justify-content:flex-end}
 </style>
 <section id="allSec">
-<h2>全部物品</h2>
+<div class="allH"><h2>全部物品</h2><div class="seg" role="group" aria-label="顯示大小"><button type="button" data-v="s" aria-pressed="false">S</button><button type="button" data-v="m" aria-pressed="false">M</button><button type="button" data-v="l" aria-pressed="true">L</button></div></div>
 
 <div id="all"></div>
 
@@ -196,6 +216,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <button type="button" id="askX">取消</button>
 </div></div>
 <div id="bigPh" hidden role="dialog" aria-modal="true" aria-label="相片"><img alt=""></div>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-label="物品詳情"><div><button type="button" class="x" id="sheetX">關閉</button><div id="sheetBody"></div></div></div>
 <div id="dlg" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="acts"><button id="dlgN">取消</button><button class="pri" id="dlgY">確定</button></div></div></div>
 </main>
 
@@ -247,8 +268,8 @@ function info(it){
   else if(!runout)stock={k:'none',txt:'未夠資料估算',c:'t-mute'};
   else{
     const left=diff(t,runout);
-    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'估計已用完':'約 '+left+' 日後用完',c:'t-red'};
-    else stock={k:'ok',txt:snoozed&&left<=LEAD?'已延遲提醒':'約 '+left+' 日後用完',c:'t-ok'};
+    if(left<=LEAD&&!snoozed)stock={k:'buy',txt:left<0?'估計已用完':'約 '+left+' 日後用完',c:'t-red',left};
+    else stock={k:'ok',left,txt:snoozed&&left<=LEAD?'已延遲提醒':'約 '+left+' 日後用完',c:'t-ok'};
   }
   // expiry: printed date or after-opening limit, whichever first
   let exp=null,why='';
@@ -279,6 +300,25 @@ function card(it,inf,mode){
   return `<div class="it"><div class="h"><span class="nm">${ph}<span class="n">${esc(it.name)}</span></span><span><span class="tag ${tag.c}">${esc(tag.txt)}</span>${extra}</span></div>${sub?`<div class="s">${sub}</div>`:''}${opened}<div class="acts">${acts}</div>${hist}</div>`;
 }
 
+function shortTag(inf){
+  if(inf.ex&&inf.ex.k==='gone')return{t:'過期',c:'t-red'};
+  if(inf.stock.k==='buy')return{t:'要買',c:'t-red'};
+  if(inf.ex)return{t:'快過期',c:'t-amb'};
+  if(inf.stock.k==='ok')return{t:inf.stock.left+' 日',c:'t-ok'};
+  return{t:'—',c:'t-mute'};
+}
+const pic=(it,cls)=>okPhoto(it.photo)?`<img src="${esc(it.photo)}" alt="">`:esc(it.name);
+function cardS(it,inf){const t=shortTag(inf),q=inf.last?'×'+esc(inf.last.qty):'';
+  return `<button type="button" class="sk" data-open="${esc(it.id)}" aria-label="${esc(it.name)}"><div class="im">${pic(it)}</div><div class="r"><span class="q">${q}</span><span class="tag ${t.c}">${esc(t.t)}</span></div></button>`}
+function cardM(it,inf){const t=shortTag(inf);const sub=it.cat&&it.sub?it.cat+' › '+it.sub:(it.cat||'');
+  return `<div class="mk"><button type="button" class="top" data-open="${esc(it.id)}"><div class="im">${pic(it)}</div><div class="n">${esc(it.name)}</div><div class="s">${esc(sub)}${inf.last?' · ×'+esc(inf.last.qty):''}</div><span class="tag ${t.c}">${esc(inf.ex?inf.ex.txt:inf.stock.txt)}</span></button><div class="acts"><button data-a="buy" data-id="${esc(it.id)}">買咗</button><button data-a="empty" data-id="${esc(it.id)}">用晒</button></div></div>`}
+let view='l';try{const v=localStorage.getItem('hs-view');if(['s','m','l'].includes(v))view=v}catch(e){}
+function setView(v){view=v;try{localStorage.setItem('hs-view',v)}catch(e){}document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));render()}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const it=items.find(i=>i.id===o.dataset.open);if(!it)return;
+  $('#sheetBody').innerHTML=card(it,info(it),'all');$('#sheet').hidden=false;$('#sheetX').focus()});
+function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML=''}
 function render(){
   if(!gotI||!gotB)return;
   $('#msg').textContent=items.length?'':'未有物品。喺下面記錄第一樣買咗嘅嘢就開始。';
@@ -291,7 +331,10 @@ function render(){
   $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期。</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
   const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
-  $('#all').innerHTML=shown.length?shown.map(x=>card(x.it,x.inf,'all')).join(''):'<div class="empty">冇符合嘅物品。</div>';
+  $('#all').className='v-'+view;
+  const fn=view==='s'?cardS:view==='m'?cardM:(it,inf)=>card(it,inf,'all');
+  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):'<div class="empty">冇符合嘅物品。</div>';
+  if(!$('#sheet').hidden){const id=$('#sheetBody [data-id]')?.dataset.id;const it=id&&items.find(i=>i.id===id);if(it)$('#sheetBody').innerHTML=card(it,info(it),'all');else closeSheet()}
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
   fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'揀舖頭');
@@ -336,6 +379,8 @@ $('#fPhoto').addEventListener('change',async()=>{const f=$('#fPhoto').files[0];i
 $('#phDel').addEventListener('click',()=>{newPhoto=null;phShow(null)});
 document.addEventListener('click',e=>{const t=e.target.closest('img[data-big]');if(!t)return;$('#bigPh img').src=t.src;$('#bigPh').hidden=false});
 $('#bigPh').addEventListener('click',()=>{$('#bigPh').hidden=true});
+$('#sheetX').addEventListener('click',()=>closeSheet());$('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 function known(){
   const n=$('#fName').value.trim().toLowerCase();const it=n&&items.find(i=>i.name.trim().toLowerCase()===n);
   if(!it){$('#known').hidden=true;return}
@@ -417,6 +462,7 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.a,ref=db.doc('items/'+it.id);
   try{
     if(a==='buy'){
+      closeSheet();
       resetForm();$('#fName').value=it.name;known();
       const l=info(it).last;if(l){setPick('#fShopSel','#fShop',l.shop);$('#fPrice').value=l.price??''}
       $('#addSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fQty').focus(),300);
