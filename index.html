@@ -298,7 +298,7 @@ function info(it){
   let ex=null;
   if(exp){const d=diff(t,exp);
     const op=why==='開封期';
-    if(d<0)ex={k:'gone',txt:op?'開咗封太耐喇':'過咗期 '+(-d)+' 日',c:'t-red'};
+    if(d<0)ex={k:'gone',txt:op?'開咗太耐喇':'過咗期 '+(-d)+' 日',c:'t-red'};
     else if(d<=SOON)ex={k:'soon',txt:d===0?(op?'今日要用晒！':'今日過期！'):(op?d+' 日內要用晒':d+' 日後過期'),c:'t-amb'};
   }
   return{ps,last,stock,ex,exp,runout};
