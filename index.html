@@ -251,7 +251,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 </div></div>
 <div id="bigPh" hidden role="dialog" aria-modal="true" aria-label="相片"><img alt=""></div>
 <div id="catPk" hidden role="dialog" aria-modal="true" aria-labelledby="catPkT"><div><div class="pkHd"><button type="button" id="catPkB" aria-label="返回" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="catPkT">揀類別</h3><button type="button" id="catPkX" aria-label="關閉">✕</button></div><div id="catPkL" class="pkL"></div></div></div>
-<div id="edit" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Edit"><div class="edH"><button type="button" id="edBack" aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label class="edT"><input id="eName" autocomplete="off" required aria-label="物品名稱"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></label></div>
+<div id="edit" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Edit"><div class="edH"><button type="button" id="edBack" aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label class="edT"><input id="eName" autocomplete="off" required aria-label="物品名稱"></label></div>
 <form id="ef" novalidate><div class="edCard">
 <label class="wide">類別<button type="button" id="eCatBtn" class="pick" aria-haspopup="dialog"><span id="eCatTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></label>
 <div class="wide expF"><span>擺邊度</span><div class="chips flow" data-for="eLoc"></div><select id="eLoc" hidden tabindex="-1"></select><input id="eLocO" hidden autocomplete="off" placeholder="輸入位置"></div>
@@ -376,6 +376,7 @@ body.editing{overflow:hidden}
 .edCard input,.eb input{color:var(--ink)}.it .pen{flex:none;width:15px;height:15px;margin-left:6px;color:var(--mute);vertical-align:-2px;opacity:.8}
 .edT{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;min-width:0}.edT input{all:unset;box-sizing:border-box;min-width:0;max-width:100%;width:auto;field-sizing:content;font-size:20px;font-weight:700;line-height:44px;text-align:center;color:var(--ink);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;border-bottom:1.5px solid transparent}.edT input:focus{border-bottom-color:var(--acc)}.edT svg{flex:none;width:16px;height:16px;color:var(--mute)}
 #scan #scanX{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px;min-height:44px;font-size:16px;color:#fff}
+.ebH{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 0 0}.ebH span{font-weight:700;font-size:15px;color:var(--ink)}#edit .ebDel{justify-self:auto;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;color:#c2462f;border:0;background:none}
 </style>
 
 
@@ -573,19 +574,21 @@ $('#eCatBtn').addEventListener('click',()=>{pkT=PK_E;pkMain();$('#catPk').hidden
 $('#ePaoC').addEventListener('click',e=>{const b=e.target.closest('[data-pao]');if(!b)return;ed.pao=b.dataset.pao;edPaoSync()});
 $('#eNotOpen').addEventListener('click',()=>{$('#eOpen').value='';edPaoSync()});$('#eOpen').addEventListener('input',edPaoSync);$('#eOpen').addEventListener('change',edPaoSync);
 wirePick('#eLoc','#eLocO');
-function buyRow(b){return `<div class="eb" data-bid="${esc(b.id)}"><div class="ebg">
+function zhN(n){const d='零一二三四五六七八九';if(n<10)return d[n];if(n<20)return '十'+(n%10?d[n%10]:'');if(n<100)return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'');return String(n)}
+const buyLbl=n=>'第'+zhN(n)+'次買';
+function buyRow(b,n){return `<div class="eb" data-bid="${esc(b.id)}"><div class="ebH"><span>${buyLbl(n)}</span><button type="button" class="ebDel" data-a="delbuy" data-id="${esc(ed.id)}" data-buy="${esc(b.id)}" aria-label="Delete ${buyLbl(n)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div><div class="ebg">
 <label>日期<input type="date" class="bD" value="${esc(b.date||'')}"></label>
 <label>數量<input type="number" class="bQ" min="1" step="1" inputmode="numeric" value="${esc(b.qty??1)}"></label>
 <label>價錢（HKD）<input type="number" class="bP" min="0" step="any" inputmode="decimal" value="${esc(b.price??'')}"></label>
 <label>邊度買<input class="bS" list="shopList" autocomplete="off" value="${esc(b.shop||'')}"></label>
 <label class="wide">到期日<input type="date" class="bE" value="${esc(b.expiry||'')}"></label>
-</div><button type="button" class="ebDel" data-a="delbuy" data-id="${esc(ed.id)}" data-buy="${esc(b.id)}">Delete呢次買入</button></div>`}
+</div></div>`}
 function openEdit(id){const it=items.find(i=>i.id===id);if(!it)return;ed.id=id;ed.cat=it.cat||'';ed.sub=it.sub||'';ed.pao=it.pao?String(it.pao):'';
   $('#eName').value=it.name||'';eNameSize();$('#eOpen').value=it.openedOn||'';
   fillSel('#eLoc',LOCS,items.map(i=>i.loc),'');setPick('#eLoc','#eLocO',it.loc);
   $('#eCycle').innerHTML=$('#fCycle').innerHTML;$('#eCycle').value=it.cycle?String(it.cycle):'';if($('#eCycle').value!==(it.cycle?String(it.cycle):''))$('#eCycle').value='';chipSync('eCycle');
   const shops=[...new Set([...[...$('#fShopSel').options].map(o=>o.value).filter(v=>v&&v!=='__other'),...buys.map(b=>b.shop).filter(Boolean)])];$('#shopList').innerHTML=shops.map(v=>'<option value="'+esc(v)+'">').join('');
-  const bs=buys.filter(b=>b.itemId===id).sort((a,b)=>a.date<b.date?1:-1);$('#eBuys').innerHTML=bs.length?bs.map(buyRow).join(''):'<p class="eNone">未有買入紀錄</p>';
+  const bs=buys.filter(b=>b.itemId===id).sort((a,b)=>a.date<b.date?1:-1);$('#eBuys').innerHTML=bs.length?bs.map((b,i)=>buyRow(b,bs.length-i)).join(''):'<p class="eNone">未有買入紀錄</p>';
   $('#eDel').dataset.id=id;edCatSync();edPaoSync();$('#edit').hidden=false;$('#edit').scrollTop=0;document.body.classList.add('editing');$('#edit').focus({preventScroll:true})}
 function closeEdit(){$('#edit').hidden=true;ed.id=null;document.body.classList.remove('editing')}
 $('#edBack').addEventListener('click',closeEdit);function eNameSize(){const v=$('#eName').value;$('#eName').size=Math.max(2,[...v].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?2:1),0)+1)}$('#eName').addEventListener('input',eNameSize);
@@ -777,7 +780,7 @@ function watch(uid){
   unsub.push(w.collection('items').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));gotI=true;render();if(ed.id&&!items.some(i=>i.id===ed.id))closeEdit()},fail));
   CATS=DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply();
   unsub.push(w.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='cats');const l=d&&d.data().list;CATS=Array.isArray(l)?l.map(c=>({n:String(c.n),s:(c.s||[]).map(String)})):DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));catsApply()},fail));
-  unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render();if(ed.id)document.querySelectorAll('#eBuys .eb').forEach(r=>{if(!buys.some(b=>b.id===r.dataset.bid))r.remove()})},fail));
+  unsub.push(w.collection('buys').onSnapshot(s=>{buys=s.docs.map(d=>({id:d.id,...d.data()}));gotB=true;render();if(ed.id){document.querySelectorAll('#eBuys .eb').forEach(r=>{if(!buys.some(b=>b.id===r.dataset.bid))r.remove()});const rs=[...document.querySelectorAll('#eBuys .eb')];rs.forEach((r,i)=>{const n=rs.length-i;r.querySelector('.ebH span').textContent=buyLbl(n);r.querySelector('.ebDel').setAttribute('aria-label','Delete '+buyLbl(n))})}},fail));
 }
 function whoseList(){
   const sel=$('#whose');
