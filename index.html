@@ -552,7 +552,7 @@ document.addEventListener('click',async e=>{
     }
   }catch(err){fail(err)}
 });
-function srch(){document.body.classList.toggle('searching',!!($('#q').value.trim()||$('#cat').value));render()}
+function srch(){const on=!!($('#q').value.trim()||$('#cat').value);if(on&&!document.body.classList.contains('pg-all'))go('all',true);render()}
 $('#q').addEventListener('input',srch);$('#cat').addEventListener('change',srch);
 
 $('#xl').addEventListener('click',async()=>{
