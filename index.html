@@ -480,7 +480,7 @@ $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').va
 const SUBS0={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
 function subFill(keep){const c=$('#fCat').value;const list=[...((CATS.find(x=>x.n===c)||{}).s||[])];if(keep&&!list.includes(keep))list.push(keep);$('#fSub').innerHTML='<option value=""></option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
 $('#fCat').addEventListener('change',()=>subFill());
-function catSync(){const c=$('#fCat').value,sb=$('#fSub').value,t=$('#catTxt');t.textContent=c?(sb?c+' › '+sb:c):'揀類別';t.className=c?'':'ph0'}
+function catSync(){const c=$('#fCat').value,sb=$('#fSub').value,t=$('#catTxt');t.textContent=c?(sb?c+' › '+sb:c):'';t.className=c?'':'ph0'}
 {const _sf=subFill;subFill=function(k){_sf(k);catSync()}}
 let pkCat=null;
 function pkMain(){pkCat=null;$('#catPkT').textContent='揀類別';$('#catPkB').hidden=true;const cur=$('#fCat').value;
