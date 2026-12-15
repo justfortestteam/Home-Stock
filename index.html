@@ -44,7 +44,7 @@ header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .hbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#menu{position:absolute;top:20px;right:16px;padding:0;width:44px;display:grid;place-items:center;background:var(--card)}#menu[hidden]{display:none}
 header .in{position:relative}header h1{padding-right:56px}
 #whose{margin-top:6px;font-size:15px;min-height:40px}
-.ro .acts,.ro #addSec,.ro #scanBtn,.other #shareSec{display:none}
+.ro .acts,.ro #addSec,.other #shareSec{display:none}
 .out #sbar{display:none}
 .other #roNote{display:block}
 #roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
@@ -88,7 +88,8 @@ form .wide{grid-column:1/-1}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 14px}
 .qty{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.step button{padding:0;font-size:20px}.step input{text-align:center}
-.scanBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:0 0 16px;border-radius:14px;border:1.5px dashed var(--acc);background:var(--accbg);color:var(--acc);font-weight:700;font-size:16px}
+.nameRow{display:grid;gap:4px;font-size:14px;color:var(--mute)}.nr{display:flex;gap:8px}.nr input{flex:1 1 auto}
+.scanBtn{flex:0 0 48px;width:48px;padding:0;display:grid;place-items:center;border-radius:10px;border-color:var(--acc);background:var(--accbg);color:var(--acc)}
 .code{margin:0;font-size:13px;color:var(--mute)}.code button{min-height:32px;font-size:13px;padding:0 10px;margin-left:8px}
 #scan{position:fixed;inset:0;z-index:20;background:#0b0f16;color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #scan header{all:unset;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
@@ -105,10 +106,9 @@ form .wide{grid-column:1/-1}
 </style>
 <section id="addSec">
 <h2>記錄買入</h2>
-<button type="button" class="scanBtn" id="scanBtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg><span>掃條碼記錄</span></button>
 <p class="hint">只有名稱同數量係必填，其他可以略過。揀返以前買過嘅嘢，類別同位置會自動填好。</p>
 <form id="f">
-<label class="wide">物品名稱 *<input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"></label>
+<div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
 <p class="code wide" id="codeNote" hidden></p>
 <datalist id="names"></datalist>
 <p class="known wide" id="known" hidden></p>
