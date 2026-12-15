@@ -481,7 +481,7 @@ let toastT;function toast(t){let el=$('#toast');if(!el){el=document.createElemen
 function fail(e){console.error(e);$('#msg').textContent='出咗少少事：'+(e&&e.message||e)}
 
 const SHOPS=['百佳','惠康','屈臣氏','萬寧','7-Eleven','OK便利店','HKTVmall','莎莎','日本城','AEON','街市'];
-const LOCS=['雪櫃','冰格','廚櫃','浴室','儲物櫃','梳妝枱','露台'];
+const LOCS=['雪櫃','冰格','廚櫃','浴室','儲物櫃'];
 const PAO_CATS=['護膚／化妝','藥物'];
 function fillSel(sel,base,extra,blank){
   const keep=$(sel).value;
