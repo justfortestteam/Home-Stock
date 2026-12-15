@@ -142,7 +142,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 <label class="cat wide">類別<button type="button" id="catBtn" class="pick" aria-haspopup="dialog"><span id="catTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><select id="fCat" hidden tabindex="-1"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select><select id="fSub" hidden tabindex="-1"></select></label>
 <label class="wide">邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 
-<label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
+<div id="paoL" class="wide expF" hidden><span>開封後幾耐內用完</span><div class="chips" id="paoC" role="group" aria-label="開封後幾耐內用完"><button type="button" data-pao="3">3個月</button><button type="button" data-pao="6">6個月</button><button type="button" data-pao="12">1年</button><button type="button" data-pao="24">2年</button><button type="button" data-pao="36">3年</button><button type="button" data-pao="">唔知</button></div><select id="fPao" hidden tabindex="-1"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></div>
 <div class="wide expF"><label for="fExp">到期日</label><div class="expRow dt" data-empty><input id="fExp" type="date"><span class="ph">揀日期</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
 <div class="chips" role="group" aria-label="快速揀到期日"><button type="button" data-exp="7">1星期</button><button type="button" data-exp="30">1個月</button><button type="button" data-exp="90">3個月</button><button type="button" data-exp="180">半年</button><button type="button" data-exp="365">1年</button><button type="button" id="expNA" aria-pressed="true">N/A</button></div></div>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
@@ -492,7 +492,9 @@ function setPick(sel,inp,val){
 function pickVal(sel,inp){const v=$(sel).value;return v==='__other'?$(inp).value.trim():v}
 function wirePick(sel,inp){$(sel).addEventListener('change',()=>{const o=$(sel).value==='__other';$(inp).hidden=!o;if(o){$(inp).value='';$(inp).focus()}})}
 wirePick('#fShopSel','#fShop');wirePick('#fLocSel','#fLoc');
-function paoShow(){const on=PAO_CATS.includes($('#fCat').value);$('#paoL').hidden=!on;if(!on)$('#fPao').value=''}
+function paoSync(){const v=$('#fPao').value;document.querySelectorAll('#paoC [data-pao]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pao===v))}
+function paoShow(){const on=PAO_CATS.includes($('#fCat').value);$('#paoL').hidden=!on;if(!on)$('#fPao').value='';paoSync()}
+$('#paoC').addEventListener('click',e=>{const b=e.target.closest('[data-pao]');if(!b)return;$('#fPao').value=b.dataset.pao;paoSync()});
 $('#fCat').addEventListener('change',paoShow);
 $('#qMinus').addEventListener('click',()=>{$('#fQty').value=Math.max(1,(Number($('#fQty').value)||1)-1)});
 $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').value)||0)+1});
@@ -543,7 +545,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 function known(){
   const n=$('#fName').value.trim().toLowerCase();const it=n&&items.find(i=>i.name.trim().toLowerCase()===n);
   if(!it){$('#known').hidden=true;return}
-  catOpts('#fCat','<option value=""></option>',it.cat||'');subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  catOpts('#fCat','<option value=""></option>',it.cat||'');subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);paoSync();
   if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
