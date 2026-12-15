@@ -57,7 +57,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #roNote{display:none;background:var(--accbg);color:var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}.ro #roNote{display:block}
 #msg{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
-<header><div class="in"><button id="addBtn" type="button" data-pg="add" hidden aria-label="記錄買入"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<header><div class="in"><button id="bell" type="button" data-pg="alert" hidden aria-label="提醒"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="tabBadge" hidden></b></button><button id="menu" hidden aria-label="更多選項" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div class="ttl"><h1>內務府</h1></div>
 <div class="hbtn"><button id="auth" hidden>用 Google 登入</button><select id="whose" hidden aria-label="睇邊個嘅紀錄"></select></div>
 </div></header>
@@ -249,6 +249,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-label="物品詳情"><div><button type="button" class="x" id="sheetX">關閉</button><div id="sheetBody"></div></div></div>
 <div id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgM"><div class="box"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg></div><p id="dlgT"></p><p id="dlgM"></p><div class="btns"><button id="dlgN">Cancel</button><button id="dlgY">OK</button></div></div></div>
 </main>
+<button id="addBtn" type="button" data-pg="add" hidden aria-label="記錄買入"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <style id="flat">
 /* fewer boxes */
 header{border-bottom:0}#sbar{border-bottom:0}
@@ -282,7 +283,7 @@ input,select{border:0;background:light-dark(#eef7f5,#1f2b29)}
 .mk{padding:0 0 10px;overflow:hidden}.mk .im{border-radius:0}.mk .im:has(img){padding:0}.mk .mtop>:not(.im){margin-inline:10px}.mk .acts{padding:0 10px}
 /* header: menu left (no box), centred title, bell right; side panel from the left */
 header .ttl{flex:1 1 100%;text-align:left}
-header h1{padding:0 96px 0 40px!important}
+header h1{padding:0 56px 0 40px!important}
 header .in #menu,#menu{left:6px;right:auto;background:none!important;border:0!important;box-shadow:none;color:var(--ink)}
 header .in #bell,#bell{right:6px}
 #side{left:0;right:auto;transform:translateX(-105%);border-right:0}
@@ -292,8 +293,8 @@ header .in #bell,#bell{right:6px}
 #out,#close{border:0!important;background:none!important;box-shadow:none;padding:0 4px;min-height:44px;color:var(--acc);font-weight:700}
 #close{color:var(--mute);font-size:22px;font-weight:400}
 /* pages */
-#addBtn{position:absolute;top:20px;right:52px;width:44px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--ink)}#addBtn[aria-current=page]{color:var(--acc)}#addBtn[hidden]{display:none}
-header .in #addBtn{top:12px;right:46px;min-height:36px;height:36px;width:36px}
+#addBtn{position:fixed;z-index:6;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;min-height:58px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:light-dark(#fff,#121a19);box-shadow:0 8px 22px rgb(20 90 80/.35)}#addBtn:active{transform:scale(.94)}#addBtn[hidden],.pg-add #addBtn,.open #addBtn{display:none}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 #back{display:none;border:0;background:none;color:var(--acc);font-weight:700;font-size:16px;padding:10px 0;min-height:44px}
 body:not(.pg-all) #back{display:inline-flex}
