@@ -404,7 +404,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML=''}
 function render(){
   if(!gotI||!gotB)return;
-  $('#msg').textContent=items.length?'':'乜嘢都冇';
+  if($('#msg').textContent==='載入緊…')$('#msg').textContent='';
   const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
   const buy=all.filter(x=>x.inf.stock.k==='buy');
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
@@ -416,7 +416,7 @@ function render(){
   const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
   $('#all').className='v-'+view;
   const fn=view==='s'?cardS:view==='m'?cardM:(it,inf)=>card(it,inf,'all');
-  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):'<div class="empty">搵唔到喎，係咪未買過？</div>';
+  $('#all').innerHTML=shown.length?shown.map(x=>fn(x.it,x.inf)).join(''):(items.length?'<div class="empty">搵唔到喎，係咪未買過？</div>':'<div class="empty">乜嘢都冇</div>');
   if(!$('#sheet').hidden){const id=$('#sheetBody [data-id]')?.dataset.id;const it=id&&items.find(i=>i.id===id);if(it)$('#sheetBody').innerHTML=card(it,info(it),'all');else closeSheet()}
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
