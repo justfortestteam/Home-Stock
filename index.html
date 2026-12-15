@@ -27,6 +27,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 [hidden]{display:none!important}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem("hs-theme")==="auto")document.documentElement.removeAttribute("data-theme")}catch(e){}</script>
@@ -125,7 +126,7 @@ form .wide{grid-column:1/-1}
 <label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 <label>到期日<input id="fExp" type="date"></label>
-<label class="cat">類別<select id="fCat"><option>食物</option><option>飲品</option><option selected>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
+<label class="cat">類別<select id="fCat"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
 <label>子類別<select id="fSub"></select></label>
 
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
@@ -353,8 +354,8 @@ function render(){
   if(!$('#sheet').hidden){const id=$('#sheetBody [data-id]')?.dataset.id;const it=id&&items.find(i=>i.id===id);if(it)$('#sheetBody').innerHTML=card(it,info(it),'all');else closeSheet()}
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
-  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'揀舖頭');
-  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'揀位置');
+  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'');
+  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'');
 }
 
 let ask=null;
@@ -387,7 +388,7 @@ $('#fCat').addEventListener('change',paoShow);
 $('#qMinus').addEventListener('click',()=>{$('#fQty').value=Math.max(1,(Number($('#fQty').value)||1)-1)});
 $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').value)||0)+1});
 const SUBS={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
-function subFill(keep){const c=$('#fCat').value;const list=[...new Set([...(SUBS[c]||[]),...items.filter(i=>i.cat===c&&i.sub).map(i=>i.sub)])];$('#fSub').innerHTML='<option value="">揀子類別</option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
+function subFill(keep){const c=$('#fCat').value;const list=[...new Set([...(SUBS[c]||[]),...items.filter(i=>i.cat===c&&i.sub).map(i=>i.sub)])];$('#fSub').innerHTML='<option value=""></option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
 $('#fCat').addEventListener('change',()=>subFill());
 const okPhoto=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
 let newPhoto=undefined; // undefined = no change, null = remove, string = new
@@ -402,7 +403,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 function known(){
   const n=$('#fName').value.trim().toLowerCase();const it=n&&items.find(i=>i.name.trim().toLowerCase()===n);
   if(!it){$('#known').hidden=true;return}
-  $('#fCat').value=it.cat||'其他';subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
+  $('#fCat').value=it.cat||'';subFill(it.sub);paoShow();if(it.pao)$('#fPao').value=String(it.pao);
   if(newPhoto===undefined)phShow(okPhoto(it.photo)?it.photo:null);
   setPick('#fLocSel','#fLoc',it.loc);
   const l=info(it).last;if(l&&!$('#fShopSel').value)setPick('#fShopSel','#fShop',l.shop);
@@ -456,7 +457,7 @@ $('#f').addEventListener('submit',async e=>{
   $('#fBtn').disabled=true;
   try{
     let it=items.find(i=>i.name.trim().toLowerCase()===name.toLowerCase());
-    const patch={cat:$('#fCat').value,sub:$('#fSub').value||null};
+    const patch={cat:$('#fCat').value||null,sub:$('#fSub').value||null};
     if(newPhoto!==undefined)patch.photo=newPhoto;
     const loc=pickVal('#fLocSel','#fLoc');if(loc)patch.loc=loc;
     if($('#fPao').value)patch.pao=Number($('#fPao').value);
