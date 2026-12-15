@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-HK" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#e4f0fb">
+<meta name="theme-color" content="#fdebd6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="屋企存貨">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#171a21);--ink:light-dark(#1f2a3a,#eef2f8);--mute:light-dark(#5f6b7c,#a6b0bf);--line:light-dark(#dde5ef,#2c333f);--card:light-dark(#ffffff,#1f242d);--head:light-dark(#e4f0fb,#1e2a3a);--acc:light-dark(#3a78c9,#8db8f0);--accbg:light-dark(#dbeafc,#24364f);--blue:light-dark(#3a78c9,#8db8f0);--amber:light-dark(#9a5b00,#f2c071);--ambbg:light-dark(#fdf0d8,#3a2f1c);--ok:light-dark(#2f6b55,#8fd1b5)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1d1915);--ink:light-dark(#3b2f26,#f4ece3);--mute:light-dark(#7a6a5c,#bfae9e);--line:light-dark(#efe3d3,#3a322a);--card:light-dark(#ffffff,#26211c);--head:light-dark(#fdebd6,#2e2620);--acc:light-dark(#c0661c,#f2a865);--accbg:light-dark(#fde3c8,#4a3320);--blue:light-dark(#c0661c,#f2a865);--amber:light-dark(#8a6400,#f0cf6a);--ambbg:light-dark(#fbefc4,#3d3418);--ok:light-dark(#4d7a52,#9fd3a5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans HK",system-ui,sans-serif;overflow-x:clip}
@@ -31,6 +31,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem("hs-theme")==="auto")document.documentElement.removeAttribute("data-theme")}catch(e){}</script>
 </head>
 <body>
 <style>
@@ -201,6 +202,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <div id="viewers"></div>
 </section>
 <section><h3>匯出</h3><p class="hint">成個存貨連買入紀錄，一鍵變 Excel</p><button id="xl">匯出 Excel</button></section>
+<section><h3>外觀</h3><div class="seg" role="group" aria-label="外觀"><button type="button" data-theme-v="light" aria-pressed="true">淺色</button><button type="button" data-theme-v="auto" aria-pressed="false">跟手機</button></div></section>
 <section class="help"><h3>點用？</h3>
 <p>「買咗」：記低新買嘅，上次喺邊買、幾錢自動填返</p>
 <p>「仲有㗎」：7 日後先再煩你</p>
@@ -499,6 +501,9 @@ function wrap(uid){const base='users/'+uid+'/';return{
   doc:p=>{const r=doc(fs,base+p);return{set:d=>setDoc(r,d),update:d=>updateDoc(r,d),delete:()=>deleteDoc(r)}},
   collection:p=>({onSnapshot:(ok,bad)=>onSnapshot(collection(fs,base+p),ok,bad)})}}
 $('#auth').addEventListener('click',()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail));
+function themeSet(v,save){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('[data-theme-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeV===v));if(save){try{localStorage.setItem('hs-theme',v)}catch(e){}}}
+document.querySelectorAll('[data-theme-v]').forEach(b=>b.addEventListener('click',()=>themeSet(b.dataset.themeV,true)));
+themeSet(document.documentElement.hasAttribute('data-theme')?'light':'auto',false);
 function side(open){document.body.classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);if(open)$('#close').focus();else $('#menu').focus()}
 $('#menu').addEventListener('click',()=>side(true));
 $('#close').addEventListener('click',()=>side(false));
