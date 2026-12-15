@@ -119,6 +119,10 @@ form .wide{grid-column:1/-1}
 .chips button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:700}
 input[type=date]{color-scheme:light;color:var(--ink)}:root[data-theme=dark] input[type=date]{color-scheme:dark}:root:not([data-theme]) input[type=date]{color-scheme:light dark}
 input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:44px;border:0;border-radius:10px;padding:0 10px 0 12px;background:light-dark(#eef7f5,#1f2b29);text-align:left;cursor:pointer}.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick span.ph0{color:var(--mute)}.pick svg{flex:none;width:18px;height:18px;color:var(--mute)}
+#catPk{position:fixed;inset:0;z-index:22;background:rgb(0 0 0/.45);display:grid;place-items:end center;padding:12px}#catPk[hidden]{display:none}#catPk>div{width:min(100%,480px);max-height:80vh;overflow:auto;background:var(--bg);border-radius:18px;padding:14px 14px 18px}
+.pkHd{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin-bottom:10px}.pkHd h3{margin:0;text-align:center;font-size:17px}.pkHd button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:var(--ink);font-size:18px;padding:0;cursor:pointer}#catPkX{grid-column:3}#catPkB[hidden]{display:grid;visibility:hidden}.pkHd h3{grid-column:2}
+.pkL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pkL button{min-height:48px;border:0;border-radius:12px;background:light-dark(#eef7f5,#1f2b29);font-size:16px;padding:0 12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}.pkL button[aria-pressed=true]{background:var(--acc);color:#fff}.pkL button .n{color:var(--mute);font-size:13px}.pkL button[aria-pressed=true] .n{color:#fff}.pkAdd{grid-column:1/-1;display:flex;gap:8px}.pkAdd input{flex:1;min-height:48px;border-radius:12px}.pkAdd button{flex:none;justify-content:center;min-width:64px;background:var(--acc);color:#fff;font-weight:700}.pkL .skip{grid-column:1/-1;background:none;border:1px dashed var(--line);color:var(--mute);justify-content:center}
 .dt{position:relative;align-items:center}.dt input{width:100%;padding-right:46px;cursor:pointer}.dt svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--acc);pointer-events:none}.dt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}.dt .ph{display:none;position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none;font-size:16px}.dt[data-empty] .ph{display:block}.dt[data-empty] input{color:transparent}.dt[data-empty] input::-webkit-datetime-edit{color:transparent}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
@@ -135,8 +139,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
 <p class="known wide" id="known" hidden></p>
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
 <label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal"></label>
-<label class="cat">類別<select id="fCat"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
-<label>子類別<select id="fSub"></select></label>
+<label class="cat">類別<button type="button" id="catBtn" class="pick" aria-haspopup="dialog"><span id="catTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><select id="fCat" hidden tabindex="-1"><option value=""></option><option>食物</option><option>飲品</option><option>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select><select id="fSub" hidden tabindex="-1"></select></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
@@ -247,6 +250,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <button type="button" id="askX">取消</button>
 </div></div>
 <div id="bigPh" hidden role="dialog" aria-modal="true" aria-label="相片"><img alt=""></div>
+<div id="catPk" hidden role="dialog" aria-modal="true" aria-labelledby="catPkT"><div><div class="pkHd"><button type="button" id="catPkB" aria-label="返回" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="catPkT">揀類別</h3><button type="button" id="catPkX" aria-label="關閉">✕</button></div><div id="catPkL" class="pkL"></div></div></div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-label="物品詳情"><div><button type="button" class="x" id="sheetX">關閉</button><div id="sheetBody"></div></div></div>
 <div id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgM"><div class="box"><div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg></div><p id="dlgT"></p><p id="dlgM"></p><div class="btns"><button id="dlgN">Cancel</button><button id="dlgY">OK</button></div></div></div>
 </main>
@@ -476,6 +480,22 @@ $('#qPlus').addEventListener('click',()=>{$('#fQty').value=(Number($('#fQty').va
 const SUBS0={'食物':['米麵乾貨','罐頭','調味醬料','零食','早餐','冷藏','急凍','新鮮食物'],'飲品':['水','牛奶','果汁','汽水','茶／咖啡','酒'],'日用品':['紙品','個人護理','口腔護理','女性用品','電池／燈泡'],'清潔用品':['洗衣','洗碗','家居清潔','垃圾袋','殺蟲'],'護膚／化妝':['潔面','化妝水','精華','面霜','防曬','面膜','化妝品','身體護理','頭髮護理'],'藥物':['止痛退燒','傷風感冒','腸胃','外用藥','維他命／保健','急救用品'],'其他':[]};
 function subFill(keep){const c=$('#fCat').value;const list=[...((CATS.find(x=>x.n===c)||{}).s||[])];if(keep&&!list.includes(keep))list.push(keep);$('#fSub').innerHTML='<option value=""></option>'+list.map(v=>'<option>'+esc(v)+'</option>').join('');if(keep&&list.includes(keep))$('#fSub').value=keep}
 $('#fCat').addEventListener('change',()=>subFill());
+function catSync(){const c=$('#fCat').value,sb=$('#fSub').value,t=$('#catTxt');t.textContent=c?(sb?c+' › '+sb:c):'';t.className=c?'':'ph0'}
+{const _sf=subFill;subFill=function(k){_sf(k);catSync()}}
+let pkCat=null;
+function pkMain(){pkCat=null;$('#catPkT').textContent='揀類別';$('#catPkB').hidden=true;const cur=$('#fCat').value;
+  $('#catPkL').innerHTML=CATS.map(c=>`<button type="button" data-c="${esc(c.n)}" aria-pressed="${c.n===cur}"><span>${esc(c.n)}</span>${c.s.length?'<span class="n">›</span>':''}</button>`).join('')+(cur?'<button type="button" class="skip" data-clear>唔揀類別</button>':'')}
+function pkSub(c){const cat=CATS.find(x=>x.n===c);if(!cat||!cat.s.length){pkPick(c,'');return}pkCat=c;$('#catPkT').textContent=c;$('#catPkB').hidden=false;const cur=$('#fCat').value===c?$('#fSub').value:null;
+  $('#catPkL').innerHTML=cat.s.map(v=>`<button type="button" data-s="${esc(v)}" aria-pressed="${v===cur}"><span>${esc(v)}</span></button>`).join('')+'<button type="button" class="skip" data-add>＋ 新增子類別</button>'}
+function pkPick(c,sb){const f=$('#fCat');f.value=c;f.dispatchEvent(new Event('change'));if(sb){$('#fSub').value=sb}catSync();pkClose()}
+function pkClose(){$('#catPk').hidden=true;$('#catBtn').focus()}
+$('#catBtn').addEventListener('click',()=>{pkMain();$('#catPk').hidden=false;$('#catPkX').focus()});
+$('#catPkX').addEventListener('click',pkClose);$('#catPkB').addEventListener('click',pkMain);
+$('#catPk').addEventListener('click',e=>{if(e.target===$('#catPk'))return pkClose();const b=e.target.closest('button');if(!b||!$('#catPkL').contains(b))return;
+  if(b.hasAttribute('data-clear'))return pkPick('','');if(b.hasAttribute('data-add')){b.outerHTML='<form class="pkAdd"><input maxlength="20" placeholder="子類別名稱" aria-label="新增子類別"><button>加</button></form>';$('.pkAdd input').focus();return}if(b.dataset.c!==undefined)return pkSub(b.dataset.c);if(b.dataset.s!==undefined)return pkPick(pkCat,b.dataset.s)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#catPk').hidden)pkClose()});$('#catPkL').addEventListener('submit',e=>{e.preventDefault();const v=e.target.querySelector('input').value.trim(),cat=CATS.find(x=>x.n===pkCat);if(!v||!cat)return;if(!cat.s.includes(v))cat.s.push(v);pkPick(pkCat,v);catsSave()});
+catSync();
+
 const DEF_CATS=Object.keys(SUBS0).map(n=>({n,s:[...SUBS0[n]]}));
 let CATS=DEF_CATS.map(c=>({n:c.n,s:[...c.s]}));
 function catOpts(sel,first,keep){const have=CATS.map(c=>c.n);if(keep&&!have.includes(keep))have.push(keep);$(sel).innerHTML=first+have.map(n=>'<option>'+esc(n)+'</option>').join('');$(sel).value=keep||''}
