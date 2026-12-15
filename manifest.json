@@ -4,7 +4,7 @@
   "description": "記錄屋企買咗乜、幾錢、幾時過期，估計幾時用完。",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#fffaf3",
   "theme_color": "#fdebd6",
   "lang": "zh-HK",
