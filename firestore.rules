@@ -4,7 +4,7 @@ service cloud.firestore {
 
     // ===== 白名單設定 =====
     // App 主人嘅 Google 電郵（細楷），要同 firebase-config.js 入面嘅 ownerEmail 一樣
-    function ownerEmail() { return 'OWNER_EMAIL_HERE'; }
+    function ownerEmail() { return 'angelact.ai01@gmail.com'; }
 
     function signedIn() {
       return request.auth != null && request.auth.token.email_verified == true;

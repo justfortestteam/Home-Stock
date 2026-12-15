@@ -9,4 +9,4 @@ export const firebaseConfig = {
 };
 
 // App 主人嘅 Google 電郵（可以管理白名單）
-export const ownerEmail = "OWNER_EMAIL_HERE";
+export const ownerEmail = "angelact.ai01@gmail.com";
