@@ -106,19 +106,19 @@ form .wide{grid-column:1/-1}
 </style>
 <section id="addSec">
 <h2>記錄買入</h2>
-<p class="hint">只有名稱同數量係必填，其他可以略過。揀返以前買過嘅嘢，類別同位置會自動填好。</p>
+<p class="hint">有 * 嘅係必填。揀返以前買過嘅嘢，類別同位置會自動填好。</p>
 <form id="f">
 <div class="wide nameRow"><label for="fName">物品名稱 *</label><div class="nr"><input id="fName" list="names" required autocomplete="off" placeholder="例如：廁紙 10 卷裝"><button type="button" class="scanBtn" id="scanBtn" aria-label="掃條碼" title="掃條碼"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button></div></div>
 <p class="code wide" id="codeNote" hidden></p>
 <datalist id="names"></datalist>
 <p class="known wide" id="known" hidden></p>
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
-<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="可略過"></label>
+<label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：25"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
 <label class="cat">類別<select id="fCat"><option>食物</option><option>飲品</option><option selected>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
 <label>到期日<input id="fExp" type="date"></label>
-<label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知／略過</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
-<details class="wide more"><summary>更多資料（可略過）</summary><div class="mgrid">
+<label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
+<details class="wide more"><summary>更多資料</summary><div class="mgrid">
 <label>買入日期<input id="fDate" type="date" required></label>
 <label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
 <label>一件大約用幾耐<select id="fCycle"><option value="">唔知（App 會自己估）</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
@@ -284,8 +284,8 @@ function render(){
   $('#all').innerHTML=shown.length?shown.map(x=>card(x.it,x.inf,'all')).join(''):'<div class="empty">冇符合嘅物品。</div>';
   const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
   $('#names').innerHTML=uniq(items.map(i=>i.name));
-  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'唔記得／略過');
-  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'略過');
+  fillSel('#fShopSel',SHOPS,buys.map(b=>b.shop),'揀舖頭');
+  fillSel('#fLocSel',LOCS,items.map(i=>i.loc),'揀位置');
 }
 
 let ask=null;
