@@ -45,7 +45,7 @@ header .in{position:relative}header h1{padding-right:56px}
 #whose{margin-top:6px;font-size:15px;min-height:40px}
 #noInv{max-width:520px;margin:40px auto;text-align:center;display:grid;gap:12px;justify-items:center}#noInv p{margin:0;color:var(--mute)}
 .locked main>*:not(#msg):not(#noInv):not(#side):not(#scrim):not(#dlg),.locked #sbar{display:none!important}
-#memF{display:grid;gap:10px}#members{display:grid;gap:8px;margin-top:12px}#members div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}#members span{overflow-wrap:anywhere;flex:1}
+#memF{display:grid;gap:10px;grid-template-columns:1fr}#members{display:grid;gap:8px;margin-top:12px}#members div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}#members span{overflow-wrap:anywhere;flex:1}
 .ro .acts,.ro #addSec,.other #shareSec{display:none}
 .out #sbar{display:none}
 .other #roNote{display:block}
@@ -86,11 +86,11 @@ header .in{position:relative}header h1{padding-right:56px}
 
 <style>
 #addSec{margin-top:36px;border-top:2px solid var(--line);padding-top:20px}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:end}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}@media(min-width:760px){#f{grid-template-columns:repeat(4,minmax(0,1fr))}}
 form .wide{grid-column:1/-1}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 14px}
 .qty{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.step button{padding:0;font-size:20px}.step input{text-align:center}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:4px}.step button{padding:0;font-size:20px}.step input{text-align:center}
 .nameRow{display:grid;gap:4px;font-size:14px;color:var(--mute)}.nr{display:flex;gap:8px}.nr input{flex:1 1 auto}
 .scanBtn{flex:0 0 48px;width:48px;padding:0;display:grid;place-items:center;border-radius:10px;border-color:var(--acc);background:var(--accbg);color:var(--acc)}
 .code{margin:0;font-size:13px;color:var(--mute)}.code button{min-height:32px;font-size:13px;padding:0 10px;margin-left:8px}
@@ -110,7 +110,7 @@ form .wide{grid-column:1/-1}
 #bigPh{position:fixed;inset:0;z-index:22;background:rgb(0 0 0/.8);display:grid;place-items:center;padding:16px}#bigPh img{max-width:100%;max-height:80vh;border-radius:14px}
 .known{margin:0;font-size:14px;color:var(--acc);background:var(--accbg);border-radius:10px;padding:8px 12px}
 .more{border:1px solid var(--line);border-radius:12px;padding:4px 14px}.more summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--ink)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:4px 0 14px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 14px}
 #f label>input[hidden]{display:none}#f label>select+input{margin-top:6px}
 </style>
 <section id="addSec">
@@ -124,15 +124,15 @@ form .wide{grid-column:1/-1}
 <div class="qty"><span>數量 *</span><div class="step"><button type="button" id="qMinus" aria-label="減少">−</button><input id="fQty" type="number" min="1" step="1" value="1" required inputmode="numeric" aria-label="數量"><button type="button" id="qPlus" aria-label="增加">+</button></div></div>
 <label>價錢（HKD）<input id="fPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="例如：25"></label>
 <label>邊度買<select id="fShopSel"></select><input id="fShop" hidden autocomplete="off" placeholder="輸入舖頭名稱"></label>
+<label>到期日<input id="fExp" type="date"></label>
 <label class="cat">類別<select id="fCat"><option>食物</option><option>飲品</option><option selected>日用品</option><option>清潔用品</option><option>護膚／化妝</option><option>藥物</option><option>其他</option></select></label>
 <label>子類別<select id="fSub"></select></label>
 
-<label>到期日<input id="fExp" type="date"></label>
 <label id="paoL" hidden>開封後幾耐內用完<select id="fPao"><option value="">唔知</option><option value="3">3 個月</option><option value="6">6 個月</option><option value="12">12 個月</option><option value="24">24 個月</option><option value="36">36 個月</option></select></label>
 <details class="wide more"><summary>更多資料</summary><div class="mgrid">
 <label>買入日期<input id="fDate" type="date" required></label>
 <label>擺邊度<select id="fLocSel"></select><input id="fLoc" hidden autocomplete="off" placeholder="輸入位置"></label>
-<label>一件大約用幾耐<select id="fCycle"><option value="">唔知（App 會自己估）</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
+<label>一件大約用幾耐<select id="fCycle"><option value="">唔知</option><option value="7">1 星期</option><option value="14">2 星期</option><option value="30">1 個月</option><option value="60">2 個月</option><option value="90">3 個月</option><option value="180">半年</option></select></label>
 </div></details>
 <button class="pri wide" type="submit" id="fBtn">Save</button>
 </form>
@@ -204,7 +204,7 @@ details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
 <div id="members"></div></section>
 <style>
 #shareSec{margin-top:28px}
-#shareF{display:grid;gap:10px}
+#shareF{display:grid;gap:10px;grid-template-columns:1fr}
 #viewers{display:grid;gap:8px;margin-top:12px}
 #viewers div span{flex:1}#viewers div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 14px}
 </style>
