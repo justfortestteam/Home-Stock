@@ -351,7 +351,7 @@ function render(){
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
   $('#kBuy').textContent=buy.length;$('#kExp').textContent=ex.length;
   $('#kBuy').classList.toggle('hot',buy.length>0);$('#kExp').classList.toggle('hot',ex.length>0);
-  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">國庫充足，暫時唔使買</div>';
+  $('#buyList').innerHTML=buy.length?buy.map(x=>card(x.it,x.inf,'buy')).join(''):'<div class="empty">糧倉充足，暫時唔使買</div>';
   $('#expList').innerHTML=ex.length?ex.map(x=>card(x.it,x.inf,'exp')).join(''):`<div class="empty">${SOON} 日內冇嘢過期，穩陣</div>`;
   const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
   const shown=all.filter(x=>(!c||x.it.cat===c)&&(!q||[x.it.name,x.it.loc,x.it.sub,...x.inf.ps.map(b=>b.shop)].join(' ').toLowerCase().includes(q)));
