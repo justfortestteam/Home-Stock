@@ -345,7 +345,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 function closeSheet(){$('#sheet').hidden=true;$('#sheetBody').innerHTML=''}
 function render(){
   if(!gotI||!gotB)return;
-  $('#msg').textContent=items.length?'':'國庫仲係空虛，記低第一樣嘢開波啦';
+  $('#msg').textContent=items.length?'':'乜嘢都冇';
   const all=items.map(it=>({it,inf:info(it)})).sort((a,b)=>a.it.name.localeCompare(b.it.name,'zh-HK'));
   const buy=all.filter(x=>x.inf.stock.k==='buy');
   const ex=all.filter(x=>x.inf.ex).sort((a,b)=>a.inf.exp<b.inf.exp?-1:1);
